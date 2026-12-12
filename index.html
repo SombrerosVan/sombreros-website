@@ -527,10 +527,10 @@
                 </button>
 
                 <div class="w-full flex items-center gap-3">
-                  <span class="text-[11px] font-bold text-white/50">0°</span>
-                  <input id="turntable-slider" type="range" min="0" max="360" value="0" aria-label="Rotate platter 360 degrees"
+                  <span id="turntable-min-label" class="text-[11px] font-bold text-white/50">0</span>
+                  <input id="turntable-slider" type="range" min="0" max="150" value="0" aria-label="Scrub platter frames"
                          class="brand-slider bg-white/20 w-full" />
-                  <span class="text-[11px] font-bold text-white/50">360°</span>
+                  <span id="turntable-max-label" class="text-[11px] font-bold text-white/50">150</span>
                 </div>
               </div>
             </div>
@@ -1214,7 +1214,6 @@
           framePrefix: "frame_",
           frameExt: "webp",
           frameCount: 150,
-          videoArcDegrees: 236,
           padLength: 4,
           accentColor: "#D97724",
           description: "Two crispy 6\" corn tortillas griddled with melted Oaxaca-style cheese and slow-braised beef birria, served with rich chili consommé for dipping, charred jalapeño, salsa, and fresh lime wedges."
@@ -1230,7 +1229,6 @@
           framePrefix: "frame_",
           frameExt: "webp",
           frameCount: 150,
-          videoArcDegrees: 236,
           padLength: 4,
           accentColor: "#EB4C4B",
           description: "Three soft, freshly rolled corn tortillas topped with your choice of slow-cooked Mexican proteins, fresh cilantro, diced onions, lime wedges, Mexican rice, and savory refried beans."
@@ -1247,7 +1245,6 @@
           frameExt: "webp",
           frameCount: 0,
           padLength: 4,
-          videoArcDegrees: 360,
           accentColor: "#5E8C3A",
           description: "Three rolled corn tortillas filled with your choice of tender protein, smothered in tangy roasted tomatillo green sauce (or rich mole), crumbled Mexican cheese, cilantro, crema, rice, and beans."
         },
@@ -1263,7 +1260,6 @@
           frameExt: "webp",
           frameCount: 0,
           padLength: 4,
-          videoArcDegrees: 360,
           accentColor: "#78A342",
           description: "Crispy corn tortilla chips briefly simmered in vibrant green tomatillo salsa, topped with shredded protein, Mexican crema, crumbled queso fresco, finely chopped onion, cilantro, and savory beans."
         },
@@ -1279,7 +1275,6 @@
           frameExt: "webp",
           frameCount: 0,
           padLength: 4,
-          videoArcDegrees: 360,
           accentColor: "#C88A36",
           description: "Traditional flavor-infused corn masa dough steamed to perfection inside authentic banana leaves. Choose shredded chicken in tangy green tomatillo sauce (Verde) or slow-cooked beef in smoky red chile sauce (Roja)."
         }
@@ -1897,6 +1892,7 @@
         cacheJobToken++;
 
         if (dishBadge) dishBadge.textContent = dish.badge;
+        setPlatterAngle(0);
         if (dishPrice) dishPrice.textContent = dish.price;
         if (dishTitle) dishTitle.textContent = dish.title;
         if (dishDescription) dishDescription.textContent = dish.description;
@@ -1954,11 +1950,28 @@
         });
       });
 
-      function setPlatterAngle(deg) {
-        platterAngle = ((deg % 360) + 360) % 360;
-        const rounded = Math.round(platterAngle);
-        if (turntableSlider) turntableSlider.value = String(rounded);
-        if (turntableAngleBadge) turntableAngleBadge.textContent = `${rounded}°`;
+      function getActivePlatterMaxSteps() {
+        const dish = SITE_CONFIG.platters[activeDishIndex];
+        const frameSet = dish ? ensureDishFrameImages(dish) : null;
+        if (frameSet && frameSet.length > 0) return frameSet.length;
+        if (dish && dish.frameCount > 0) return dish.frameCount;
+        return 150;
+      }
+
+      function setPlatterAngle(val) {
+        const maxSteps = Math.max(1, getActivePlatterMaxSteps());
+        const clamped = Math.min(maxSteps, Math.max(0, Number(val) || 0));
+        platterAngle = clamped;
+        const rounded = Math.round(clamped);
+        if (turntableSlider) {
+          turntableSlider.max = String(maxSteps);
+          turntableSlider.value = String(rounded);
+        }
+        const maxLbl = document.getElementById("turntable-max-label");
+        if (maxLbl) maxLbl.textContent = String(maxSteps);
+        if (turntableAngleBadge) {
+          turntableAngleBadge.textContent = `${rounded} / ${maxSteps}`;
+        }
       }
 
       if (turntableSlider) {
@@ -2000,7 +2013,7 @@
         turntableStage.addEventListener("pointermove", (e) => {
           if (!isDraggingPlatter) return;
           const deltaX = e.clientX - dragStartX;
-          setPlatterAngle(dragStartAngle + deltaX * 0.65);
+          setPlatterAngle(dragStartAngle + deltaX * 0.35);
         });
 
         const endDrag = () => {
@@ -2086,20 +2099,13 @@
         const cachedBitmaps = activeDish ? platterBitmapCache.get(activeDish.id) : null;
 
         if (frameSet && frameSet.length > 0) {
-          const arcDeg = Number(activeDish.videoArcDegrees) || 360;
-          // Map 0..arcDeg across the full frame range 0..(frameSet.length - 1)
-          const normalized = Math.min(1, Math.max(0, platterAngle / arcDeg));
-          const idx = Math.min(
-            frameSet.length - 1,
-            Math.max(0, Math.round(normalized * (frameSet.length - 1)))
-          );
-
+          const stepPos = Math.min(frameSet.length - 1, Math.max(0, Math.round(platterAngle) - (platterAngle > 0 ? 1 : 0)));
+          const idx = stepPos;
           let img = null;
           const exact = frameSet[idx];
           if (exact && exact.complete && exact.naturalWidth > 0) {
             img = exact;
           } else {
-            // Find closest loaded frame near idx instead of always jumping back to frame 0
             for (let d = 1; d < frameSet.length; d++) {
               const before = frameSet[idx - d];
               if (before && before.complete && before.naturalWidth > 0) {
@@ -2120,7 +2126,7 @@
             const drawH = img.naturalHeight * scale;
             platterCtx.drawImage(img, (cw - drawW) * 0.5, (ch - drawH) * 0.5, drawW, drawH);
           } else if (cachedBitmaps && cachedBitmaps.length > 0) {
-            const bIdx = Math.min(cachedBitmaps.length - 1, Math.max(0, Math.round(normalized * (cachedBitmaps.length - 1))));
+            const bIdx = Math.min(cachedBitmaps.length - 1, Math.max(0, Math.round((platterAngle / frameSet.length) * (cachedBitmaps.length - 1))));
             const bmp = cachedBitmaps[bIdx];
             const scale = Math.max(cw / bmp.width, ch / bmp.height);
             const drawW = bmp.width * scale;
@@ -2134,7 +2140,7 @@
             const drawH = vh * scale;
             platterCtx.drawImage(platterVideo, (cw - drawW) * 0.5, (ch - drawH) * 0.5, drawW, drawH);
           } else {
-            drawFallbackTurntable(platterCtx, cw, ch, platterAngle, activeDish);
+            drawFallbackTurntable(platterCtx, cw, ch, (platterAngle / frameSet.length) * 360, activeDish);
           }
         } else if (cachedBitmaps && cachedBitmaps.length > 0) {
           const frameIdx = Math.floor((platterAngle / 360) * cachedBitmaps.length) % cachedBitmaps.length;
@@ -2454,16 +2460,14 @@
           renderHeroFrame();
 
           if (isAutoSpinning && !isDraggingPlatter) {
-            setPlatterAngle(platterAngle + 0.35);
+            setPlatterAngle((platterAngle + 0.25) % (getActivePlatterMaxSteps() + 1));
           }
 
           const activeDish = SITE_CONFIG.platters[activeDishIndex];
           const hasFrameSet = activeDish && activeDish.frameCount > 0;
           const hasCache = activeDish && platterBitmapCache.has(activeDish.id);
-          const arcDeg = (activeDish && Number(activeDish.videoArcDegrees)) || 360;
-          const arcNorm = Math.min(1, Math.max(0, platterAngle / arcDeg));
           if (!hasFrameSet && !hasCache && platterVideoReady && platterVideo && platterVideo.duration > 0 && !platterVideo.seeking) {
-            const desiredPlatterTime = arcNorm * (platterVideo.duration - 0.02);
+            const desiredPlatterTime = (platterAngle / Math.max(1, getActivePlatterMaxSteps())) * (platterVideo.duration - 0.02);
             if (Math.abs(desiredPlatterTime - lastPlatterSeek) > 0.015) {
               lastPlatterSeek = desiredPlatterTime;
               platterVideo.currentTime = desiredPlatterTime;
