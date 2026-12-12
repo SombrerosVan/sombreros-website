@@ -1228,7 +1228,7 @@
           framesFolder: "assets/platters/tacos-3x/frames",
           framePrefix: "frame_",
           frameExt: "webp",
-          frameCount: 150,
+          frameCount: 240,
           padLength: 4,
           accentColor: "#EB4C4B",
           description: "Three soft, freshly rolled corn tortillas topped with your choice of slow-cooked Mexican proteins, fresh cilantro, diced onions, lime wedges, Mexican rice, and savory refried beans."
@@ -2468,7 +2468,7 @@
 
           if (isAutoSpinning && !isDraggingPlatter) {
             const maxSteps = Math.max(1, getActivePlatterMaxSteps());
-            let nextVal = platterAngle + spinDirection * 0.18;
+            let nextVal = platterAngle + spinDirection * 0.28;
             if (nextVal >= maxSteps) {
               nextVal = maxSteps;
               spinDirection = -1;
