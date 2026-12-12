@@ -1214,6 +1214,7 @@
           framePrefix: "frame_",
           frameExt: "webp",
           frameCount: 150,
+          videoArcDegrees: 236,
           padLength: 4,
           accentColor: "#D97724",
           description: "Two crispy 6\" corn tortillas griddled with melted Oaxaca-style cheese and slow-braised beef birria, served with rich chili consommé for dipping, charred jalapeño, salsa, and fresh lime wedges."
@@ -1229,6 +1230,7 @@
           framePrefix: "frame_",
           frameExt: "webp",
           frameCount: 150,
+          videoArcDegrees: 236,
           padLength: 4,
           accentColor: "#EB4C4B",
           description: "Three soft, freshly rolled corn tortillas topped with your choice of slow-cooked Mexican proteins, fresh cilantro, diced onions, lime wedges, Mexican rice, and savory refried beans."
@@ -1245,6 +1247,7 @@
           frameExt: "webp",
           frameCount: 0,
           padLength: 4,
+          videoArcDegrees: 360,
           accentColor: "#5E8C3A",
           description: "Three rolled corn tortillas filled with your choice of tender protein, smothered in tangy roasted tomatillo green sauce (or rich mole), crumbled Mexican cheese, cilantro, crema, rice, and beans."
         },
@@ -1260,6 +1263,7 @@
           frameExt: "webp",
           frameCount: 0,
           padLength: 4,
+          videoArcDegrees: 360,
           accentColor: "#78A342",
           description: "Crispy corn tortilla chips briefly simmered in vibrant green tomatillo salsa, topped with shredded protein, Mexican crema, crumbled queso fresco, finely chopped onion, cilantro, and savory beans."
         },
@@ -1275,6 +1279,7 @@
           frameExt: "webp",
           frameCount: 0,
           padLength: 4,
+          videoArcDegrees: 360,
           accentColor: "#C88A36",
           description: "Traditional flavor-infused corn masa dough steamed to perfection inside authentic banana leaves. Choose shredded chicken in tangy green tomatillo sauce (Verde) or slow-cooked beef in smoky red chile sauce (Roja)."
         }
@@ -1910,12 +1915,10 @@
           if (turntableModeBadge) turntableModeBadge.textContent = `${frameSet.length} Frames`;
         } else {
           if (turntableModeBadge) turntableModeBadge.textContent = "360° Ready";
-        }
-        if (platterVideo && dish.videoSrc) {
-          platterVideo.src = dish.videoSrc;
-          platterVideo.load();
-        }
-        if (dish.videoSrc) {
+          if (platterVideo) {
+            platterVideo.src = dish.videoSrc;
+            platterVideo.load();
+          }
           buildPlatterBitmapCache(dish.id, dish.videoSrc, cacheJobToken);
         }
       }
@@ -2082,22 +2085,57 @@
         const frameSet = activeDish ? ensureDishFrameImages(activeDish) : null;
         const cachedBitmaps = activeDish ? platterBitmapCache.get(activeDish.id) : null;
 
-        let loadedFrameImg = null;
         if (frameSet && frameSet.length > 0) {
-          const idx = Math.floor((platterAngle / 360) * frameSet.length) % frameSet.length;
-          const candidate = frameSet[idx];
-          if (candidate && candidate.complete && candidate.naturalWidth > 0) {
-            loadedFrameImg = candidate;
-          } else {
-            loadedFrameImg = frameSet.find((f) => f.complete && f.naturalWidth > 0) || null;
-          }
-        }
+          const arcDeg = Number(activeDish.videoArcDegrees) || 360;
+          // Map 0..arcDeg across the full frame range 0..(frameSet.length - 1)
+          const normalized = Math.min(1, Math.max(0, platterAngle / arcDeg));
+          const idx = Math.min(
+            frameSet.length - 1,
+            Math.max(0, Math.round(normalized * (frameSet.length - 1)))
+          );
 
-        if (loadedFrameImg) {
-          const scale = Math.max(cw / loadedFrameImg.naturalWidth, ch / loadedFrameImg.naturalHeight);
-          const drawW = loadedFrameImg.naturalWidth * scale;
-          const drawH = loadedFrameImg.naturalHeight * scale;
-          platterCtx.drawImage(loadedFrameImg, (cw - drawW) * 0.5, (ch - drawH) * 0.5, drawW, drawH);
+          let img = null;
+          const exact = frameSet[idx];
+          if (exact && exact.complete && exact.naturalWidth > 0) {
+            img = exact;
+          } else {
+            // Find closest loaded frame near idx instead of always jumping back to frame 0
+            for (let d = 1; d < frameSet.length; d++) {
+              const before = frameSet[idx - d];
+              if (before && before.complete && before.naturalWidth > 0) {
+                img = before;
+                break;
+              }
+              const after = frameSet[idx + d];
+              if (after && after.complete && after.naturalWidth > 0) {
+                img = after;
+                break;
+              }
+            }
+          }
+
+          if (img) {
+            const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+            const drawW = img.naturalWidth * scale;
+            const drawH = img.naturalHeight * scale;
+            platterCtx.drawImage(img, (cw - drawW) * 0.5, (ch - drawH) * 0.5, drawW, drawH);
+          } else if (cachedBitmaps && cachedBitmaps.length > 0) {
+            const bIdx = Math.min(cachedBitmaps.length - 1, Math.max(0, Math.round(normalized * (cachedBitmaps.length - 1))));
+            const bmp = cachedBitmaps[bIdx];
+            const scale = Math.max(cw / bmp.width, ch / bmp.height);
+            const drawW = bmp.width * scale;
+            const drawH = bmp.height * scale;
+            platterCtx.drawImage(bmp, (cw - drawW) * 0.5, (ch - drawH) * 0.5, drawW, drawH);
+          } else if (platterVideoReady && platterVideo && platterVideo.duration > 0) {
+            const vw = platterVideo.videoWidth || 1280;
+            const vh = platterVideo.videoHeight || 720;
+            const scale = Math.max(cw / vw, ch / vh);
+            const drawW = vw * scale;
+            const drawH = vh * scale;
+            platterCtx.drawImage(platterVideo, (cw - drawW) * 0.5, (ch - drawH) * 0.5, drawW, drawH);
+          } else {
+            drawFallbackTurntable(platterCtx, cw, ch, platterAngle, activeDish);
+          }
         } else if (cachedBitmaps && cachedBitmaps.length > 0) {
           const frameIdx = Math.floor((platterAngle / 360) * cachedBitmaps.length) % cachedBitmaps.length;
           const bmp = cachedBitmaps[frameIdx];
@@ -2401,7 +2439,7 @@
       // =======================================================================
       function animateLoop() {
         if (!viewKitchen || !viewKitchen.classList.contains("hidden")) {
-          smoothScrollProgress += (targetScrollProgress - smoothScrollProgress) * 0.38;
+          smoothScrollProgress += (targetScrollProgress - smoothScrollProgress) * 0.36;
           if (heroProgressPct) {
             heroProgressPct.textContent = `${Math.round(smoothScrollProgress * 100)}%`;
           }
@@ -2420,11 +2458,12 @@
           }
 
           const activeDish = SITE_CONFIG.platters[activeDishIndex];
-          const frameSet = activeDish && platterFrameSets.get(activeDish.id);
-          const hasLoadedFrames = frameSet && frameSet.some((f) => f.complete && f.naturalWidth > 0);
+          const hasFrameSet = activeDish && activeDish.frameCount > 0;
           const hasCache = activeDish && platterBitmapCache.has(activeDish.id);
-          if (!hasLoadedFrames && !hasCache && platterVideoReady && platterVideo && platterVideo.duration > 0 && !platterVideo.seeking) {
-            const desiredPlatterTime = (platterAngle / 360) * (platterVideo.duration - 0.02);
+          const arcDeg = (activeDish && Number(activeDish.videoArcDegrees)) || 360;
+          const arcNorm = Math.min(1, Math.max(0, platterAngle / arcDeg));
+          if (!hasFrameSet && !hasCache && platterVideoReady && platterVideo && platterVideo.duration > 0 && !platterVideo.seeking) {
+            const desiredPlatterTime = arcNorm * (platterVideo.duration - 0.02);
             if (Math.abs(desiredPlatterTime - lastPlatterSeek) > 0.015) {
               lastPlatterSeek = desiredPlatterTime;
               platterVideo.currentTime = desiredPlatterTime;
