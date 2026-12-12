@@ -1810,6 +1810,7 @@
       let dragStartX = 0;
       let dragStartAngle = 0;
       let isAutoSpinning = true;
+      let spinDirection = 1;
       let lastPlatterSeek = -1;
 
       const platterFrameSets = new Map();
@@ -1892,6 +1893,7 @@
         cacheJobToken++;
 
         if (dishBadge) dishBadge.textContent = dish.badge;
+        spinDirection = 1;
         setPlatterAngle(0);
         if (dishPrice) dishPrice.textContent = dish.price;
         if (dishTitle) dishTitle.textContent = dish.title;
@@ -2099,8 +2101,13 @@
         const cachedBitmaps = activeDish ? platterBitmapCache.get(activeDish.id) : null;
 
         if (frameSet && frameSet.length > 0) {
-          const stepPos = Math.min(frameSet.length - 1, Math.max(0, Math.round(platterAngle) - (platterAngle > 0 ? 1 : 0)));
-          const idx = stepPos;
+          const maxSteps = Math.max(1, frameSet.length);
+          const ratio = Math.min(1, Math.max(0, platterAngle / maxSteps));
+          const idx = Math.min(
+            frameSet.length - 1,
+            Math.max(0, Math.round(ratio * (frameSet.length - 1)))
+          );
+
           let img = null;
           const exact = frameSet[idx];
           if (exact && exact.complete && exact.naturalWidth > 0) {
@@ -2126,7 +2133,7 @@
             const drawH = img.naturalHeight * scale;
             platterCtx.drawImage(img, (cw - drawW) * 0.5, (ch - drawH) * 0.5, drawW, drawH);
           } else if (cachedBitmaps && cachedBitmaps.length > 0) {
-            const bIdx = Math.min(cachedBitmaps.length - 1, Math.max(0, Math.round((platterAngle / frameSet.length) * (cachedBitmaps.length - 1))));
+            const bIdx = Math.min(cachedBitmaps.length - 1, Math.max(0, Math.round(ratio * (cachedBitmaps.length - 1))));
             const bmp = cachedBitmaps[bIdx];
             const scale = Math.max(cw / bmp.width, ch / bmp.height);
             const drawW = bmp.width * scale;
@@ -2140,7 +2147,7 @@
             const drawH = vh * scale;
             platterCtx.drawImage(platterVideo, (cw - drawW) * 0.5, (ch - drawH) * 0.5, drawW, drawH);
           } else {
-            drawFallbackTurntable(platterCtx, cw, ch, (platterAngle / frameSet.length) * 360, activeDish);
+            drawFallbackTurntable(platterCtx, cw, ch, ratio * 360, activeDish);
           }
         } else if (cachedBitmaps && cachedBitmaps.length > 0) {
           const frameIdx = Math.floor((platterAngle / 360) * cachedBitmaps.length) % cachedBitmaps.length;
@@ -2460,7 +2467,16 @@
           renderHeroFrame();
 
           if (isAutoSpinning && !isDraggingPlatter) {
-            setPlatterAngle((platterAngle + 0.25) % (getActivePlatterMaxSteps() + 1));
+            const maxSteps = Math.max(1, getActivePlatterMaxSteps());
+            let nextVal = platterAngle + spinDirection * 0.45;
+            if (nextVal >= maxSteps) {
+              nextVal = maxSteps;
+              spinDirection = -1;
+            } else if (nextVal <= 0) {
+              nextVal = 0;
+              spinDirection = 1;
+            }
+            setPlatterAngle(nextVal);
           }
 
           const activeDish = SITE_CONFIG.platters[activeDishIndex];
