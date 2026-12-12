@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sombreros, Mexican Products & Kitchen | Downtown Vancouver Taqueria & Grocer</title>
+  <title>Sombreros, Mexican Products &amp; Kitchen | Downtown Vancouver Taqueria &amp; Grocer</title>
   <meta name="description" content="Authentic Mexican products, preservative-free fresh corn tortillas, small-batch house salsas, and hot street tacos at 1151 Homer St, Downtown Vancouver, BC V6B 2Y1. Order online via Orfan or browse our Mexican Grocery." />
 
   <!-- Brand Typography: Glacial Indifference + Plus Jakarta Sans Fallback -->
@@ -199,9 +199,6 @@
 </head>
 <body class="bg-cream text-navy antialiased selection:bg-coral selection:text-white">
 
-  <!-- =========================================================================
-       TOP STICKY HEADER WITH TWO-PAGE SWITCHER (Kitchen vs Mexican Grocery)
-       ========================================================================= -->
   <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-navy/10">
     <div class="max-w-7xl mx-auto px-3 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
 
@@ -210,7 +207,7 @@
           SOMBREROS
         </span>
         <span class="bg-white text-coral font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[7px] sm:text-[9.5px] px-1.5 sm:px-2.5 py-0.5 sm:py-1 leading-none text-center border-x border-b border-coral/35 rounded-b-md">
-          MEXICAN PRODUCTS & KITCHEN
+          MEXICAN PRODUCTS &amp; KITCHEN
         </span>
       </button>
 
@@ -245,17 +242,10 @@
 
   <main>
 
-    <!-- =======================================================================
-         VIEW 1: KITCHEN LANDING VIEW (data-view="kitchen")
-         ======================================================================= -->
+    <!-- VIEW 1: KITCHEN LANDING VIEW -->
     <div id="view-kitchen" data-view="kitchen">
 
-      <!-- =====================================================================
-           1. APPLE-STYLE SCROLL-SCRUBBED SLOW-MOTION TACO HERO (#hero-scrub, 360vh)
-           - Reduced by 40% from 600vh to 360vh for faster scroll completion
-           - Desktop: assets/hero/frames/frame_0001.webp ...
-           - Mobile Portrait: assets/hero/mobile-frames/frame_0001.webp ...
-           ===================================================================== -->
+      <!-- 1. APPLE-STYLE SCROLL-SCRUBBED SLOW-MOTION TACO HERO (#hero-scrub, 360vh) -->
       <section id="hero-scrub" class="relative h-[360vh]">
 
         <div id="hero-sticky-stage" class="sticky top-0 h-screen w-screen overflow-hidden flex items-center justify-center">
@@ -300,7 +290,6 @@
           </div>
         </div>
 
-        <!-- Tighter Milestone Spacing (~68vh per card) for 360vh Hero -->
         <div class="relative z-20 -mt-[100vh] pointer-events-none">
           <div class="max-w-7xl mx-auto px-4 sm:px-8">
 
@@ -324,7 +313,7 @@
                   02 · Slow-Simmered Proteins
                 </span>
                 <h2 class="font-bold text-xl sm:text-2xl text-navy leading-tight">
-                  Birria, Carnitas, Cochinita & Tinga.
+                  Birria, Carnitas, Cochinita &amp; Tinga.
                 </h2>
                 <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
                   Hours-braised beef birria in chili consommé, golden Michoacán pork carnitas, Yucatán pork cochinita, or roasted poblano rajas.
@@ -338,7 +327,7 @@
                   03 · Garden-Crisp Garnish
                 </span>
                 <h2 class="font-bold text-xl sm:text-2xl text-navy leading-tight">
-                  Diced white onion & fresh cilantro.
+                  Diced white onion &amp; fresh cilantro.
                 </h2>
                 <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
                   Hand-chopped throughout the day for bright, crisp herbal balance over warm, slow-cooked regional fillings.
@@ -352,7 +341,7 @@
                   04 · Small-Batch House Salsas
                 </span>
                 <h2 class="font-bold text-xl sm:text-2xl text-navy leading-tight">
-                  Verde Cruda, Roja Picosa & fresh lime.
+                  Verde Cruda, Roja Picosa &amp; fresh lime.
                 </h2>
                 <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
                   Blended from raw tomatillos, Hass avocado, and fire-roasted tomatoes—also bottled in our Fresh Fridge for home.
@@ -393,11 +382,7 @@
 
       <div id="hero-to-platters-bridge" class="h-10 w-full pointer-events-none"></div>
 
-      <!-- =====================================================================
-           2. INTERACTIVE 360° STUDIO PLATTER TURNTABLES (#platters)
-           - Supports left/right drag, 0°–360° scrubber slider, Auto-Spin
-           - Supports extracted frame sequences (assets/platters/<id>/frames/) OR MP4s
-           ===================================================================== -->
+      <!-- 2. INTERACTIVE 360° STUDIO PLATTER TURNTABLES (#platters) -->
       <section id="platters" class="py-16 sm:py-24 bg-studio text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
 
@@ -429,13 +414,12 @@
             </div>
           </div>
 
-          <!-- Local Turntable MP4 Tester Drawer -->
           <div id="platter-loader-drawer" class="hidden bg-studio-card border border-white/15 rounded-2xl p-5 space-y-4">
             <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
               <div>
                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-coral">Local Turntable MP4 Preview</p>
                 <p class="text-xs text-white/70 mt-0.5">
-                  Pick local MP4s to test left/right rotation right away, or upload extracted frames to <code class="font-mono text-white">assets/platters/<dish>/frames/</code>.
+                  Pick local MP4s to test left/right rotation right away, or upload extracted frames to <code class="font-mono text-white">assets/platters/&lt;dish&gt;/frames/</code>.
                 </p>
               </div>
               <button id="close-platter-loader" type="button" class="text-xs font-bold text-white/60 hover:text-white px-2 py-1 cursor-pointer">
@@ -471,7 +455,6 @@
             </div>
           </div>
 
-          <!-- 5 Platter Selector Pills -->
           <div role="tablist" aria-label="Choose a Studio Platter" class="flex flex-wrap gap-2">
             <button type="button" data-dish-index="0"
                     class="dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-coral text-white shadow-md shadow-coral/25 cursor-pointer">
@@ -495,7 +478,6 @@
             </button>
           </div>
 
-          <!-- Interactive Turntable Theater + Dish Customization Panel -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
 
             <div class="lg:col-span-7 space-y-3.5">
@@ -570,7 +552,7 @@
                   <button type="button" data-protein="Chicken Plain" class="protein-pill px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/10 hover:border-coral transition-colors cursor-pointer">Chicken Plain</button>
                 </div>
                 <p class="text-[11px] text-white/50 pt-1">
-                  Sides (+$1.99): Mexican Rice · Refried Beans · Spicy Refried Beans · Also available: 2x Tacos ($9.99) & 4x Tacos ($18.99).
+                  Sides (+$1.99): Mexican Rice · Refried Beans · Spicy Refried Beans · Also available: 2x Tacos ($9.99) &amp; 4x Tacos ($18.99).
                 </p>
               </div>
 
@@ -585,9 +567,7 @@
         </div>
       </section>
 
-      <!-- =====================================================================
-           3. COMPACT HORIZONTAL HOUSE SALSAS SECTION (#salsas)
-           ===================================================================== -->
+      <!-- 3. COMPACT HORIZONTAL HOUSE SALSAS SECTION (#salsas) -->
       <section id="salsas" class="py-16 sm:py-20 bg-cream border-b border-navy/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
 
@@ -671,7 +651,7 @@
                   </span>
                 </div>
                 <p class="text-xs text-navy/80 leading-snug">
-                  Creamy uncooked green salsa blended with raw tomatillos, ripe avocado, serrano, onion & cilantro.
+                  Creamy uncooked green salsa blended with raw tomatillos, ripe avocado, serrano, onion &amp; cilantro.
                 </p>
                 <p class="text-[11px] font-bold text-navy/50 truncate">
                   Tomatillos · Hass Avocado · Serrano · Onion · Cilantro
@@ -704,7 +684,7 @@
                   </span>
                 </div>
                 <p class="text-xs text-navy/80 leading-snug">
-                  Deeply robust red salsa featuring charred red tomatoes, fiery green jalapeños & roasted garlic.
+                  Deeply robust red salsa featuring charred red tomatoes, fiery green jalapeños &amp; roasted garlic.
                 </p>
                 <p class="text-[11px] font-bold text-navy/50 truncate">
                   Charred Red Tomatoes · Green Jalapeños · Roasted Garlic
@@ -737,7 +717,7 @@
                   </span>
                 </div>
                 <p class="text-xs text-navy/80 leading-snug">
-                  Rustic, savory taqueria table salsa made from grilled red tomatoes, grilled white onion & jalapeños.
+                  Rustic, savory taqueria table salsa made from grilled red tomatoes, grilled white onion &amp; jalapeños.
                 </p>
                 <p class="text-[11px] font-bold text-navy/50 truncate">
                   Grilled Red Tomatoes · Grilled White Onion · Jalapeños
@@ -770,7 +750,7 @@
                   </span>
                 </div>
                 <p class="text-xs text-navy/80 leading-snug">
-                  Classic vibrant green salsa crafted with simmered tomatillos, aromatic onion & fresh cilantro.
+                  Classic vibrant green salsa crafted with simmered tomatillos, aromatic onion &amp; fresh cilantro.
                 </p>
                 <p class="text-[11px] font-bold text-navy/50 truncate">
                   Simmered Tomatillos · White Onion · Fresh Cilantro
@@ -782,19 +762,17 @@
         </div>
       </section>
 
-      <!-- =====================================================================
-           4. SLIM CATERING SPREAD ESTIMATOR & FEATURED SOCIAL MENTIONS
-           ===================================================================== -->
+      <!-- 4. SLIM CATERING SPREAD ESTIMATOR & FEATURED SOCIAL MENTIONS -->
       <section id="catering" class="py-16 sm:py-20 bg-white border-b border-navy/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
 
           <div class="bg-navy text-white rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-6 space-y-3">
               <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
-                Office Lunches & Events · Yaletown & Downtown
+                Office Lunches &amp; Events · Yaletown &amp; Downtown
               </span>
               <h2 class="font-bold text-2xl sm:text-4xl text-white leading-tight">
-                Taco Bar & Tamale Catering Estimator
+                Taco Bar &amp; Tamale Catering Estimator
               </h2>
               <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
                 Slide your guest count to preview a ready-to-serve Sombreros catering spread with warm preservative-free tortillas, slow-braised proteins, rice, beans, and house salsas.
@@ -832,7 +810,7 @@
                 </div>
               </div>
               <p id="catering-summary-text" class="text-xs text-white/80 leading-relaxed">
-                Includes 2 protein selections (e.g., Birria & Chicken Tinga), Mexican rice, refried beans, diced onion, cilantro, limes & serving utensils.
+                Includes 2 protein selections (e.g., Birria &amp; Chicken Tinga), Mexican rice, refried beans, diced onion, cilantro, limes &amp; serving utensils.
               </p>
               <div class="flex flex-col sm:flex-row gap-2.5">
                 <a id="catering-inquiry-link" href="tel:+16048793089"
@@ -851,10 +829,10 @@
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
                 <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
-                  Community & Creators · @sombrerosvan
+                  Community &amp; Creators · @sombrerosvan
                 </span>
                 <h2 class="font-bold text-2xl sm:text-3xl text-navy mt-1">
-                  Featured & Tagged in Vancouver
+                  Featured &amp; Tagged in Vancouver
                 </h2>
               </div>
               <div class="flex items-center gap-2.5 text-xs font-bold">
@@ -892,7 +870,7 @@
                     <span class="text-navy/45 group-hover:text-coral">Watch ↗</span>
                   </div>
                   <h3 class="font-bold text-base text-navy leading-snug">
-                    “Downtown Vancouver’s Best Street Tacos & Authentic Mexican Grocer Tour”
+                    “Downtown Vancouver’s Best Street Tacos &amp; Authentic Mexican Grocer Tour”
                   </h3>
                 </div>
                 <p class="text-xs font-bold text-navy/70 pt-2 border-t border-navy/10">@yvreats · YouTube Spotlight</p>
@@ -919,9 +897,7 @@
 
     </div>
 
-    <!-- =======================================================================
-         VIEW 2: MEXICAN GROCERY & MERCADO PAGE (data-view="grocery")
-         ======================================================================= -->
+    <!-- VIEW 2: MEXICAN GROCERY & MERCADO PAGE -->
     <div id="view-grocery" data-view="grocery" class="hidden">
 
       <section class="bg-navy text-white py-14 sm:py-20 border-b border-white/10">
@@ -931,7 +907,7 @@
               1151 Homer St · Downtown Vancouver Mercado
             </div>
             <h1 class="font-bold text-3xl sm:text-5xl text-white leading-[1.1]">
-              Mexican Grocery & Fresh Fridge Market
+              Mexican Grocery &amp; Fresh Fridge Market
             </h1>
             <p class="text-sm sm:text-base text-white/75 leading-relaxed">
               Browse visual cards for our Top Bestsellers and Fresh Fridge staples, or search live aisle prices and stock availability across our imported Mexican grocery SKUs.
@@ -960,7 +936,7 @@
                 Most Popular · Visual Showcase
               </span>
               <h2 class="font-bold text-2xl sm:text-4xl text-navy">
-                Top Bestsellers & Fresh Fridge
+                Top Bestsellers &amp; Fresh Fridge
               </h2>
             </div>
 
@@ -983,19 +959,19 @@
             </button>
             <button type="button" data-bestseller-cat="fridge"
                     class="bestseller-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-navy/80 border border-navy/15 hover:border-coral transition-all cursor-pointer">
-              Fresh Fridge & Meats
+              Fresh Fridge &amp; Meats
             </button>
             <button type="button" data-bestseller-cat="salsas"
                     class="bestseller-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-navy/80 border border-navy/15 hover:border-coral transition-all cursor-pointer">
-              House Salsas & Tortillas
+              House Salsas &amp; Tortillas
             </button>
             <button type="button" data-bestseller-cat="chilies"
                     class="bestseller-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-navy/80 border border-navy/15 hover:border-coral transition-all cursor-pointer">
-              Dried Chilies & Masa
+              Dried Chilies &amp; Masa
             </button>
             <button type="button" data-bestseller-cat="dairy"
                     class="bestseller-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-navy/80 border border-navy/15 hover:border-coral transition-all cursor-pointer">
-              Cheeses, Crema & Drinks
+              Cheeses, Crema &amp; Drinks
             </button>
           </div>
 
@@ -1016,7 +992,7 @@
                 </span>
               </div>
               <h2 class="font-bold text-2xl sm:text-4xl text-navy">
-                Live POS Stock & Price Directory
+                Live POS Stock &amp; Price Directory
               </h2>
               <p class="text-xs sm:text-sm text-navy/75">
                 Search real-time aisle prices and stock availability across our grocery catalog—synced from <code class="font-mono text-coral">assets/pos-inventory.json</code> without needing a photo for every item.
@@ -1058,17 +1034,17 @@
             <div id="pos-aisle-pills" class="flex flex-wrap gap-1.5 pt-1 border-t border-navy/10">
               <button type="button" data-pos-aisle="All" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-coral text-white transition-colors cursor-pointer">All Aisles</button>
               <button type="button" data-pos-aisle="Fresh Fridge" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Fresh Fridge</button>
-              <button type="button" data-pos-aisle="Dried Chilies & Spices" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Dried Chilies & Spices</button>
-              <button type="button" data-pos-aisle="Masa, Flours & Moles" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Masa, Flours & Moles</button>
-              <button type="button" data-pos-aisle="Cheeses & Crema" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Cheeses & Crema</button>
-              <button type="button" data-pos-aisle="Bottled Salsas & Hot Sauces" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Bottled Salsas & Hot Sauces</button>
-              <button type="button" data-pos-aisle="Drinks & Snacks" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Drinks & Snacks</button>
+              <button type="button" data-pos-aisle="Dried Chilies & Spices" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Dried Chilies &amp; Spices</button>
+              <button type="button" data-pos-aisle="Masa, Flours & Moles" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Masa, Flours &amp; Moles</button>
+              <button type="button" data-pos-aisle="Cheeses & Crema" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Cheeses &amp; Crema</button>
+              <button type="button" data-pos-aisle="Bottled Salsas & Hot Sauces" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Bottled Salsas &amp; Hot Sauces</button>
+              <button type="button" data-pos-aisle="Drinks & Snacks" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Drinks &amp; Snacks</button>
             </div>
           </div>
 
           <div class="flex items-center justify-between text-xs font-bold text-navy/65 px-1">
             <span id="pos-results-count">Showing items</span>
-            <span>In-store pickup & shopping at 1151 Homer St</span>
+            <span>In-store pickup &amp; shopping at 1151 Homer St</span>
           </div>
 
           <div class="overflow-x-auto rounded-2xl border border-navy/12">
@@ -1094,9 +1070,6 @@
 
   </main>
 
-  <!-- =========================================================================
-       SHARED FOOTER: VISIT, HOURS, PHONE & COMMUNITY ATTRIBUTES
-       ========================================================================= -->
   <footer id="visit" class="bg-navy text-white pt-14 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
 
@@ -1108,7 +1081,7 @@
               SOMBREROS
             </span>
             <span class="bg-white text-coral font-bold uppercase tracking-[0.14em] text-[10px] px-3 py-1 leading-none text-center rounded-b-md">
-              MEXICAN PRODUCTS & KITCHEN
+              MEXICAN PRODUCTS &amp; KITCHEN
             </span>
           </div>
           <p class="text-xs sm:text-sm text-white/75 leading-relaxed max-w-md">
@@ -1117,14 +1090,14 @@
           <div class="flex flex-wrap gap-1.5 text-[11px] font-bold text-white/75">
             <span class="px-2.5 py-1 rounded-full bg-white/8 border border-white/10">Women-Owned</span>
             <span class="px-2.5 py-1 rounded-full bg-white/8 border border-white/10">Wheelchair Accessible</span>
-            <span class="px-2.5 py-1 rounded-full bg-white/8 border border-white/10">LGBTQ+ & Family Welcoming</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/8 border border-white/10">LGBTQ+ &amp; Family Welcoming</span>
           </div>
         </div>
 
         <div class="lg:col-span-4 space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-[0.22em] text-coral">Visit & Contact</h3>
+          <h3 class="text-xs font-bold uppercase tracking-[0.22em] text-coral">Visit &amp; Contact</h3>
           <p class="font-bold text-white text-base">1151 Homer St, Downtown Vancouver, BC V6B 2Y1</p>
-          <p class="text-xs sm:text-sm text-white/75">Yaletown · Dine-In, Takeout & Mexican Grocery</p>
+          <p class="text-xs sm:text-sm text-white/75">Yaletown · Dine-In, Takeout &amp; Mexican Grocery</p>
           <p class="text-sm text-white/85">
             Phone: <a href="tel:+16048793089" class="font-bold text-white hover:text-coral transition-colors">(604) 879-3089</a>
           </p>
@@ -1161,7 +1134,7 @@
       </div>
 
       <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
-        <p>© <span id="footer-year">2026</span> Sombreros, Mexican Products & Kitchen · 1151 Homer St, Vancouver, BC</p>
+        <p>© <span id="footer-year">2026</span> Sombreros, Mexican Products &amp; Kitchen · 1151 Homer St, Vancouver, BC</p>
         <div class="flex items-center gap-5 font-bold text-white/75">
           <button type="button" data-switch-view="kitchen" class="hover:text-coral transition-colors cursor-pointer">Kitchen</button>
           <button type="button" data-switch-view="grocery" class="hover:text-coral transition-colors cursor-pointer">Mexican Grocery</button>
@@ -1173,15 +1146,13 @@
     </div>
   </footer>
 
-  <!-- =========================================================================
-       CENTRALIZED SITE_CONFIG + INTERACTIVE ENGINE
-       ========================================================================= -->
   <script>
     const SITE_CONFIG = {
       onlineOrderingUrl: "https://oftendining.com/?store_id=10937",
       posInventoryFeedUrl: "assets/pos-inventory.json",
       instagramUrl: "https://www.instagram.com/sombrerosvan/",
       facebookUrl: "https://www.facebook.com/SombrerosVan/",
+      heroVideoPath: "assets/taco-hero.mp4",
       heroFrames: {
         folder: "assets/hero/frames",
         prefix: "frame_",
@@ -1213,7 +1184,7 @@
           framesFolder: "assets/platters/quesabirria/frames",
           framePrefix: "frame_",
           frameExt: "webp",
-          frameCount: 0,
+          frameCount: 150,
           padLength: 4,
           accentColor: "#D97724",
           description: "Two crispy 6\" corn tortillas griddled with melted Oaxaca-style cheese and slow-braised beef birria, served with rich chili consommé for dipping, charred jalapeño, salsa, and fresh lime wedges."
@@ -1228,7 +1199,7 @@
           framesFolder: "assets/platters/tacos-3x/frames",
           framePrefix: "frame_",
           frameExt: "webp",
-          frameCount: 0,
+          frameCount: 150,
           padLength: 4,
           accentColor: "#EB4C4B",
           description: "Three soft, freshly rolled corn tortillas topped with your choice of slow-cooked Mexican proteins, fresh cilantro, diced onions, lime wedges, Mexican rice, and savory refried beans."
@@ -1451,9 +1422,6 @@
         if (img && src) img.src = src;
       });
 
-      // =======================================================================
-      // 1. TWO-PAGE VIEW ROUTER ('Kitchen' vs 'Mexican Grocery')
-      // =======================================================================
       const viewKitchen = document.getElementById("view-kitchen");
       const viewGrocery = document.getElementById("view-grocery");
       const pillKitchen = document.getElementById("nav-pill-kitchen");
@@ -1508,9 +1476,6 @@
         switchStoreView("grocery", false);
       }
 
-      // =======================================================================
-      // 2. HERO SCROLL-SCRUBBED TACO CANVAS (360vh Track, Desktop + Mobile)
-      // =======================================================================
       const heroSection = document.getElementById("hero-scrub");
       const heroBridge = document.getElementById("hero-to-platters-bridge");
       const tacoVideo = document.getElementById("taco-video");
@@ -1632,6 +1597,7 @@
       }
 
       if (tacoVideo) {
+        if (SITE_CONFIG.heroVideoPath) { tacoVideo.src = SITE_CONFIG.heroVideoPath; tacoVideo.load(); }
         tacoVideo.addEventListener("loadeddata", () => {
           heroVideoReady = true;
           sampleWhiteIsolatedPerimeter(tacoVideo, tacoVideo.videoWidth, tacoVideo.videoHeight);
@@ -1703,9 +1669,12 @@
           heroCacheStatus.textContent = `Frame ${desiredIdx + 1} / ${total}`;
         }
 
+        let frameToDraw = null;
         if (!usingCustomVideoOverride) {
-          let frameToDraw = heroFrameImages[desiredIdx];
-          if (!frameToDraw || !frameToDraw.complete || frameToDraw.naturalWidth === 0) {
+          const candidate = heroFrameImages[desiredIdx];
+          if (candidate && candidate.complete && candidate.naturalWidth > 0) {
+            frameToDraw = candidate;
+          } else {
             for (let offset = 1; offset < total; offset++) {
               const prev = heroFrameImages[desiredIdx - offset];
               if (prev && prev.complete && prev.naturalWidth > 0) {
@@ -1719,26 +1688,24 @@
               }
             }
           }
+        }
 
-          if (frameToDraw && frameToDraw.complete && frameToDraw.naturalWidth > 0) {
-            const iw = frameToDraw.naturalWidth;
-            const ih = frameToDraw.naturalHeight;
-            const isPortraitAsset = ih > iw;
-            const scale = isPortraitAsset
-              ? Math.max(cw / iw, ch / ih)
-              : (cw / iw);
-            const drawW = iw * scale;
-            const drawH = ih * scale;
-            const dx = (cw - drawW) * 0.5;
-            const dy = isPortraitAsset ? (ch - drawH) * 0.42 : (ch - drawH) * 0.5;
-            tacoCtx.drawImage(frameToDraw, dx, dy, drawW, drawH);
+        if (frameToDraw) {
+          const iw = frameToDraw.naturalWidth;
+          const ih = frameToDraw.naturalHeight;
+          const isPortraitAsset = ih > iw;
+          const scale = isPortraitAsset
+            ? Math.max(cw / iw, ch / ih)
+            : (cw / iw);
+          const drawW = iw * scale;
+          const drawH = ih * scale;
+          const dx = (cw - drawW) * 0.5;
+          const dy = isPortraitAsset ? (ch - drawH) * 0.42 : (ch - drawH) * 0.5;
+          tacoCtx.drawImage(frameToDraw, dx, dy, drawW, drawH);
 
-            if (desiredIdx !== lastSampledFrameIdx) {
-              lastSampledFrameIdx = desiredIdx;
-              sampleWhiteIsolatedPerimeter(frameToDraw, iw, ih);
-            }
-          } else {
-            drawFallbackTacoSequence(tacoCtx, cw, ch, smoothScrollProgress);
+          if (desiredIdx !== lastSampledFrameIdx) {
+            lastSampledFrameIdx = desiredIdx;
+            sampleWhiteIsolatedPerimeter(frameToDraw, iw, ih);
           }
         } else if (heroVideoReady && tacoVideo && tacoVideo.duration > 0) {
           const vw = tacoVideo.videoWidth || 1280;
@@ -1771,9 +1738,6 @@
       }, { passive: true });
       updateHeroScrollTarget();
 
-      // =======================================================================
-      // 3. INTERACTIVE 360° STUDIO PLATTER TURNTABLES (Frames + MP4 Fallback)
-      // =======================================================================
       const togglePlatterLoader = document.getElementById("toggle-platter-loader");
       const closePlatterLoader = document.getElementById("close-platter-loader");
       const platterLoaderDrawer = document.getElementById("platter-loader-drawer");
@@ -2117,9 +2081,6 @@
 
       selectPlatterDish(0);
 
-      // =======================================================================
-      // 4. COMPACT SALSA PHOTO LOADER & CATERING SPREAD ESTIMATOR
-      // =======================================================================
       const toggleSalsaLoader = document.getElementById("toggle-salsa-loader");
       const closeSalsaLoader = document.getElementById("close-salsa-loader");
       const salsaLoaderDrawer = document.getElementById("salsa-loader-drawer");
@@ -2170,9 +2131,6 @@
         updateCateringEstimator();
       }
 
-      // =======================================================================
-      // 5. VIEW 2: MEXICAN GROCERY BESTSELLERS CAROUSEL + LIVE POS DIRECTORY
-      // =======================================================================
       const bestsellersTrack = document.getElementById("bestsellers-track");
       const bestsellerCatBtns = document.querySelectorAll(".bestseller-cat-btn");
       const carouselPrevBtn = document.getElementById("carousel-prev-btn");
@@ -2365,7 +2323,9 @@
                 const json = JSON.parse(text);
                 parsed = Array.isArray(json) ? json : (json.items || []);
               } else {
-                const lines = text.split(/\r?\n/).filter(Boolean);
+                const lines = text.split(/
+?
+/).filter(Boolean);
                 parsed = lines.slice(1).map((line, i) => {
                   const cols = line.split(",").map((c) => c.trim().replace(/^"|"$/g, ""));
                   return {
@@ -2392,17 +2352,14 @@
 
       renderPosTable();
 
-      // =======================================================================
-      // 6. UNIFIED 60FPS ANIMATION LOOP
-      // =======================================================================
       function animateLoop() {
         if (!viewKitchen || !viewKitchen.classList.contains("hidden")) {
-          smoothScrollProgress += (targetScrollProgress - smoothScrollProgress) * 0.22;
+          smoothScrollProgress += (targetScrollProgress - smoothScrollProgress) * 0.24;
           if (heroProgressPct) {
             heroProgressPct.textContent = `${Math.round(smoothScrollProgress * 100)}%`;
           }
 
-          if (usingCustomVideoOverride && heroVideoReady && tacoVideo && tacoVideo.duration > 0 && !tacoVideo.seeking) {
+          if (heroVideoReady && tacoVideo && tacoVideo.duration > 0 && !tacoVideo.seeking) {
             const desiredTime = Math.min(tacoVideo.duration - 0.02, Math.max(0, smoothScrollProgress * (tacoVideo.duration - 0.02)));
             if (Math.abs(desiredTime - lastSeekTime) > 0.015) {
               lastSeekTime = desiredTime;
@@ -2412,7 +2369,7 @@
           renderHeroFrame();
 
           if (isAutoSpinning && !isDraggingPlatter) {
-            setPlatterAngle(platterAngle + 0.35);
+            setPlatterAngle(platterAngle + 0.22);
           }
 
           const activeDish = SITE_CONFIG.platters[activeDishIndex];
