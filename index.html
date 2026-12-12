@@ -2015,7 +2015,7 @@
         turntableStage.addEventListener("pointermove", (e) => {
           if (!isDraggingPlatter) return;
           const deltaX = e.clientX - dragStartX;
-          setPlatterAngle(dragStartAngle + deltaX * 0.35);
+          setPlatterAngle(dragStartAngle + deltaX * 0.22);
         });
 
         const endDrag = () => {
@@ -2468,7 +2468,7 @@
 
           if (isAutoSpinning && !isDraggingPlatter) {
             const maxSteps = Math.max(1, getActivePlatterMaxSteps());
-            let nextVal = platterAngle + spinDirection * 0.45;
+            let nextVal = platterAngle + spinDirection * 0.18;
             if (nextVal >= maxSteps) {
               nextVal = maxSteps;
               spinDirection = -1;
