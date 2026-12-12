@@ -81,8 +81,14 @@
           },
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Friday", "Saturday"],
+            "dayOfWeek": ["Friday"],
             "opens": "11:30",
+            "closes": "20:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Saturday"],
+            "opens": "11:00",
             "closes": "20:00"
           }
         ],
@@ -123,13 +129,11 @@
 
   <style>
     :root {
-      /* Updated dynamically from white-isolated 1px outer perimeter sampling */
       --hero-top-color: #FFFFFF;
       --hero-mid-color: #FCFBF9;
       --hero-bottom-color: #FAF8F5;
     }
 
-    /* Keep html/body free of overflow:hidden or transforms so position:sticky works reliably */
     html {
       scroll-behavior: smooth;
     }
@@ -140,7 +144,6 @@
       color: #0B1B32;
     }
 
-    /* Sticky Hero Stage Background synced to white-isolated top/mid/bottom tones */
     #hero-sticky-stage {
       background: linear-gradient(
         180deg,
@@ -150,7 +153,6 @@
       );
     }
 
-    /* Asymmetric top (14%) and minimal bottom (3.5%) alpha feather mask on #taco-canvas */
     #taco-canvas {
       -webkit-mask-image: linear-gradient(
         to bottom,
@@ -168,7 +170,6 @@
       );
     }
 
-    /* Smooth transition bridge from sampled bottom white/cream into studio charcoal #121316 */
     #hero-to-platters-bridge {
       background: linear-gradient(
         180deg,
@@ -177,7 +178,6 @@
       );
     }
 
-    /* Floating Apple-style editorial callout cards */
     .milestone-card {
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
@@ -186,7 +186,6 @@
       box-shadow: 0 20px 44px -14px rgba(11, 27, 50, 0.14);
     }
 
-    /* Hide scrollbar cleanly on horizontal bestseller strip while preserving touch/wheel scrolling */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -195,7 +194,6 @@
       scrollbar-width: none;
     }
 
-    /* Custom range sliders for 360° turntable and catering estimator */
     input[type="range"].brand-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -231,32 +229,32 @@
        TOP STICKY HEADER WITH TWO-PAGE SWITCHER (Kitchen vs Mexican Grocery)
        ========================================================================= -->
   <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-navy/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
 
       <!-- Authentic Stacked Coral-Red & White Brand Lockup -->
       <button type="button" data-switch-view="kitchen" class="inline-flex flex-col shrink-0 group text-left focus:outline-none cursor-pointer" aria-label="Sombreros, Mexican Products & Kitchen Home">
-        <span class="bg-coral text-white font-bold uppercase tracking-[0.22em] text-base sm:text-lg px-3.5 py-1 leading-none text-center rounded-t-md transition-colors group-hover:bg-coral-dark">
+        <span class="bg-coral text-white font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-xs sm:text-lg px-2.5 sm:px-3.5 py-1 leading-none text-center rounded-t-md transition-colors group-hover:bg-coral-dark">
           SOMBREROS
         </span>
-        <span class="bg-white text-coral font-bold uppercase tracking-[0.14em] text-[8.5px] sm:text-[9.5px] px-2.5 py-1 leading-none text-center border-x border-b border-coral/35 rounded-b-md">
+        <span class="bg-white text-coral font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[7px] sm:text-[9.5px] px-1.5 sm:px-2.5 py-0.5 sm:py-1 leading-none text-center border-x border-b border-coral/35 rounded-b-md">
           MEXICAN PRODUCTS & KITCHEN
         </span>
       </button>
 
       <!-- Switchable Top-Level Views: Kitchen vs Mexican Grocery -->
-      <div role="tablist" aria-label="Store View Switcher" class="inline-flex items-center p-1 rounded-full bg-navy/8 border border-navy/10">
+      <div role="tablist" aria-label="Store View Switcher" class="inline-flex items-center p-0.5 sm:p-1 rounded-full bg-navy/8 border border-navy/10 shrink">
         <button id="nav-pill-kitchen" type="button" role="tab" aria-selected="true" data-switch-view="kitchen"
-                class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all bg-navy text-white shadow-xs cursor-pointer">
+                class="px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-sm font-bold tracking-wide transition-all bg-navy text-white shadow-xs cursor-pointer whitespace-nowrap">
           Kitchen
         </button>
         <button id="nav-pill-grocery" type="button" role="tab" aria-selected="false" data-switch-view="grocery"
-                class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all text-navy/75 hover:text-navy cursor-pointer">
-          Mexican Grocery
+                class="px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-sm font-bold tracking-wide transition-all text-navy/75 hover:text-navy cursor-pointer whitespace-nowrap">
+          Grocery
         </button>
       </div>
 
       <!-- Direct Action Links -->
-      <div class="hidden md:flex items-center gap-2.5">
+      <div class="hidden md:flex items-center gap-2.5 shrink-0">
         <a href="#catering" data-kitchen-anchor
            class="px-4 py-2.5 rounded-full border border-navy/25 bg-white text-navy font-bold text-xs tracking-wider uppercase hover:border-navy hover:bg-navy hover:text-white transition-all">
           Catering
@@ -269,7 +267,7 @@
 
       <!-- Mobile Quick Order CTA -->
       <a data-config-link="onlineOrderingUrl" href="https://oftendining.com/?store_id=10937" target="_blank" rel="noopener noreferrer"
-         class="md:hidden px-3.5 py-2 rounded-full bg-coral text-white font-bold text-[11px] uppercase tracking-wider shadow-xs">
+         class="md:hidden shrink-0 px-3 py-1.5 rounded-full bg-coral text-white font-bold text-[11px] uppercase tracking-wider shadow-xs">
         Order
       </a>
     </div>
@@ -284,10 +282,8 @@
 
       <!-- =====================================================================
            1. APPLE-STYLE SCROLL-SCRUBBED SLOW-MOTION TACO HERO (#hero-scrub, 600vh)
-           - Loads 150 extracted frames from assets/hero/frames/frame_0001.webp ...
-           - White-isolated 1-pixel outer perimeter sampling (lum >= 210, sat <= 28)
-           - Asymmetric top (14%) and bottom (3.5%) alpha feathering
-           - Exponential scroll interpolation (0.14)
+           - Desktop: assets/hero/frames/frame_0001.webp ...
+           - Mobile Portrait: assets/hero/mobile-frames/frame_0001.webp ...
            ===================================================================== -->
       <section id="hero-scrub" class="relative h-[600vh]">
 
@@ -297,26 +293,26 @@
           <!-- Optional fallback video source if testing a local MP4 file -->
           <video id="taco-video" muted playsinline preload="auto" crossorigin="anonymous" class="hidden"></video>
 
-          <!-- Horizontal Edge-to-Edge Studio Canvas -->
+          <!-- Responsive Studio Canvas -->
           <canvas id="taco-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
           <!-- Top Floating Location Pill & Quick View Links -->
-          <div class="absolute top-24 inset-x-0 z-20 pointer-events-none px-4 sm:px-8">
-            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-navy/10 shadow-xs">
+          <div class="absolute top-20 sm:top-24 inset-x-0 z-20 pointer-events-none px-4 sm:px-8">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-navy/10 shadow-xs">
                 <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
-                <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-navy">
+                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-navy">
                   1151 Homer St · Downtown Vancouver
                 </span>
               </div>
 
               <div class="pointer-events-auto flex items-center gap-2">
                 <button type="button" data-switch-view="grocery"
-                        class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-navy/15 text-navy font-bold text-xs hover:border-coral hover:text-coral transition-colors shadow-xs cursor-pointer">
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-navy/15 text-navy font-bold text-[11px] sm:text-xs hover:border-coral hover:text-coral transition-colors shadow-xs cursor-pointer">
                   <span>Browse Mexican Grocery →</span>
                 </button>
                 <a href="#platters"
-                   class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-navy/15 text-navy font-bold text-xs hover:border-coral hover:text-coral transition-colors shadow-xs">
+                   class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-navy/15 text-navy font-bold text-[11px] sm:text-xs hover:border-coral hover:text-coral transition-colors shadow-xs">
                   <span>360° Platters ↓</span>
                 </a>
               </div>
@@ -324,7 +320,7 @@
           </div>
 
           <!-- Bottom-Left Subtle Local Taco MP4 File-Picker Pill -->
-          <div class="absolute bottom-5 left-4 sm:left-8 z-30">
+          <div class="hidden sm:block absolute bottom-5 left-8 z-30">
             <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-navy/15 text-[11px] font-bold text-navy hover:border-coral hover:text-coral transition-colors shadow-sm">
               <span id="taco-source-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
               <span id="taco-source-label">150 Frames · assets/hero/frames</span>
@@ -333,24 +329,24 @@
           </div>
 
           <!-- Bottom-Right Scroll Assembly Readout -->
-          <div class="absolute bottom-5 right-4 sm:right-8 z-20 pointer-events-none hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-navy/10 text-[11px] font-bold uppercase tracking-widest text-navy/70">
+          <div class="hidden sm:flex absolute bottom-5 right-8 z-20 pointer-events-none items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-navy/10 text-[11px] font-bold uppercase tracking-widest text-navy/70">
             <span id="hero-cache-status" class="text-[10px] text-navy/50">Frame 1 / 150</span>
             <span>·</span>
             <span id="hero-progress-pct" class="text-coral font-bold">0%</span>
           </div>
         </div>
 
-        <!-- Spacious Alternating Margin Callouts (115vh spacing so center taco stays open) -->
+        <!-- Spacious Alternating Margin Callouts (Bottom-aligned on mobile so taco stays clear above) -->
         <div class="relative z-20 -mt-[100vh] pointer-events-none">
           <div class="max-w-7xl mx-auto px-4 sm:px-8">
 
             <!-- Milestone 01: Preservative-Free Tortillas (Left Margin) -->
-            <div class="min-h-[115vh] flex items-center justify-start pt-16">
-              <article class="milestone-card pointer-events-auto max-w-sm rounded-3xl p-6 sm:p-7 space-y-2">
-                <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
+            <div class="min-h-[115vh] flex items-end sm:items-center justify-start pb-10 sm:pb-0 pt-16">
+              <article class="milestone-card pointer-events-auto max-w-sm rounded-3xl p-5 sm:p-7 space-y-1.5 sm:space-y-2">
+                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
                   01 · Preservative-Free Tortillas
                 </span>
-                <h1 class="font-bold text-2xl sm:text-3xl text-navy leading-tight">
+                <h1 class="font-bold text-xl sm:text-3xl text-navy leading-tight">
                   Freshly rolled corn tortillas, pressed daily.
                 </h1>
                 <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
@@ -360,12 +356,12 @@
             </div>
 
             <!-- Milestone 02: Slow-Simmered Proteins (Right Margin) -->
-            <div class="min-h-[115vh] flex items-center justify-end">
-              <article class="milestone-card pointer-events-auto max-w-sm rounded-3xl p-6 sm:p-7 space-y-2">
-                <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
+            <div class="min-h-[115vh] flex items-end sm:items-center justify-end pb-10 sm:pb-0">
+              <article class="milestone-card pointer-events-auto max-w-sm rounded-3xl p-5 sm:p-7 space-y-1.5 sm:space-y-2">
+                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
                   02 · Slow-Simmered Proteins
                 </span>
-                <h2 class="font-bold text-2xl sm:text-3xl text-navy leading-tight">
+                <h2 class="font-bold text-xl sm:text-3xl text-navy leading-tight">
                   Birria, Carnitas, Cochinita & Tinga.
                 </h2>
                 <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
@@ -375,12 +371,12 @@
             </div>
 
             <!-- Milestone 03: Garden-Crisp Garnish (Left Margin) -->
-            <div class="min-h-[115vh] flex items-center justify-start">
-              <article class="milestone-card pointer-events-auto max-w-sm rounded-3xl p-6 sm:p-7 space-y-2">
-                <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
+            <div class="min-h-[115vh] flex items-end sm:items-center justify-start pb-10 sm:pb-0">
+              <article class="milestone-card pointer-events-auto max-w-sm rounded-3xl p-5 sm:p-7 space-y-1.5 sm:space-y-2">
+                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
                   03 · Garden-Crisp Garnish
                 </span>
-                <h2 class="font-bold text-2xl sm:text-3xl text-navy leading-tight">
+                <h2 class="font-bold text-xl sm:text-3xl text-navy leading-tight">
                   Diced white onion & fresh cilantro.
                 </h2>
                 <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
@@ -390,12 +386,12 @@
             </div>
 
             <!-- Milestone 04: Small-Batch House Salsas (Right Margin) -->
-            <div class="min-h-[115vh] flex items-center justify-end">
-              <article class="milestone-card pointer-events-auto max-w-sm rounded-3xl p-6 sm:p-7 space-y-2">
-                <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
+            <div class="min-h-[115vh] flex items-end sm:items-center justify-end pb-10 sm:pb-0">
+              <article class="milestone-card pointer-events-auto max-w-sm rounded-3xl p-5 sm:p-7 space-y-1.5 sm:space-y-2">
+                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
                   04 · Small-Batch House Salsas
                 </span>
-                <h2 class="font-bold text-2xl sm:text-3xl text-navy leading-tight">
+                <h2 class="font-bold text-xl sm:text-3xl text-navy leading-tight">
                   Verde Cruda, Roja Picosa & fresh lime.
                 </h2>
                 <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
@@ -405,10 +401,10 @@
             </div>
 
             <!-- Milestone 05: Made to Order in Yaletown Finale (Centered) -->
-            <div class="min-h-[115vh] flex items-end justify-center pb-14">
-              <article class="milestone-card pointer-events-auto w-full max-w-xl rounded-3xl p-7 sm:p-9 text-center space-y-5">
+            <div class="min-h-[115vh] flex items-end justify-center pb-10 sm:pb-14">
+              <article class="milestone-card pointer-events-auto w-full max-w-xl rounded-3xl p-6 sm:p-9 text-center space-y-4 sm:space-y-5">
                 <div class="space-y-1.5">
-                  <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
+                  <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
                     05 · Made to Order in Yaletown
                   </span>
                   <h2 class="font-bold text-2xl sm:text-4xl text-navy leading-tight">
@@ -418,7 +414,7 @@
                     Order hot street tacos and platters for pickup via Orfan, or inspect our 360° studio platters below.
                   </p>
                 </div>
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
                   <a data-config-link="onlineOrderingUrl" href="https://oftendining.com/?store_id=10937" target="_blank" rel="noopener noreferrer"
                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-coral text-white font-bold text-xs sm:text-sm tracking-wider uppercase hover:bg-coral-dark transition-all shadow-lg shadow-coral/25">
                     <span>ORDER ONLINE (ORFAN)</span>
@@ -440,12 +436,11 @@
       <div id="hero-to-platters-bridge" class="h-10 w-full pointer-events-none"></div>
 
       <!-- =====================================================================
-           2. INTERACTIVE 360° STUDIO PLATTER TURNTABLES (#platters) — ABOVE SALSAS
+           2. INTERACTIVE 360° STUDIO PLATTER TURNTABLES (#platters)
            ===================================================================== -->
       <section id="platters" class="py-16 sm:py-24 bg-studio text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
 
-          <!-- Header -->
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div class="space-y-2 max-w-2xl">
               <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
@@ -543,7 +538,6 @@
           <!-- Interactive Turntable Theater + Dish Customization Panel -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
 
-            <!-- Left 7 Columns: Drag-to-Rotate Canvas & Scrubber -->
             <div class="lg:col-span-7 space-y-3.5">
               <div id="turntable-stage"
                    class="relative aspect-[4/3] w-full rounded-3xl overflow-hidden bg-studio-card border border-white/12 select-none cursor-grab active:cursor-grabbing shadow-2xl">
@@ -566,7 +560,6 @@
                 </div>
               </div>
 
-              <!-- 0°–360° Scrubber Wheel & Auto-Spin Toggle -->
               <div class="bg-studio-card border border-white/12 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center gap-3.5">
                 <button id="turntable-autospin-btn" type="button"
                         class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-coral text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
@@ -583,7 +576,6 @@
               </div>
             </div>
 
-            <!-- Right 5 Columns: Selected Platter Details & Protein/Side Pills -->
             <div class="lg:col-span-5 bg-studio-card border border-white/12 rounded-3xl p-6 sm:p-8 space-y-5">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-3">
@@ -602,7 +594,6 @@
                 </p>
               </div>
 
-              <!-- Interactive Protein & Side Customization Pills -->
               <div class="pt-4 border-t border-white/10 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/55">
@@ -636,7 +627,7 @@
       </section>
 
       <!-- =====================================================================
-           3. COMPACT HORIZONTAL HOUSE SALSAS SECTION (#salsas) — BELOW TURNTABLES
+           3. COMPACT HORIZONTAL HOUSE SALSAS SECTION (#salsas)
            ===================================================================== -->
       <section id="salsas" class="py-16 sm:py-20 bg-cream border-b border-navy/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
@@ -699,7 +690,6 @@
           <!-- 2x2 Compact Horizontal Cards Grid -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-            <!-- Salsa 1: Verde Cruda -->
             <article class="group bg-white rounded-2xl p-3.5 sm:p-4 border border-navy/10 hover:border-coral transition-all flex items-center gap-4 shadow-2xs">
               <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-studio flex items-center justify-center">
                 <div class="absolute inset-0 bg-gradient-to-br from-[#1D2B19] to-[#121316] flex flex-col items-center justify-center p-2 text-center">
@@ -733,7 +723,6 @@
               </div>
             </article>
 
-            <!-- Salsa 2: Sombreros Roja Picosa -->
             <article class="group bg-white rounded-2xl p-3.5 sm:p-4 border border-navy/10 hover:border-coral transition-all flex items-center gap-4 shadow-2xs">
               <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-studio flex items-center justify-center">
                 <div class="absolute inset-0 bg-gradient-to-br from-[#2E1514] to-[#121316] flex flex-col items-center justify-center p-2 text-center">
@@ -767,7 +756,6 @@
               </div>
             </article>
 
-            <!-- Salsa 3: Salsa Roja -->
             <article class="group bg-white rounded-2xl p-3.5 sm:p-4 border border-navy/10 hover:border-coral transition-all flex items-center gap-4 shadow-2xs">
               <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-studio flex items-center justify-center">
                 <div class="absolute inset-0 bg-gradient-to-br from-[#2B1916] to-[#121316] flex flex-col items-center justify-center p-2 text-center">
@@ -801,7 +789,6 @@
               </div>
             </article>
 
-            <!-- Salsa 4: Sombreros Verde Classica -->
             <article class="group bg-white rounded-2xl p-3.5 sm:p-4 border border-navy/10 hover:border-coral transition-all flex items-center gap-4 shadow-2xs">
               <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-studio flex items-center justify-center">
                 <div class="absolute inset-0 bg-gradient-to-br from-[#232B18] to-[#121316] flex flex-col items-center justify-center p-2 text-center">
@@ -845,7 +832,6 @@
       <section id="catering" class="py-16 sm:py-20 bg-white border-b border-navy/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
 
-          <!-- Compact Interactive Catering Spread Estimator -->
           <div class="bg-navy text-white rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-6 space-y-3">
               <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
@@ -858,7 +844,6 @@
                 Slide your guest count to preview a ready-to-serve Sombreros catering spread with warm preservative-free tortillas, slow-braised proteins, rice, beans, and house salsas.
               </p>
 
-              <!-- Guest Headcount Slider -->
               <div class="pt-3 space-y-2">
                 <div class="flex items-center justify-between text-xs font-bold">
                   <span class="uppercase tracking-wider text-white/70">Estimated Guests</span>
@@ -875,7 +860,6 @@
               </div>
             </div>
 
-            <!-- Live Spread Breakdown & Inquiry CTA -->
             <div class="lg:col-span-6 bg-white/8 border border-white/15 rounded-2xl p-6 space-y-4">
               <div class="grid grid-cols-3 gap-3 text-center">
                 <div class="bg-navy/70 rounded-xl p-3 border border-white/10">
@@ -907,7 +891,6 @@
             </div>
           </div>
 
-          <!-- Featured & Tagged Social Mentions -->
           <div id="mentions" class="space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
@@ -985,7 +968,6 @@
          ======================================================================= -->
     <div id="view-grocery" data-view="grocery" class="hidden">
 
-      <!-- Grocery Hero Header -->
       <section class="bg-navy text-white py-14 sm:py-20 border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div class="space-y-3 max-w-2xl">
@@ -1013,9 +995,6 @@
         </div>
       </section>
 
-      <!-- =====================================================================
-           2A. TOP BESTSELLERS & FRESH FRIDGE VISUAL CAROUSEL
-           ===================================================================== -->
       <section class="py-14 sm:py-16 bg-cream border-b border-navy/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
 
@@ -1029,7 +1008,6 @@
               </h2>
             </div>
 
-            <!-- Scroll Left / Right Carousel Controls -->
             <div class="flex items-center gap-2">
               <button id="carousel-prev-btn" type="button" aria-label="Scroll bestsellers left"
                       class="w-10 h-10 rounded-full bg-white border border-navy/15 text-navy font-bold hover:border-coral hover:text-coral transition-colors cursor-pointer">
@@ -1042,7 +1020,6 @@
             </div>
           </div>
 
-          <!-- Category Filter Pills for Bestsellers Carousel -->
           <div role="tablist" aria-label="Filter Bestsellers" class="flex flex-wrap gap-2">
             <button type="button" data-bestseller-cat="all"
                     class="bestseller-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-navy text-white transition-all cursor-pointer">
@@ -1066,20 +1043,14 @@
             </button>
           </div>
 
-          <!-- Horizontal Scrollable Visual Cards Track -->
           <div id="bestsellers-track" class="flex gap-4 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory">
-            <!-- Populated cleanly via JS from SITE_CONFIG.groceryTopItems -->
           </div>
         </div>
       </section>
 
-      <!-- =====================================================================
-           2B. LIVE POS STOCK & PRICE DIRECTORY
-           ===================================================================== -->
       <section class="py-14 sm:py-20 bg-white border-b border-navy/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
 
-          <!-- Header & POS JSON/CSV Preview Loader -->
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div class="space-y-1.5 max-w-2xl">
               <div class="inline-flex items-center gap-2">
@@ -1105,16 +1076,13 @@
             </div>
           </div>
 
-          <!-- Search & Filter Controls Bar -->
           <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-navy/10 space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-              <!-- Instant Search Input -->
               <div class="md:col-span-6 relative">
                 <input id="pos-search-input" type="search" placeholder="Search by product name, brand, chili, or SKU (e.g., Guajillo, Masa, Jarritos)…"
                        class="w-full px-4 py-3 rounded-xl bg-white border border-navy/15 text-sm text-navy placeholder:text-navy/45 focus:outline-none focus:border-coral" />
               </div>
 
-              <!-- Stock Status Filter Pills -->
               <div class="md:col-span-6 flex flex-wrap items-center md:justify-end gap-2">
                 <button type="button" data-pos-status="all"
                         class="pos-status-btn px-3.5 py-2 rounded-full text-xs font-bold bg-navy text-white transition-colors cursor-pointer">
@@ -1131,7 +1099,6 @@
               </div>
             </div>
 
-            <!-- Aisle / Category Filter Pills -->
             <div id="pos-aisle-pills" class="flex flex-wrap gap-1.5 pt-1 border-t border-navy/10">
               <button type="button" data-pos-aisle="All" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-coral text-white transition-colors cursor-pointer">All Aisles</button>
               <button type="button" data-pos-aisle="Fresh Fridge" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Fresh Fridge</button>
@@ -1143,7 +1110,6 @@
             </div>
           </div>
 
-          <!-- Results Count & Compact Responsive Table -->
           <div class="flex items-center justify-between text-xs font-bold text-navy/65 px-1">
             <span id="pos-results-count">Showing items</span>
             <span>In-store pickup & shopping at 1151 Homer St</span>
@@ -1161,7 +1127,6 @@
                 </tr>
               </thead>
               <tbody id="pos-table-body" class="divide-y divide-navy/8 text-sm">
-                <!-- Populated cleanly via JS -->
               </tbody>
             </table>
           </div>
@@ -1181,7 +1146,6 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
 
-        <!-- Brand Lockup & Community Attributes -->
         <div class="lg:col-span-5 space-y-4">
           <div class="inline-flex flex-col">
             <span class="bg-coral text-white font-bold uppercase tracking-[0.22em] text-lg px-4 py-1.5 leading-none text-center rounded-t-md">
@@ -1201,7 +1165,6 @@
           </div>
         </div>
 
-        <!-- Visit & Contact -->
         <div class="lg:col-span-4 space-y-3">
           <h3 class="text-xs font-bold uppercase tracking-[0.22em] text-coral">Visit & Contact</h3>
           <p class="font-bold text-white text-base">1151 Homer St, Downtown Vancouver, BC V6B 2Y1</p>
@@ -1221,7 +1184,6 @@
           </div>
         </div>
 
-        <!-- Daily Hours -->
         <div class="lg:col-span-3 space-y-3">
           <h3 class="text-xs font-bold uppercase tracking-[0.22em] text-coral">Hours</h3>
           <ul class="space-y-2 text-xs sm:text-sm text-white/80">
@@ -1229,9 +1191,13 @@
               <span>Sun – Thu</span>
               <span class="font-bold text-white">12:00 PM – 8:00 PM</span>
             </li>
-            <li class="flex justify-between gap-4 pb-1">
-              <span>Fri – Sat</span>
+            <li class="flex justify-between gap-4 border-b border-white/10 pb-1.5">
+              <span>Friday</span>
               <span class="font-bold text-white">11:30 AM – 8:00 PM</span>
+            </li>
+            <li class="flex justify-between gap-4 pb-1">
+              <span>Saturday</span>
+              <span class="font-bold text-white">11:00 AM – 8:00 PM</span>
             </li>
           </ul>
         </div>
@@ -1255,19 +1221,22 @@
        CENTRALIZED SITE_CONFIG + INTERACTIVE ENGINE
        ========================================================================= -->
   <script>
-    /**
-     * =========================================================================
-     * SITE_CONFIG — Single Source of Truth for GitHub Pages Maintenance
-     * Edit URLs, frame paths, turntable MP4s, salsa photos, bestsellers, and POS feed here.
-     * =========================================================================
-     */
     const SITE_CONFIG = {
       onlineOrderingUrl: "https://oftendining.com/?store_id=10937",
       posInventoryFeedUrl: "assets/pos-inventory.json",
       instagramUrl: "https://www.instagram.com/sombrerosvan/",
       facebookUrl: "https://www.facebook.com/SombrerosVan/",
+      // Desktop landscape frames
       heroFrames: {
         folder: "assets/hero/frames",
+        prefix: "frame_",
+        ext: "webp",
+        count: 150,
+        padLength: 4
+      },
+      // Mobile 9:16 portrait frames (loaded automatically on mobile/portrait screens)
+      heroMobileFrames: {
+        folder: "assets/hero/mobile-frames",
         prefix: "frame_",
         ext: "webp",
         count: 150,
@@ -1518,14 +1487,14 @@
 
         if (pillKitchen && pillGrocery) {
           if (isGrocery) {
-            pillKitchen.className = "px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all text-navy/75 hover:text-navy cursor-pointer";
+            pillKitchen.className = "px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-sm font-bold tracking-wide transition-all text-navy/75 hover:text-navy cursor-pointer whitespace-nowrap";
             pillKitchen.setAttribute("aria-selected", "false");
-            pillGrocery.className = "px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all bg-navy text-white shadow-xs cursor-pointer";
+            pillGrocery.className = "px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-sm font-bold tracking-wide transition-all bg-navy text-white shadow-xs cursor-pointer whitespace-nowrap";
             pillGrocery.setAttribute("aria-selected", "true");
           } else {
-            pillKitchen.className = "px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all bg-navy text-white shadow-xs cursor-pointer";
+            pillKitchen.className = "px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-sm font-bold tracking-wide transition-all bg-navy text-white shadow-xs cursor-pointer whitespace-nowrap";
             pillKitchen.setAttribute("aria-selected", "true");
-            pillGrocery.className = "px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all text-navy/75 hover:text-navy cursor-pointer";
+            pillGrocery.className = "px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-sm font-bold tracking-wide transition-all text-navy/75 hover:text-navy cursor-pointer whitespace-nowrap";
             pillGrocery.setAttribute("aria-selected", "false");
           }
         }
@@ -1561,9 +1530,7 @@
       }
 
       // =======================================================================
-      // 2. HERO SCROLL-SCRUBBED TACO CANVAS (150 Extracted WebP Frames)
-      //    - White-Isolated 1-Pixel Outer Perimeter Sampling (lum >= 210, sat <= 28)
-      //    - Exponential Scroll Interpolation (0.14)
+      // 2. HERO SCROLL-SCRUBBED TACO CANVAS (Desktop Landscape vs Mobile 9:16)
       // =======================================================================
       const heroSection = document.getElementById("hero-scrub");
       const heroBridge = document.getElementById("hero-to-platters-bridge");
@@ -1581,22 +1548,41 @@
       let smoothScrollProgress = 0;
       let lastSeekTime = -1;
       let usingCustomVideoOverride = false;
-      let loadedFrameCount = 0;
       let lastSampledFrameIdx = -1;
+      let activeHeroMode = "";
+      let heroFrameImages = [];
+      let activeFrameConfig = SITE_CONFIG.heroFrames;
 
-      const { folder, prefix, ext, count, padLength } = SITE_CONFIG.heroFrames;
-      const heroFrameImages = Array.from({ length: count }, (_, i) => {
-        const img = new Image();
-        const num = String(i + 1).padStart(padLength, "0");
-        img.src = `${folder}/${prefix}${num}.${ext}`;
-        img.addEventListener("load", () => {
-          loadedFrameCount++;
-          if (i === 0) {
-            sampleWhiteIsolatedPerimeter(img, img.naturalWidth, img.naturalHeight);
-          }
+      function isMobilePortraitViewport() {
+        return window.innerWidth < 768 || window.innerHeight > window.innerWidth * 1.1;
+      }
+
+      function initHeroFrameSequence() {
+        const useMobile = isMobilePortraitViewport();
+        const nextMode = useMobile ? "mobile" : "desktop";
+        if (nextMode === activeHeroMode && heroFrameImages.length > 0) return;
+
+        activeHeroMode = nextMode;
+        activeFrameConfig = useMobile ? SITE_CONFIG.heroMobileFrames : SITE_CONFIG.heroFrames;
+        lastSampledFrameIdx = -1;
+
+        if (tacoSourceLabel && !usingCustomVideoOverride) {
+          tacoSourceLabel.textContent = `${activeFrameConfig.count} Frames · ${activeFrameConfig.folder}`;
+        }
+
+        const { folder, prefix, ext, count, padLength } = activeFrameConfig;
+        heroFrameImages = Array.from({ length: count }, (_, i) => {
+          const img = new Image();
+          const num = String(i + 1).padStart(padLength, "0");
+          img.src = `${folder}/${prefix}${num}.${ext}`;
+          img.addEventListener("load", () => {
+            if (i === 0) {
+              sampleWhiteIsolatedPerimeter(img, img.naturalWidth, img.naturalHeight);
+            }
+          });
+          return img;
         });
-        return img;
-      });
+      }
 
       const rawSamplerCanvas = document.createElement("canvas");
       const rawSamplerCtx = rawSamplerCanvas.getContext("2d", { willReadFrequently: true });
@@ -1664,7 +1650,7 @@
             heroBridge.style.background = `linear-gradient(180deg, ${bottomHex} 0%, #121316 100%)`;
           }
         } catch (err) {
-          // Ignore canvas read errors if applicable
+          // Graceful fallback if cross-origin prevents pixel sampling
         }
       }
 
@@ -1691,8 +1677,8 @@
 
       function drawFallbackTacoSequence(ctx, cw, ch, p) {
         const cx = cw * 0.5;
-        const cy = ch * 0.53;
-        const unit = Math.min(cw * 0.42, ch * 0.42, 340);
+        const cy = ch * 0.45;
+        const unit = Math.min(cw * 0.44, ch * 0.34, 340);
 
         const shadowGrad = ctx.createRadialGradient(cx, cy + unit * 0.36, unit * 0.05, cx, cy + unit * 0.36, unit * 0.85);
         shadowGrad.addColorStop(0, "rgba(11, 27, 50, 0.14)");
@@ -1710,12 +1696,6 @@
         ctx.beginPath();
         ctx.ellipse(0, -unit * 0.05, unit * 0.68, unit * 0.44, -0.06, Math.PI, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "rgba(145, 92, 34, 0.28)";
-        [[-0.25, -0.22, 0.07], [0.18, -0.26, 0.06], [0.02, -0.15, 0.05]].forEach(([ox, oy, r]) => {
-          ctx.beginPath();
-          ctx.arc(unit * ox, unit * oy, unit * r, 0, Math.PI * 2);
-          ctx.fill();
-        });
         ctx.restore();
 
         if (p > 0.15) {
@@ -1726,60 +1706,6 @@
           ctx.fillStyle = "#6E2E1E";
           ctx.beginPath();
           ctx.ellipse(cx, dropY, unit * 0.52, unit * 0.2, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = "#8C3D27";
-          for (let i = -4; i <= 4; i++) {
-            ctx.beginPath();
-            ctx.ellipse(cx + i * unit * 0.095, dropY + ((i % 2) * 6 - 3), unit * 0.08, unit * 0.055, i * 0.2, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-
-        if (p > 0.42) {
-          const t3 = Math.min(1, (p - 0.42) / 0.3);
-          const garnishOffset = -(1 - t3) * unit * 0.52;
-          ctx.save();
-          ctx.globalAlpha = Math.min(1, t3 * 1.5);
-          ctx.fillStyle = "#FFFFFF";
-          [[-0.28, -0.12], [-0.12, -0.16], [0.05, -0.14], [0.22, -0.11], [-0.04, -0.09], [0.15, -0.17]].forEach(([ox, oy]) => {
-            ctx.fillRect(cx + ox * unit, cy + oy * unit + garnishOffset, 10, 10);
-          });
-          ctx.fillStyle = "#3F7D3B";
-          [[-0.22, -0.15], [-0.06, -0.13], [0.11, -0.15], [0.27, -0.12], [0.01, -0.18]].forEach(([ox, oy]) => {
-            ctx.beginPath();
-            ctx.ellipse(cx + ox * unit, cy + oy * unit + garnishOffset, 11, 6, 0.4, 0, Math.PI * 2);
-            ctx.fill();
-          });
-          ctx.restore();
-        }
-
-        if (p > 0.68) {
-          const t4 = Math.min(1, (p - 0.68) / 0.28);
-          const salsaDrop = -(1 - t4) * unit * 0.45;
-          ctx.save();
-          ctx.globalAlpha = Math.min(1, t4 * 1.5);
-          ctx.strokeStyle = "#78A846";
-          ctx.lineWidth = 10;
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.moveTo(cx - unit * 0.34, cy - unit * 0.12 + salsaDrop);
-          ctx.bezierCurveTo(
-            cx - unit * 0.12, cy - unit * 0.22 + salsaDrop,
-            cx + unit * 0.12, cy - unit * 0.04 + salsaDrop,
-            cx + unit * 0.34, cy - unit * 0.13 + salsaDrop
-          );
-          ctx.stroke();
-
-          ctx.translate(cx + unit * 0.56, cy + unit * 0.16 + salsaDrop * 0.6);
-          ctx.rotate(-0.35);
-          ctx.fillStyle = "#4B8B2B";
-          ctx.beginPath();
-          ctx.arc(0, 0, unit * 0.16, 0, Math.PI);
-          ctx.fill();
-          ctx.fillStyle = "#A7D96C";
-          ctx.beginPath();
-          ctx.arc(0, 0, unit * 0.13, 0, Math.PI);
           ctx.fill();
           ctx.restore();
         }
@@ -1810,19 +1736,20 @@
         tacoCtx.scale(dpr, dpr);
         tacoCtx.clearRect(0, 0, cw, ch);
 
+        const total = activeFrameConfig.count;
         const desiredIdx = Math.min(
-          count - 1,
-          Math.max(0, Math.round(smoothScrollProgress * (count - 1)))
+          total - 1,
+          Math.max(0, Math.round(smoothScrollProgress * (total - 1)))
         );
 
         if (heroCacheStatus) {
-          heroCacheStatus.textContent = `Frame ${desiredIdx + 1} / ${count}`;
+          heroCacheStatus.textContent = `Frame ${desiredIdx + 1} / ${total}`;
         }
 
         if (!usingCustomVideoOverride) {
           let frameToDraw = heroFrameImages[desiredIdx];
           if (!frameToDraw || !frameToDraw.complete || frameToDraw.naturalWidth === 0) {
-            for (let offset = 1; offset < count; offset++) {
+            for (let offset = 1; offset < total; offset++) {
               const prev = heroFrameImages[desiredIdx - offset];
               if (prev && prev.complete && prev.naturalWidth > 0) {
                 frameToDraw = prev;
@@ -1837,15 +1764,22 @@
           }
 
           if (frameToDraw && frameToDraw.complete && frameToDraw.naturalWidth > 0) {
-            const scale = cw / frameToDraw.naturalWidth;
-            const drawW = cw;
-            const drawH = frameToDraw.naturalHeight * scale;
-            const dy = (ch - drawH) * 0.5;
-            tacoCtx.drawImage(frameToDraw, 0, dy, drawW, drawH);
+            const iw = frameToDraw.naturalWidth;
+            const ih = frameToDraw.naturalHeight;
+            // On mobile portrait, fill viewport cleanly with cover-style scaling; on desktop, fit width
+            const isPortraitAsset = ih > iw;
+            const scale = isPortraitAsset
+              ? Math.max(cw / iw, ch / ih)
+              : (cw / iw);
+            const drawW = iw * scale;
+            const drawH = ih * scale;
+            const dx = (cw - drawW) * 0.5;
+            const dy = isPortraitAsset ? (ch - drawH) * 0.42 : (ch - drawH) * 0.5;
+            tacoCtx.drawImage(frameToDraw, dx, dy, drawW, drawH);
 
             if (desiredIdx !== lastSampledFrameIdx) {
               lastSampledFrameIdx = desiredIdx;
-              sampleWhiteIsolatedPerimeter(frameToDraw, frameToDraw.naturalWidth, frameToDraw.naturalHeight);
+              sampleWhiteIsolatedPerimeter(frameToDraw, iw, ih);
             }
           } else {
             drawFallbackTacoSequence(tacoCtx, cw, ch, smoothScrollProgress);
@@ -1853,11 +1787,11 @@
         } else if (heroVideoReady && tacoVideo && tacoVideo.duration > 0) {
           const vw = tacoVideo.videoWidth || 1280;
           const vh = tacoVideo.videoHeight || 720;
-          const scale = cw / vw;
-          const drawW = cw;
+          const isPortraitVideo = vh > vw;
+          const scale = isPortraitVideo ? Math.max(cw / vw, ch / vh) : (cw / vw);
+          const drawW = vw * scale;
           const drawH = vh * scale;
-          const dy = (ch - drawH) * 0.5;
-          tacoCtx.drawImage(tacoVideo, 0, dy, drawW, drawH);
+          tacoCtx.drawImage(tacoVideo, (cw - drawW) * 0.5, (ch - drawH) * 0.5, drawW, drawH);
         } else {
           drawFallbackTacoSequence(tacoCtx, cw, ch, smoothScrollProgress);
         }
@@ -1873,8 +1807,12 @@
         targetScrollProgress = scrolled / scrollable;
       }
 
+      initHeroFrameSequence();
       window.addEventListener("scroll", updateHeroScrollTarget, { passive: true });
-      window.addEventListener("resize", updateHeroScrollTarget, { passive: true });
+      window.addEventListener("resize", () => {
+        initHeroFrameSequence();
+        updateHeroScrollTarget();
+      }, { passive: true });
       updateHeroScrollTarget();
 
       // =======================================================================
