@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sombreros, Mexican Products &amp; Kitchen | Downtown Vancouver Taqueria &amp; Grocer</title>
+  <meta name="description" content="Authentic Mexican products, preservative-free fresh corn tortillas, small-batch house salsas, and hot street tacos at 1151 Homer St, Downtown Vancouver, BC V6B 2Y1. Order online via Orfan or browse our Mexican Grocery." />
+
+  <!-- Brand Typography: Glacial Indifference + Plus Jakarta Sans Fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.cdnfonts.com/css/glacial-indifference-2" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coral: {
+              DEFAULT: '#EB4C4B',
+              dark: '#D43B3A',
+              soft: '#FDECEC'
+            },
+            navy: {
+              DEFAULT: '#0B1B32',
+              light: '#162C4D'
+            },
+            cream: {
+              DEFAULT: '#FAF8F5',
+              warm: '#F3EFE8'
+            },
+            studio: {
+              DEFAULT: '#121316',
+              card: '#1A1C21',
+              border: '#2A2D35'
+            }
+          },
+          fontFamily: {
+            brand: ['"Glacial Indifference"', '"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Schema.org Structured Data for Restaurant + Mexican Grocery Store SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["Restaurant", "GroceryStore"],
+        "@id": "https://sombreros.ca/#organization",
+        "name": "Sombreros, Mexican Products & Kitchen",
+        "description": "Authentic Mexican specialty grocery store, fresh fridge market, preservative-free tortillas, small-batch salsas, and hot street taqueria in Downtown Vancouver.",
+        "servesCuisine": "Mexican",
+        "priceRange": "$$",
+        "telephone": "+1-604-879-3089",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1151 Homer St",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "postalCode": "V6B 2Y1",
+          "addressCountry": "CA"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 49.2757,
+          "longitude": -123.1221
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+            "opens": "12:00",
+            "closes": "20:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Friday", "Saturday"],
+            "opens": "11:30",
+            "closes": "20:00"
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/sombrerosvan/",
+          "https://www.facebook.com/SombrerosVan/"
+        ],
+        "hasMenu": {
+          "@type": "Menu",
+          "hasMenuSection": [
+            {
+              "@type": "MenuSection",
+              "name": "Hot Kitchen Platters & Tacos",
+              "hasMenuItem": [
+                { "@type": "MenuItem", "name": "2x 6\" Quesabirria with Consommé", "offers": { "@type": "Offer", "price": "16.99", "priceCurrency": "CAD" } },
+                { "@type": "MenuItem", "name": "3x Street Tacos Platter", "offers": { "@type": "Offer", "price": "18.99", "priceCurrency": "CAD" } },
+                { "@type": "MenuItem", "name": "Verde Enchiladas x3", "offers": { "@type": "Offer", "price": "18.99", "priceCurrency": "CAD" } },
+                { "@type": "MenuItem", "name": "Chilaquiles Verdes", "offers": { "@type": "Offer", "price": "18.99", "priceCurrency": "CAD" } },
+                { "@type": "MenuItem", "name": "Banana-Leaf Tamales (Verde or Roja)", "offers": { "@type": "Offer", "price": "7.99", "priceCurrency": "CAD" } }
+              ]
+            },
+            {
+              "@type": "MenuSection",
+              "name": "Small-Batch House Salsas",
+              "hasMenuItem": [
+                { "@type": "MenuItem", "name": "Verde Cruda", "offers": { "@type": "Offer", "price": "8.99", "priceCurrency": "CAD" } },
+                { "@type": "MenuItem", "name": "Sombreros Roja Picosa", "offers": { "@type": "Offer", "price": "8.99", "priceCurrency": "CAD" } },
+                { "@type": "MenuItem", "name": "Salsa Roja", "offers": { "@type": "Offer", "price": "8.99", "priceCurrency": "CAD" } },
+                { "@type": "MenuItem", "name": "Sombreros Verde Classica", "offers": { "@type": "Offer", "price": "8.99", "priceCurrency": "CAD" } }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      /* Updated dynamically from white-isolated 1px outer perimeter sampling */
+      --hero-top-color: #FFFFFF;
+      --hero-mid-color: #FCFBF9;
+      --hero-bottom-color: #FAF8F5;
+    }
+
+    /* Keep html/body free of overflow:hidden or transforms so position:sticky works reliably */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Glacial Indifference', 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF8F5;
+      color: #0B1B32;
+    }
+
+    /* Sticky Hero Stage Background synced to white-isolated top/mid/bottom tones */
+    #hero-sticky-stage {
+      background: linear-gradient(
+        180deg,
+        var(--hero-top-color) 0%,
+        var(--hero-mid-color) 52%,
+        var(--hero-bottom-color) 100%
+      );
+    }
+
+    /* Asymmetric top (14%) and minimal bottom (3.5%) alpha feather mask on #taco-canvas */
+    #taco-canvas {
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 14%,
+        black 96.5%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 14%,
+        black 96.5%,
+        transparent 100%
+      );
+    }
+
+    /* Smooth transition bridge from sampled bottom white/cream into studio charcoal #121316 */
+    #hero-to-platters-bridge {
+      background: linear-gradient(
+        180deg,
+        var(--hero-bottom-color) 0%,
+        #121316 100%
+      );
+    }
+
+    /* Floating Apple-style editorial callout cards */
+    .milestone-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(11, 27, 50, 0.09);
+      box-shadow: 0 20px 44px -14px rgba(11, 27, 50, 0.14);
+    }
+
+    /* Hide scrollbar cleanly on horizontal bestseller strip while preserving touch/wheel scrolling */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom range sliders for 360° turntable and catering estimator */
+    input[type="range"].brand-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].brand-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #EB4C4B;
+      border: 3px solid #FFFFFF;
+      cursor: grab;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    input[type="range"].brand-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #EB4C4B;
+      border: 3px solid #FFFFFF;
+      cursor: grab;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-cream text-navy antialiased selection:bg-coral selection:text-white">
+
+  <!-- =========================================================================
+       TOP STICKY HEADER WITH TWO-PAGE SWITCHER (Kitchen vs Mexican Grocery)
+       ========================================================================= -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-3">
+
+      <!-- Authentic Stacked Coral-Red & White Brand Lockup -->
+      <button type="button" data-switch-view="kitchen" class="inline-flex flex-col shrink-0 group text-left focus:outline-none cursor-pointer" aria-label="Sombreros, Mexican Products & Kitchen Home">
+        <span class="bg-coral text-white font-bold uppercase tracking-[0.22em] text-base sm:text-lg px-3.5 py-1 leading-none text-center rounded-t-md transition-colors group-hover:bg-coral-dark">
+          SOMBREROS
+        </span>
+        <span class="bg-white text-coral font-bold uppercase tracking-[0.14em] text-[8.5px] sm:text-[9.5px] px-2.5 py-1 leading-none text-center border-x border-b border-coral/35 rounded-b-md">
+          MEXICAN PRODUCTS &amp; KITCHEN
+        </span>
+      </button>
+
+      <!-- Switchable Top-Level Views: Kitchen vs Mexican Grocery -->
+      <div role="tablist" aria-label="Store View Switcher" class="inline-flex items-center p-1 rounded-full bg-navy/8 border border-navy/10">
+        <button id="nav-pill-kitchen" type="button" role="tab" aria-selected="true" data-switch-view="kitchen"
+                class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all bg-navy text-white shadow-xs cursor-pointer">
+          Kitchen
+        </button>
+        <button id="nav-pill-grocery" type="button" role="tab" aria-selected="false" data-switch-view="grocery"
+                class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all text-navy/75 hover:text-navy cursor-pointer">
+          Mexican Grocery
+        </button>
+      </div>
+
+      <!-- Direct Action Links -->
+      <div class="hidden md:flex items-center gap-2.5">
+        <a href="#catering" data-kitchen-anchor
+           class="px-4 py-2.5 rounded-full border border-navy/25 bg-white text-navy font-bold text-xs tracking-wider uppercase hover:border-navy hover:bg-navy hover:text-white transition-all">
+          Catering
+        </a>
+        <a data-config-link="onlineOrderingUrl" href="https://oftendining.com/?store_id=10937" target="_blank" rel="noopener noreferrer"
+           class="px-5 py-2.5 rounded-full bg-coral text-white font-bold text-xs tracking-wider uppercase hover:bg-coral-dark transition-all shadow-md shadow-coral/20">
+          Order Online (Orfan)
+        </a>
+      </div>
+
+      <!-- Mobile Quick Order CTA -->
+      <a data-config-link="onlineOrderingUrl" href="https://oftendining.com/?store_id=10937" target="_blank" rel="noopener noreferrer"
+         class="md:hidden px-3.5 py-2 rounded-full bg-coral text-white font-bold text-[11px] uppercase tracking-wider shadow-xs">
+        Order
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =======================================================================
+         VIEW 1: KITCHEN LANDING VIEW (data-view="kitchen")
+         ======================================================================= -->
+    <div id="view-kitchen" data-view="kitchen">
+
+      <!-- =====================================================================
+           1. APPLE-STYLE SCROLL-SCRUBBED SLOW-MOTION TACO HERO (#hero-scrub, 600vh)
+           - 100vh sticky viewport stage with horizontal width-fit canvas
+           - White-isolated 1-pixel outer perimeter sampling (lum >= 210, sat <= 28)
+           - Asymmetric top (14%) and bottom (3.5%) alpha feathering
+           - ImageBitmap RAM frame extraction (up to 90 frames) + exponential lerp
+           ===================================================================== -->
+      <section id="hero-scrub" class="relative h-[600vh]">
+
+        <!-- Sticky Full-Viewport Stage -->
+        <div id="hero-sticky-stage" class="sticky top-0 h-screen w-screen overflow-hidden flex items-center justify-center">
+
+          <!-- Hidden video source for assets/taco-hero.mp4 -->
+          <video id="taco-video" muted playsinline preload="auto" crossorigin="anonymous" class="hidden"></video>
+
+          <!-- Horizontal Edge-to-Edge Studio Canvas -->
+          <canvas id="taco-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+          <!-- Top Floating Location Pill & Quick View Links -->
+          <div class="absolute top-24 inset-x-0 z-20 pointer-events-none px-4 sm:px-8">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-navy/10 shadow-xs">
+                <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+                <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-navy">
+                  1151 Homer St · Downtown Vancouver
+                </span>
+              </div>
+
+              <div class="pointer-events-auto flex items-center gap-2">
+                <button type="button" data-switch-view="grocery"
+                        class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-navy/15 text-navy font-bold text-xs hover:border-coral hover:text-coral transition-colors shadow-xs cursor-pointer">
+                  <span>Browse Mexican Grocery →</span>
+                </button>
+                <a href="#platters"
+                   class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-navy/15 text-navy font-bold text-xs hover:border-coral hover:text-coral transition-colors shadow-xs">
+                  <span>360° Platters ↓</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom-Left Subtle Local Taco MP4 File-Picker Pill -->
+          <div class="absolute bottom-5 left-4 sm:left-8 z-30">
+            <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-navy/15 text-[11px] font-bold text-navy hover:border-coral hover:text-coral transition-colors shadow-sm">
+              <span id="taco-source-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+              <span id="taco-source-label">Preview Local Taco MP4</span>
+              <input id="taco-file-input" type="file" accept="video/mp4,video/webm,video/*" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Bottom-Right Scroll Assembly Readout -->
+          <div class="absolute bottom-5 right-4 sm:right-8 z-20 pointer-events-none hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-navy/10 text-[11px] font-bold uppercase tracking-widest text-navy/70">
+            <span id="hero-cache-status" class="text-[10px] text-navy/50">Studio Sequence</span>
+            <span>·</span>
+            <span id="hero-progress-pct" class="text-coral font-bold">0%</span>
+          </div>
+        </div>
+
+        <!-- Spacious Alternating Margin Callouts (115vh spacing so center taco stays open) -->
+        <div class="relative z-20 -mt-[100vh] pointer-events-none">
+          <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+            <!-- Milestone 01: Preservative-Free Tortillas (Left Margin) -->
+            <div class="min-h-[115vh] flex items-center justify-start pt-16">
+              <article class="milestone-card pointer-events-auto max-w-sm rounded-3xl p-6 sm:p-7 space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
+                  01 · Preservative-Free Tortillas
+                </span>
+                <h1 class="font-bold text-2xl sm:text-3xl text-navy leading-tight">
+                  Freshly rolled corn tortillas, pressed daily.
+                </h1>
+                <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
+                  100% pure corn masa and water rolled in-house every morning for warm, aromatic street tacos with zero preservatives.
+                </p>
+              </article>
+            </div>
+
+            <!-- Milestone 02: Slow-Simmered Proteins (Right Margin) -->
+            <div class="min-h-[115vh] flex items-center justify-end">
+              <article class="milestone-card pointer-events-auto max-w-sm rounded-3xl p-6 sm:p-7 space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
+                  02 · Slow-Simmered Proteins
+                </span>
+                <h2 class="font-bold text-2xl sm:text-3xl text-navy leading-tight">
+                  Birria, Carnitas, Cochinita &amp; Tinga.
+                </h2>
+                <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
+                  Hours-braised beef birria in chili consommé, golden Michoacán pork carnitas, Yucatán pork cochinita, or roasted poblano rajas.
+                </p>
+              </article>
+            </div>
+
+            <!-- Milestone 03: Garden-Crisp Garnish (Left Margin) -->
+            <div class="min-h-[115vh] flex items-center justify-start">
+              <article class="milestone-card pointer-events-auto max-w-sm rounded-3xl p-6 sm:p-7 space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
+                  03 · Garden-Crisp Garnish
+                </span>
+                <h2 class="font-bold text-2xl sm:text-3xl text-navy leading-tight">
+                  Diced white onion &amp; fresh cilantro.
+                </h2>
+                <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
+                  Hand-chopped throughout the day for bright, crisp herbal balance over warm, slow-cooked regional fillings.
+                </p>
+              </article>
+            </div>
+
+            <!-- Milestone 04: Small-Batch House Salsas (Right Margin) -->
+            <div class="min-h-[115vh] flex items-center justify-end">
+              <article class="milestone-card pointer-events-auto max-w-sm rounded-3xl p-6 sm:p-7 space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
+                  04 · Small-Batch House Salsas
+                </span>
+                <h2 class="font-bold text-2xl sm:text-3xl text-navy leading-tight">
+                  Verde Cruda, Roja Picosa &amp; fresh lime.
+                </h2>
+                <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
+                  Blended from raw tomatillos, Hass avocado, and fire-roasted tomatoes—also bottled in our Fresh Fridge for home.
+                </p>
+              </article>
+            </div>
+
+            <!-- Milestone 05: Made to Order in Yaletown Finale (Centered) -->
+            <div class="min-h-[115vh] flex items-end justify-center pb-14">
+              <article class="milestone-card pointer-events-auto w-full max-w-xl rounded-3xl p-7 sm:p-9 text-center space-y-5">
+                <div class="space-y-1.5">
+                  <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">
+                    05 · Made to Order in Yaletown
+                  </span>
+                  <h2 class="font-bold text-2xl sm:text-4xl text-navy leading-tight">
+                    Bringing Mexico to You.
+                  </h2>
+                  <p class="text-xs sm:text-sm text-navy/75 max-w-md mx-auto">
+                    Order hot street tacos and platters for pickup via Orfan, or inspect our 360° studio platters below.
+                  </p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <a data-config-link="onlineOrderingUrl" href="https://oftendining.com/?store_id=10937" target="_blank" rel="noopener noreferrer"
+                     class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-coral text-white font-bold text-xs sm:text-sm tracking-wider uppercase hover:bg-coral-dark transition-all shadow-lg shadow-coral/25">
+                    <span>ORDER ONLINE (ORFAN)</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a href="#platters"
+                     class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-navy/20 bg-white text-navy font-bold text-xs sm:text-sm tracking-wider uppercase hover:border-coral hover:text-coral transition-colors">
+                    <span>EXPLORE PLATTERS ↓</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Seamless Gradient Transition Strip into Studio Charcoal -->
+      <div id="hero-to-platters-bridge" class="h-10 w-full pointer-events-none"></div>
+
+      <!-- =====================================================================
+           2. INTERACTIVE 360° STUDIO PLATTER TURNTABLES (#platters) — ABOVE SALSAS
+           ===================================================================== -->
+      <section id="platters" class="py-16 sm:py-24 bg-studio text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
+
+          <!-- Header -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div class="space-y-2 max-w-2xl">
+              <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
+                Hot Kitchen · Interactive 360° Studio
+              </span>
+              <h2 class="font-bold text-3xl sm:text-5xl text-white leading-[1.1]">
+                360° Studio Platter Turntables
+              </h2>
+              <p class="text-sm sm:text-base text-white/70 leading-relaxed">
+                Drag left or right across any platter—or slide the 0°–360° wheel—to explore our Quesabirria, Street Tacos, Verde Enchiladas, Chilaquiles, and Banana-Leaf Tamales.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="toggle-platter-loader" type="button"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-studio-card border border-white/15 text-xs font-bold text-white hover:border-coral transition-colors cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-coral"></span>
+                <span>Load Local Turntable MP4s</span>
+              </button>
+
+              <a data-config-link="onlineOrderingUrl" href="https://oftendining.com/?store_id=10937" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-coral text-white font-bold text-xs sm:text-sm tracking-wide hover:bg-coral-dark transition-colors shadow-lg shadow-coral/20">
+                <span>Full Menu on Orfan</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Local Turntable MP4 Tester Drawer -->
+          <div id="platter-loader-drawer" class="hidden bg-studio-card border border-white/15 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-coral">Local Turntable MP4 Loader</p>
+                <p class="text-xs text-white/70 mt-0.5">
+                  Select local MP4 videos to preview 360° scrubbing immediately, or save them to <code class="font-mono text-white">assets/</code> on GitHub.
+                </p>
+              </div>
+              <button id="close-platter-loader" type="button" class="text-xs font-bold text-white/60 hover:text-white px-2 py-1 cursor-pointer">
+                Close ✕
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+              <label class="flex flex-col gap-1 p-3 rounded-xl bg-studio border border-white/10 hover:border-coral cursor-pointer">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-coral">01 · Quesabirria</span>
+                <span id="platter-file-status-0" class="text-xs font-bold text-white/75 truncate">assets/turntable-quesabirria.mp4</span>
+                <input type="file" accept="video/mp4,video/webm,video/*" data-platter-idx="0" class="platter-file-input hidden" />
+              </label>
+              <label class="flex flex-col gap-1 p-3 rounded-xl bg-studio border border-white/10 hover:border-coral cursor-pointer">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-coral">02 · 3x Tacos</span>
+                <span id="platter-file-status-1" class="text-xs font-bold text-white/75 truncate">assets/turntable-tacos.mp4</span>
+                <input type="file" accept="video/mp4,video/webm,video/*" data-platter-idx="1" class="platter-file-input hidden" />
+              </label>
+              <label class="flex flex-col gap-1 p-3 rounded-xl bg-studio border border-white/10 hover:border-coral cursor-pointer">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-coral">03 · Enchiladas</span>
+                <span id="platter-file-status-2" class="text-xs font-bold text-white/75 truncate">assets/turntable-enchiladas.mp4</span>
+                <input type="file" accept="video/mp4,video/webm,video/*" data-platter-idx="2" class="platter-file-input hidden" />
+              </label>
+              <label class="flex flex-col gap-1 p-3 rounded-xl bg-studio border border-white/10 hover:border-coral cursor-pointer">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-coral">04 · Chilaquiles</span>
+                <span id="platter-file-status-3" class="text-xs font-bold text-white/75 truncate">assets/turntable-chilaquiles.mp4</span>
+                <input type="file" accept="video/mp4,video/webm,video/*" data-platter-idx="3" class="platter-file-input hidden" />
+              </label>
+              <label class="flex flex-col gap-1 p-3 rounded-xl bg-studio border border-white/10 hover:border-coral cursor-pointer">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-coral">05 · Tamales</span>
+                <span id="platter-file-status-4" class="text-xs font-bold text-white/75 truncate">assets/turntable-tamales.mp4</span>
+                <input type="file" accept="video/mp4,video/webm,video/*" data-platter-idx="4" class="platter-file-input hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- 5 Platter Selector Pills -->
+          <div role="tablist" aria-label="Choose a Studio Platter" class="flex flex-wrap gap-2">
+            <button type="button" data-dish-index="0"
+                    class="dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-coral text-white shadow-md shadow-coral/25 cursor-pointer">
+              2x 6" Quesabirria with Consommé · $16.99
+            </button>
+            <button type="button" data-dish-index="1"
+                    class="dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-studio-card text-white/80 border border-white/15 hover:border-coral hover:text-white cursor-pointer">
+              3x Street Tacos Platter · $18.99
+            </button>
+            <button type="button" data-dish-index="2"
+                    class="dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-studio-card text-white/80 border border-white/15 hover:border-coral hover:text-white cursor-pointer">
+              Verde Enchiladas x3 · $18.99
+            </button>
+            <button type="button" data-dish-index="3"
+                    class="dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-studio-card text-white/80 border border-white/15 hover:border-coral hover:text-white cursor-pointer">
+              Chilaquiles Verdes · $18.99
+            </button>
+            <button type="button" data-dish-index="4"
+                    class="dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-studio-card text-white/80 border border-white/15 hover:border-coral hover:text-white cursor-pointer">
+              Banana-Leaf Tamales · $7.99
+            </button>
+          </div>
+
+          <!-- Interactive Turntable Theater + Dish Customization Panel -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+
+            <!-- Left 7 Columns: Drag-to-Rotate Canvas & Scrubber -->
+            <div class="lg:col-span-7 space-y-3.5">
+              <div id="turntable-stage"
+                   class="relative aspect-[4/3] w-full rounded-3xl overflow-hidden bg-studio-card border border-white/12 select-none cursor-grab active:cursor-grabbing shadow-2xl">
+                <video id="platter-video" muted playsinline preload="auto" crossorigin="anonymous" class="hidden"></video>
+                <canvas id="platter-canvas" class="w-full h-full block"></canvas>
+
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
+                  <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-bold uppercase tracking-widest text-white">
+                    <span aria-hidden="true">↔</span>
+                    <span>Drag Left / Right to Rotate</span>
+                  </span>
+                  <div class="flex items-center gap-2">
+                    <span id="turntable-cache-badge" class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                      60fps Cache
+                    </span>
+                    <span id="turntable-angle-badge" class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-xs font-bold text-coral">
+                      0°
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 0°–360° Scrubber Wheel & Auto-Spin Toggle -->
+              <div class="bg-studio-card border border-white/12 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center gap-3.5">
+                <button id="turntable-autospin-btn" type="button"
+                        class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-coral text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                  <span id="autospin-indicator" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span id="autospin-label">Auto-Spin: On</span>
+                </button>
+
+                <div class="w-full flex items-center gap-3">
+                  <span class="text-[11px] font-bold text-white/50">0°</span>
+                  <input id="turntable-slider" type="range" min="0" max="360" value="0" aria-label="Rotate platter 360 degrees"
+                         class="brand-slider bg-white/20 w-full" />
+                  <span class="text-[11px] font-bold text-white/50">360°</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Columns: Selected Platter Details & Protein/Side Pills -->
+            <div class="lg:col-span-5 bg-studio-card border border-white/12 rounded-3xl p-6 sm:p-8 space-y-5">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-3">
+                  <span id="dish-badge" class="text-xs font-bold uppercase tracking-[0.2em] text-coral">
+                    House Favourite · 2 x 6" Tacos
+                  </span>
+                  <span id="dish-price" class="text-2xl sm:text-3xl font-bold text-white">
+                    $16.99
+                  </span>
+                </div>
+                <h3 id="dish-title" class="font-bold text-2xl sm:text-3xl text-white leading-tight">
+                  2x 6" Quesabirria with Consommé
+                </h3>
+                <p id="dish-description" class="text-sm text-white/75 leading-relaxed">
+                  Two crispy 6" corn tortillas griddled with melted Oaxaca-style cheese and slow-braised beef birria, served with rich chili consommé for dipping, charred jalapeño, salsa, and fresh lime wedges.
+                </p>
+              </div>
+
+              <!-- Interactive Protein & Side Customization Pills -->
+              <div class="pt-4 border-t border-white/10 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/55">
+                    Select Protein / Filling
+                  </p>
+                  <span id="selected-protein-label" class="text-[11px] font-bold text-coral">Birria</span>
+                </div>
+                <div id="protein-pills-group" class="flex flex-wrap gap-1.5 text-xs font-bold">
+                  <button type="button" data-protein="Chicken Tinga" class="protein-pill px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/10 hover:border-coral transition-colors cursor-pointer">Chicken Tinga</button>
+                  <button type="button" data-protein="Beef Tinga" class="protein-pill px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/10 hover:border-coral transition-colors cursor-pointer">Beef Tinga</button>
+                  <button type="button" data-protein="Pork Cochinita" class="protein-pill px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/10 hover:border-coral transition-colors cursor-pointer">Pork Cochinita</button>
+                  <button type="button" data-protein="Carnitas" class="protein-pill px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/10 hover:border-coral transition-colors cursor-pointer">Carnitas</button>
+                  <button type="button" data-protein="Birria" class="protein-pill px-3 py-1.5 rounded-full bg-coral text-white border border-coral transition-colors cursor-pointer">Birria</button>
+                  <button type="button" data-protein="Rajas Champiñones (V)" class="protein-pill px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 hover:border-coral transition-colors cursor-pointer">Rajas Champiñones (V)</button>
+                  <button type="button" data-protein="Chicken Plain" class="protein-pill px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/10 hover:border-coral transition-colors cursor-pointer">Chicken Plain</button>
+                </div>
+                <p class="text-[11px] text-white/50 pt-1">
+                  Sides (+$1.99): Mexican Rice · Refried Beans · Spicy Refried Beans · Also available: 2x Tacos ($9.99) &amp; 4x Tacos ($18.99).
+                </p>
+              </div>
+
+              <a data-config-link="onlineOrderingUrl" href="https://oftendining.com/?store_id=10937" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-coral text-white font-bold text-xs sm:text-sm tracking-wider uppercase hover:bg-coral-dark transition-all shadow-lg shadow-coral/25">
+                <span>Order This Platter</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           3. COMPACT HORIZONTAL HOUSE SALSAS SECTION (#salsas) — BELOW TURNTABLES
+           ===================================================================== -->
+      <section id="salsas" class="py-16 sm:py-20 bg-cream border-b border-navy/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
+
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
+                Small-Batch · Made In-House Daily
+              </span>
+              <h2 class="font-bold text-2xl sm:text-4xl text-navy leading-tight">
+                House Salsas · $8.99
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="toggle-salsa-loader" type="button"
+                      class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-navy/15 text-xs font-bold text-navy hover:border-coral hover:text-coral transition-colors cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-coral"></span>
+                <span>Preview Salsa Photos</span>
+              </button>
+              <a data-config-link="onlineOrderingUrl" href="https://oftendining.com/?store_id=10937" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-coral text-white font-bold text-xs uppercase tracking-wider hover:bg-coral-dark transition-colors">
+                <span>Order on Orfan →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Compact Local Salsa Photo Tester Drawer -->
+          <div id="salsa-loader-drawer" class="hidden bg-white border border-navy/15 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold text-navy">
+                Choose local JPG/PNG jar photos to preview in the cards (or upload to <code class="font-mono text-coral">assets/salsa-*.jpg</code> on GitHub):
+              </p>
+              <button id="close-salsa-loader" type="button" class="text-xs font-bold text-navy/60 hover:text-navy cursor-pointer">Close ✕</button>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <label class="p-2.5 rounded-xl bg-cream border border-navy/15 hover:border-coral cursor-pointer text-xs font-bold text-navy truncate">
+                <span class="text-coral block text-[10px] uppercase">01 · Verde Cruda</span>
+                <span id="salsa-status-0">Choose image…</span>
+                <input type="file" accept="image/*" data-salsa-img="salsa-img-0" data-salsa-status="salsa-status-0" class="salsa-file-input hidden" />
+              </label>
+              <label class="p-2.5 rounded-xl bg-cream border border-navy/15 hover:border-coral cursor-pointer text-xs font-bold text-navy truncate">
+                <span class="text-coral block text-[10px] uppercase">02 · Roja Picosa</span>
+                <span id="salsa-status-1">Choose image…</span>
+                <input type="file" accept="image/*" data-salsa-img="salsa-img-1" data-salsa-status="salsa-status-1" class="salsa-file-input hidden" />
+              </label>
+              <label class="p-2.5 rounded-xl bg-cream border border-navy/15 hover:border-coral cursor-pointer text-xs font-bold text-navy truncate">
+                <span class="text-coral block text-[10px] uppercase">03 · Salsa Roja</span>
+                <span id="salsa-status-2">Choose image…</span>
+                <input type="file" accept="image/*" data-salsa-img="salsa-img-2" data-salsa-status="salsa-status-2" class="salsa-file-input hidden" />
+              </label>
+              <label class="p-2.5 rounded-xl bg-cream border border-navy/15 hover:border-coral cursor-pointer text-xs font-bold text-navy truncate">
+                <span class="text-coral block text-[10px] uppercase">04 · Verde Classica</span>
+                <span id="salsa-status-3">Choose image…</span>
+                <input type="file" accept="image/*" data-salsa-img="salsa-img-3" data-salsa-status="salsa-status-3" class="salsa-file-input hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- 2x2 Compact Horizontal Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <!-- Salsa 1: Verde Cruda -->
+            <article class="group bg-white rounded-2xl p-3.5 sm:p-4 border border-navy/10 hover:border-coral transition-all flex items-center gap-4 shadow-2xs">
+              <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-studio flex items-center justify-center">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#1D2B19] to-[#121316] flex flex-col items-center justify-center p-2 text-center">
+                  <span class="bg-coral text-white text-[7px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-xs">SOMBREROS</span>
+                  <span class="text-[#A8D582] font-bold text-xs leading-tight mt-1.5">VERDE CRUDA</span>
+                </div>
+                <img id="salsa-img-0" src="assets/salsa-verde-cruda.jpg" alt="Verde Cruda Salsa"
+                     onerror="this.style.display='none'"
+                     class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-bold text-base sm:text-lg text-navy leading-tight truncate">Verde Cruda</h3>
+                  <span class="shrink-0 font-bold text-sm sm:text-base text-coral">$8.99</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-navy/55">Medium · Creamy</span>
+                  <span class="inline-flex gap-0.5" aria-label="Heat level 2 of 4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-navy/15"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-navy/15"></span>
+                  </span>
+                </div>
+                <p class="text-xs text-navy/80 leading-snug">
+                  Creamy uncooked green salsa blended with raw tomatillos, ripe avocado, serrano, onion &amp; cilantro.
+                </p>
+                <p class="text-[11px] font-bold text-navy/50 truncate">
+                  Tomatillos · Hass Avocado · Serrano · Onion · Cilantro
+                </p>
+              </div>
+            </article>
+
+            <!-- Salsa 2: Sombreros Roja Picosa -->
+            <article class="group bg-white rounded-2xl p-3.5 sm:p-4 border border-navy/10 hover:border-coral transition-all flex items-center gap-4 shadow-2xs">
+              <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-studio flex items-center justify-center">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#2E1514] to-[#121316] flex flex-col items-center justify-center p-2 text-center">
+                  <span class="bg-coral text-white text-[7px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-xs">SOMBREROS</span>
+                  <span class="text-[#F27D72] font-bold text-xs leading-tight mt-1.5">ROJA PICOSA</span>
+                </div>
+                <img id="salsa-img-1" src="assets/salsa-roja-picosa.jpg" alt="Sombreros Roja Picosa Salsa"
+                     onerror="this.style.display='none'"
+                     class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-bold text-base sm:text-lg text-navy leading-tight truncate">Sombreros Roja Picosa</h3>
+                  <span class="shrink-0 font-bold text-sm sm:text-base text-coral">$8.99</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-navy/55">Hot · Fire-Roasted</span>
+                  <span class="inline-flex gap-0.5" aria-label="Heat level 4 of 4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                  </span>
+                </div>
+                <p class="text-xs text-navy/80 leading-snug">
+                  Deeply robust red salsa featuring charred red tomatoes, fiery green jalapeños &amp; roasted garlic.
+                </p>
+                <p class="text-[11px] font-bold text-navy/50 truncate">
+                  Charred Red Tomatoes · Green Jalapeños · Roasted Garlic
+                </p>
+              </div>
+            </article>
+
+            <!-- Salsa 3: Salsa Roja -->
+            <article class="group bg-white rounded-2xl p-3.5 sm:p-4 border border-navy/10 hover:border-coral transition-all flex items-center gap-4 shadow-2xs">
+              <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-studio flex items-center justify-center">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#2B1916] to-[#121316] flex flex-col items-center justify-center p-2 text-center">
+                  <span class="bg-coral text-white text-[7px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-xs">SOMBREROS</span>
+                  <span class="text-[#F59A8E] font-bold text-xs leading-tight mt-1.5">SALSA ROJA</span>
+                </div>
+                <img id="salsa-img-2" src="assets/salsa-roja.jpg" alt="Salsa Roja"
+                     onerror="this.style.display='none'"
+                     class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-bold text-base sm:text-lg text-navy leading-tight truncate">Salsa Roja</h3>
+                  <span class="shrink-0 font-bold text-sm sm:text-base text-coral">$8.99</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-navy/55">Medium-Hot · Rustic</span>
+                  <span class="inline-flex gap-0.5" aria-label="Heat level 3 of 4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-navy/15"></span>
+                  </span>
+                </div>
+                <p class="text-xs text-navy/80 leading-snug">
+                  Rustic, savory taqueria table salsa made from grilled red tomatoes, grilled white onion &amp; jalapeños.
+                </p>
+                <p class="text-[11px] font-bold text-navy/50 truncate">
+                  Grilled Red Tomatoes · Grilled White Onion · Jalapeños
+                </p>
+              </div>
+            </article>
+
+            <!-- Salsa 4: Sombreros Verde Classica -->
+            <article class="group bg-white rounded-2xl p-3.5 sm:p-4 border border-navy/10 hover:border-coral transition-all flex items-center gap-4 shadow-2xs">
+              <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-studio flex items-center justify-center">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#232B18] to-[#121316] flex flex-col items-center justify-center p-2 text-center">
+                  <span class="bg-coral text-white text-[7px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-xs">SOMBREROS</span>
+                  <span class="text-[#C4E08B] font-bold text-xs leading-tight mt-1.5">VERDE CLASSICA</span>
+                </div>
+                <img id="salsa-img-3" src="assets/salsa-verde-classica.jpg" alt="Sombreros Verde Classica Salsa"
+                     onerror="this.style.display='none'"
+                     class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-bold text-base sm:text-lg text-navy leading-tight truncate">Sombreros Verde Classica</h3>
+                  <span class="shrink-0 font-bold text-sm sm:text-base text-coral">$8.99</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-navy/55">Mild-Medium · Zesty</span>
+                  <span class="inline-flex gap-0.5" aria-label="Heat level 2 of 4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-navy/15"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-navy/15"></span>
+                  </span>
+                </div>
+                <p class="text-xs text-navy/80 leading-snug">
+                  Classic vibrant green salsa crafted with simmered tomatillos, aromatic onion &amp; fresh cilantro.
+                </p>
+                <p class="text-[11px] font-bold text-navy/50 truncate">
+                  Simmered Tomatillos · White Onion · Fresh Cilantro
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           4. SLIM CATERING SPREAD ESTIMATOR & FEATURED SOCIAL MENTIONS
+           ===================================================================== -->
+      <section id="catering" class="py-16 sm:py-20 bg-white border-b border-navy/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
+
+          <!-- Compact Interactive Catering Spread Estimator -->
+          <div class="bg-navy text-white rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
+                Office Lunches &amp; Events · Yaletown &amp; Downtown
+              </span>
+              <h2 class="font-bold text-2xl sm:text-4xl text-white leading-tight">
+                Taco Bar &amp; Tamale Catering Estimator
+              </h2>
+              <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
+                Slide your guest count to preview a ready-to-serve Sombreros catering spread with warm preservative-free tortillas, slow-braised proteins, rice, beans, and house salsas.
+              </p>
+
+              <!-- Guest Headcount Slider -->
+              <div class="pt-3 space-y-2">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="uppercase tracking-wider text-white/70">Estimated Guests</span>
+                  <span id="catering-guests-label" class="text-lg text-coral">20 Guests</span>
+                </div>
+                <input id="catering-guests-slider" type="range" min="10" max="100" step="5" value="20"
+                       aria-label="Estimated catering guests"
+                       class="brand-slider bg-white/20 w-full" />
+                <div class="flex justify-between text-[10px] font-bold text-white/45">
+                  <span>10 Guests</span>
+                  <span>50 Guests</span>
+                  <span>100 Guests</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Spread Breakdown & Inquiry CTA -->
+            <div class="lg:col-span-6 bg-white/8 border border-white/15 rounded-2xl p-6 space-y-4">
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="bg-navy/70 rounded-xl p-3 border border-white/10">
+                  <span id="catering-tacos-count" class="block font-bold text-xl sm:text-2xl text-white">60</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-white/60">Street Tacos</span>
+                </div>
+                <div class="bg-navy/70 rounded-xl p-3 border border-white/10">
+                  <span id="catering-tamales-count" class="block font-bold text-xl sm:text-2xl text-white">12</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-white/60">Leaf Tamales</span>
+                </div>
+                <div class="bg-navy/70 rounded-xl p-3 border border-white/10">
+                  <span id="catering-salsas-count" class="block font-bold text-xl sm:text-2xl text-coral">4 Jars</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-white/60">House Salsas</span>
+                </div>
+              </div>
+              <p id="catering-summary-text" class="text-xs text-white/80 leading-relaxed">
+                Includes 2 protein selections (e.g., Birria &amp; Chicken Tinga), Mexican rice, refried beans, diced onion, cilantro, limes &amp; serving utensils.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <a id="catering-inquiry-link" href="tel:+16048793089"
+                   class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-coral text-white font-bold text-xs uppercase tracking-wider hover:bg-coral-dark transition-colors">
+                  <span>Request Catering Quote · (604) 879-3089</span>
+                </a>
+                <a data-config-link="onlineOrderingUrl" href="https://oftendining.com/?store_id=10937" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center px-5 py-3 rounded-full border border-white/25 text-white font-bold text-xs uppercase tracking-wider hover:border-coral hover:text-coral transition-colors">
+                  Order Platters ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Featured & Tagged Social Mentions -->
+          <div id="mentions" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
+                  Community &amp; Creators · @sombrerosvan
+                </span>
+                <h2 class="font-bold text-2xl sm:text-3xl text-navy mt-1">
+                  Featured &amp; Tagged in Vancouver
+                </h2>
+              </div>
+              <div class="flex items-center gap-2.5 text-xs font-bold">
+                <a data-config-link="instagramUrl" href="https://www.instagram.com/sombrerosvan/" target="_blank" rel="noopener noreferrer"
+                   class="px-3.5 py-2 rounded-full border border-navy/15 text-navy hover:border-coral hover:text-coral transition-colors">
+                  Instagram ↗
+                </a>
+                <a data-config-link="facebookUrl" href="https://www.facebook.com/SombrerosVan/" target="_blank" rel="noopener noreferrer"
+                   class="px-3.5 py-2 rounded-full border border-navy/15 text-navy hover:border-coral hover:text-coral transition-colors">
+                  Facebook ↗
+                </a>
+              </div>
+            </div>
+
+            <div id="mentions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <a href="https://www.instagram.com/sombrerosvan/" target="_blank" rel="noopener noreferrer"
+                 class="group bg-cream rounded-2xl p-5 border border-navy/10 hover:border-coral transition-all flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-[11px] font-bold">
+                    <span class="px-2.5 py-0.5 rounded-full bg-coral/10 text-coral uppercase tracking-wider">Instagram Reel</span>
+                    <span class="text-navy/45 group-hover:text-coral">Watch ↗</span>
+                  </div>
+                  <h3 class="font-bold text-base text-navy leading-snug">
+                    “Hidden Yaletown Mexican market pressing fresh corn tortillas every morning.”
+                  </h3>
+                </div>
+                <p class="text-xs font-bold text-navy/70 pt-2 border-t border-navy/10">@vancouverfoodfinds · Tagged @sombrerosvan</p>
+              </a>
+
+              <a href="https://www.instagram.com/sombrerosvan/" target="_blank" rel="noopener noreferrer"
+                 class="group bg-cream rounded-2xl p-5 border border-navy/10 hover:border-coral transition-all flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-[11px] font-bold">
+                    <span class="px-2.5 py-0.5 rounded-full bg-navy/10 text-navy uppercase tracking-wider">YouTube Feature</span>
+                    <span class="text-navy/45 group-hover:text-coral">Watch ↗</span>
+                  </div>
+                  <h3 class="font-bold text-base text-navy leading-snug">
+                    “Downtown Vancouver’s Best Street Tacos &amp; Authentic Mexican Grocer Tour”
+                  </h3>
+                </div>
+                <p class="text-xs font-bold text-navy/70 pt-2 border-t border-navy/10">@yvreats · YouTube Spotlight</p>
+              </a>
+
+              <a href="https://www.instagram.com/sombrerosvan/" target="_blank" rel="noopener noreferrer"
+                 class="group bg-cream rounded-2xl p-5 border border-navy/10 hover:border-coral transition-all flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-[11px] font-bold">
+                    <span class="px-2.5 py-0.5 rounded-full bg-coral/10 text-coral uppercase tracking-wider">Instagram Post</span>
+                    <span class="text-navy/45 group-hover:text-coral">View ↗</span>
+                  </div>
+                  <h3 class="font-bold text-base text-navy leading-snug">
+                    “The Verde Cruda avocado-tomatillo salsa is an instant staple in our fridge.”
+                  </h3>
+                </div>
+                <p class="text-xs font-bold text-navy/70 pt-2 border-t border-navy/10">@homersquareliving · Tagged @sombrerosvan</p>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =======================================================================
+         VIEW 2: MEXICAN GROCERY & MERCADO PAGE (data-view="grocery")
+         ======================================================================= -->
+    <div id="view-grocery" data-view="grocery" class="hidden">
+
+      <!-- Grocery Hero Header -->
+      <section class="bg-navy text-white py-14 sm:py-20 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-[0.22em] text-coral">
+              1151 Homer St · Downtown Vancouver Mercado
+            </div>
+            <h1 class="font-bold text-3xl sm:text-5xl text-white leading-[1.1]">
+              Mexican Grocery &amp; Fresh Fridge Market
+            </h1>
+            <p class="text-sm sm:text-base text-white/75 leading-relaxed">
+              Browse visual cards for our Top Bestsellers and Fresh Fridge staples, or search live aisle prices and stock availability across our 1,000+ imported Mexican grocery SKUs.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button type="button" data-switch-view="kitchen"
+                    class="px-5 py-3 rounded-full border border-white/25 text-white font-bold text-xs uppercase tracking-wider hover:border-coral hover:text-coral transition-colors cursor-pointer">
+              ← Back to Hot Kitchen
+            </button>
+            <a data-config-link="onlineOrderingUrl" href="https://oftendining.com/?store_id=10937" target="_blank" rel="noopener noreferrer"
+               class="px-6 py-3 rounded-full bg-coral text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-coral-dark transition-colors shadow-lg shadow-coral/25">
+              Order Fridge Pickup (Orfan) →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           2A. TOP BESTSELLERS & FRESH FRIDGE VISUAL CAROUSEL
+           ===================================================================== -->
+      <section class="py-14 sm:py-16 bg-cream border-b border-navy/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
+                Most Popular · Visual Showcase
+              </span>
+              <h2 class="font-bold text-2xl sm:text-4xl text-navy">
+                Top Bestsellers &amp; Fresh Fridge
+              </h2>
+            </div>
+
+            <!-- Scroll Left / Right Carousel Controls -->
+            <div class="flex items-center gap-2">
+              <button id="carousel-prev-btn" type="button" aria-label="Scroll bestsellers left"
+                      class="w-10 h-10 rounded-full bg-white border border-navy/15 text-navy font-bold hover:border-coral hover:text-coral transition-colors cursor-pointer">
+                ←
+              </button>
+              <button id="carousel-next-btn" type="button" aria-label="Scroll bestsellers right"
+                      class="w-10 h-10 rounded-full bg-white border border-navy/15 text-navy font-bold hover:border-coral hover:text-coral transition-colors cursor-pointer">
+                →
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills for Bestsellers Carousel -->
+          <div role="tablist" aria-label="Filter Bestsellers" class="flex flex-wrap gap-2">
+            <button type="button" data-bestseller-cat="all"
+                    class="bestseller-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-navy text-white transition-all cursor-pointer">
+              All Bestsellers
+            </button>
+            <button type="button" data-bestseller-cat="fridge"
+                    class="bestseller-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-navy/80 border border-navy/15 hover:border-coral transition-all cursor-pointer">
+              Fresh Fridge &amp; Meats
+            </button>
+            <button type="button" data-bestseller-cat="salsas"
+                    class="bestseller-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-navy/80 border border-navy/15 hover:border-coral transition-all cursor-pointer">
+              House Salsas &amp; Tortillas
+            </button>
+            <button type="button" data-bestseller-cat="chilies"
+                    class="bestseller-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-navy/80 border border-navy/15 hover:border-coral transition-all cursor-pointer">
+              Dried Chilies &amp; Masa
+            </button>
+            <button type="button" data-bestseller-cat="dairy"
+                    class="bestseller-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-navy/80 border border-navy/15 hover:border-coral transition-all cursor-pointer">
+              Cheeses, Crema &amp; Drinks
+            </button>
+          </div>
+
+          <!-- Horizontal Scrollable Visual Cards Track -->
+          <div id="bestsellers-track" class="flex gap-4 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory">
+            <!-- Populated cleanly via JS from SITE_CONFIG.groceryTopItems -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           2B. LIVE POS STOCK & PRICE DIRECTORY (1,000+ SKUs, ZERO PHOTOS NEEDED)
+           ===================================================================== -->
+      <section class="py-14 sm:py-20 bg-white border-b border-navy/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
+
+          <!-- Header & POS JSON/CSV Preview Loader -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="space-y-1.5 max-w-2xl">
+              <div class="inline-flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
+                  Auphan POS Sync · Live Store Inventory
+                </span>
+              </div>
+              <h2 class="font-bold text-2xl sm:text-4xl text-navy">
+                Live POS Stock &amp; Price Directory
+              </h2>
+              <p class="text-xs sm:text-sm text-navy/75">
+                Search real-time aisle prices and stock availability across our full grocery catalog—synced automatically from <code class="font-mono text-coral">assets/pos-inventory.json</code> without loading thousands of heavy product photos.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-cream border border-navy/15 text-xs font-bold text-navy hover:border-coral hover:text-coral transition-colors">
+                <span class="w-2 h-2 rounded-full bg-coral"></span>
+                <span id="pos-feed-status">Load POS JSON / CSV Preview</span>
+                <input id="pos-file-input" type="file" accept=".json,.csv,application/json,text/csv" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Search & Filter Controls Bar -->
+          <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-navy/10 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <!-- Instant Search Input -->
+              <div class="md:col-span-6 relative">
+                <input id="pos-search-input" type="search" placeholder="Search by product name, brand, chili, or SKU (e.g., Guajillo, Masa, Jarritos)…"
+                       class="w-full px-4 py-3 rounded-xl bg-white border border-navy/15 text-sm text-navy placeholder:text-navy/45 focus:outline-none focus:border-coral" />
+              </div>
+
+              <!-- Stock Status Filter Pills -->
+              <div class="md:col-span-6 flex flex-wrap items-center md:justify-end gap-2">
+                <button type="button" data-pos-status="all"
+                        class="pos-status-btn px-3.5 py-2 rounded-full text-xs font-bold bg-navy text-white transition-colors cursor-pointer">
+                  All Items
+                </button>
+                <button type="button" data-pos-status="in-stock"
+                        class="pos-status-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white text-navy/80 border border-navy/15 hover:border-emerald-500 transition-colors cursor-pointer">
+                  In Stock
+                </button>
+                <button type="button" data-pos-status="low-stock"
+                        class="pos-status-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white text-navy/80 border border-navy/15 hover:border-amber-500 transition-colors cursor-pointer">
+                  Low Stock
+                </button>
+              </div>
+            </div>
+
+            <!-- Aisle / Category Filter Pills -->
+            <div id="pos-aisle-pills" class="flex flex-wrap gap-1.5 pt-1 border-t border-navy/10">
+              <button type="button" data-pos-aisle="All" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-coral text-white transition-colors cursor-pointer">All Aisles</button>
+              <button type="button" data-pos-aisle="Fresh Fridge" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Fresh Fridge</button>
+              <button type="button" data-pos-aisle="Dried Chilies & Spices" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Dried Chilies &amp; Spices</button>
+              <button type="button" data-pos-aisle="Masa, Flours & Moles" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Masa, Flours &amp; Moles</button>
+              <button type="button" data-pos-aisle="Cheeses & Crema" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Cheeses &amp; Crema</button>
+              <button type="button" data-pos-aisle="Bottled Salsas & Hot Sauces" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Bottled Salsas &amp; Hot Sauces</button>
+              <button type="button" data-pos-aisle="Drinks & Snacks" class="pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer">Drinks &amp; Snacks</button>
+            </div>
+          </div>
+
+          <!-- Results Count & Compact Responsive Table -->
+          <div class="flex items-center justify-between text-xs font-bold text-navy/65 px-1">
+            <span id="pos-results-count">Showing 24 items</span>
+            <span>In-store pickup &amp; shopping at 1151 Homer St</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-navy/12">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-cream border-b border-navy/10 text-[11px] font-bold uppercase tracking-wider text-navy/65">
+                  <th class="py-3.5 px-4">SKU</th>
+                  <th class="py-3.5 px-4">Product Name</th>
+                  <th class="py-3.5 px-4 hidden sm:table-cell">Aisle / Category</th>
+                  <th class="py-3.5 px-4 text-right">Price</th>
+                  <th class="py-3.5 px-4 text-right">Availability</th>
+                </tr>
+              </thead>
+              <tbody id="pos-table-body" class="divide-y divide-navy/8 text-sm">
+                <!-- Populated cleanly via JS -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       SHARED FOOTER: VISIT, HOURS, PHONE & COMMUNITY ATTRIBUTES
+       ========================================================================= -->
+  <footer id="visit" class="bg-navy text-white pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+
+        <!-- Brand Lockup & Community Attributes -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-flex flex-col">
+            <span class="bg-coral text-white font-bold uppercase tracking-[0.22em] text-lg px-4 py-1.5 leading-none text-center rounded-t-md">
+              SOMBREROS
+            </span>
+            <span class="bg-white text-coral font-bold uppercase tracking-[0.14em] text-[10px] px-3 py-1 leading-none text-center rounded-b-md">
+              MEXICAN PRODUCTS &amp; KITCHEN
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-white/75 leading-relaxed max-w-md">
+            Authentic Mexican specialty grocery store, preservative-free fresh tortillas, small-batch salsas, and made-to-order hot street tacos in Downtown Vancouver.
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-bold text-white/75">
+            <span class="px-2.5 py-1 rounded-full bg-white/8 border border-white/10">Women-Owned</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/8 border border-white/10">Wheelchair Accessible</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/8 border border-white/10">LGBTQ+ &amp; Family Welcoming</span>
+          </div>
+        </div>
+
+        <!-- Visit & Contact -->
+        <div class="lg:col-span-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-[0.22em] text-coral">Visit &amp; Contact</h3>
+          <p class="font-bold text-white text-base">1151 Homer St, Downtown Vancouver, BC V6B 2Y1</p>
+          <p class="text-xs sm:text-sm text-white/75">Yaletown · Dine-In, Takeout &amp; Mexican Grocery</p>
+          <p class="text-sm text-white/85">
+            Phone: <a href="tel:+16048793089" class="font-bold text-white hover:text-coral transition-colors">(604) 879-3089</a>
+          </p>
+          <div class="pt-1 flex flex-wrap gap-2">
+            <a data-config-link="onlineOrderingUrl" href="https://oftendining.com/?store_id=10937" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2 rounded-full bg-coral text-white font-bold text-xs uppercase tracking-wider hover:bg-coral-dark transition-colors">
+              Order Online (Orfan)
+            </a>
+            <a href="https://maps.google.com/?q=1151+Homer+Street,+Vancouver,+BC+V6B+2Y1" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2 rounded-full border border-white/25 text-white font-bold text-xs uppercase tracking-wider hover:border-coral hover:text-coral transition-colors">
+              Directions ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Daily Hours -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-[0.22em] text-coral">Hours</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-white/80">
+            <li class="flex justify-between gap-4 border-b border-white/10 pb-1.5">
+              <span>Sun – Thu</span>
+              <span class="font-bold text-white">12:00 PM – 8:00 PM</span>
+            </li>
+            <li class="flex justify-between gap-4 pb-1">
+              <span>Fri – Sat</span>
+              <span class="font-bold text-white">11:30 AM – 8:00 PM</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
+        <p>© <span id="footer-year">2026</span> Sombreros, Mexican Products &amp; Kitchen · 1151 Homer St, Vancouver, BC</p>
+        <div class="flex items-center gap-5 font-bold text-white/75">
+          <button type="button" data-switch-view="kitchen" class="hover:text-coral transition-colors cursor-pointer">Kitchen</button>
+          <button type="button" data-switch-view="grocery" class="hover:text-coral transition-colors cursor-pointer">Mexican Grocery</button>
+          <a data-config-link="instagramUrl" href="https://www.instagram.com/sombrerosvan/" target="_blank" rel="noopener noreferrer" class="hover:text-coral transition-colors">Instagram</a>
+          <a data-config-link="facebookUrl" href="https://www.facebook.com/SombrerosVan/" target="_blank" rel="noopener noreferrer" class="hover:text-coral transition-colors">Facebook</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       CENTRALIZED SITE_CONFIG + INTERACTIVE ENGINE
+       ========================================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * SITE_CONFIG — Single Source of Truth for GitHub Pages Maintenance
+     * Edit URLs, MP4 paths, salsa photos, bestsellers, and POS feed URL here.
+     * =========================================================================
+     */
+    const SITE_CONFIG = {
+      onlineOrderingUrl: "https://oftendining.com/?store_id=10937",
+      posInventoryFeedUrl: "assets/pos-inventory.json",
+      instagramUrl: "https://www.instagram.com/sombrerosvan/",
+      facebookUrl: "https://www.facebook.com/SombrerosVan/",
+      heroVideoPath: "assets/taco-hero.mp4",
+      salsaPhotos: [
+        "assets/salsa-verde-cruda.jpg",
+        "assets/salsa-roja-picosa.jpg",
+        "assets/salsa-roja.jpg",
+        "assets/salsa-verde-classica.jpg"
+      ],
+      platters: [
+        {
+          id: "quesabirria",
+          title: "2x 6\" Quesabirria with Consommé",
+          badge: "House Favourite · 2 x 6\" Tacos",
+          price: "$16.99",
+          defaultProtein: "Birria",
+          videoSrc: "assets/turntable-quesabirria.mp4",
+          accentColor: "#D97724",
+          description: "Two crispy 6\" corn tortillas griddled with melted Oaxaca-style cheese and slow-braised beef birria, served with rich chili consommé for dipping, charred jalapeño, salsa, and fresh lime wedges."
+        },
+        {
+          id: "tacos-platter",
+          title: "3x Street Tacos Platter",
+          badge: "Rice & Refried Beans Included",
+          price: "$18.99",
+          defaultProtein: "Carnitas",
+          videoSrc: "assets/turntable-tacos.mp4",
+          accentColor: "#EB4C4B",
+          description: "Three soft, freshly rolled corn tortillas topped with your choice of slow-cooked Mexican proteins, fresh cilantro, diced onions, lime wedges, Mexican rice, and savory refried beans."
+        },
+        {
+          id: "enchiladas",
+          title: "Verde Enchiladas x3",
+          badge: "Green Tomatillo or Oaxacan Mole",
+          price: "$18.99",
+          defaultProtein: "Chicken Tinga",
+          videoSrc: "assets/turntable-enchiladas.mp4",
+          accentColor: "#5E8C3A",
+          description: "Three rolled corn tortillas filled with your choice of tender protein, smothered in tangy roasted tomatillo green sauce (or rich mole), crumbled Mexican cheese, cilantro, crema, rice, and beans."
+        },
+        {
+          id: "chilaquiles",
+          title: "Chilaquiles Verdes",
+          badge: "Crispy Tortilla Chips & Beans",
+          price: "$18.99",
+          defaultProtein: "Chicken Tinga",
+          videoSrc: "assets/turntable-chilaquiles.mp4",
+          accentColor: "#78A342",
+          description: "Crispy corn tortilla chips briefly simmered in vibrant green tomatillo salsa, topped with shredded protein, Mexican crema, crumbled queso fresco, finely chopped onion, cilantro, and savory beans."
+        },
+        {
+          id: "tamales",
+          title: "Banana-Leaf Tamales (Verde or Roja)",
+          badge: "1 x $7.99 · 6 x $45.00 · 12 x $82.00",
+          price: "$7.99",
+          defaultProtein: "Chicken Tinga",
+          videoSrc: "assets/turntable-tamales.mp4",
+          accentColor: "#C88A36",
+          description: "Traditional flavor-infused corn masa dough steamed to perfection inside authentic banana leaves. Choose shredded chicken in tangy green tomatillo sauce (Verde) or slow-cooked beef in smoky red chile sauce (Roja)."
+        }
+      ],
+      groceryTopItems: [
+        {
+          id: "tortillas-fresh",
+          category: "salsas",
+          tag: "Rolled Every Morning",
+          name: "Preservative-Free Fresh Corn Tortillas",
+          size: "Fresh Fridge Pack",
+          price: "$5.99",
+          image: "assets/grocery-tortillas.jpg",
+          bgGradient: "from-[#3A2E1A] to-[#1A1C21]",
+          notes: "100% pure corn masa & water with zero preservatives—warm, soft, and aromatic."
+        },
+        {
+          id: "chicken-tinga-tub",
+          category: "fridge",
+          tag: "Fresh Fridge · Ready to Heat",
+          name: "Chicken Tinga Take-Home Tub",
+          size: "550g Tub",
+          price: "$13.99",
+          image: "assets/grocery-chicken-tinga.jpg",
+          bgGradient: "from-[#3B1E18] to-[#1A1C21]",
+          notes: "Shredded chicken simmered in smoky chipotle, vine-ripened tomato, and onion."
+        },
+        {
+          id: "chorizo-rojo",
+          category: "fridge",
+          tag: "Fresh Fridge · Value Pack",
+          name: "Chorizo Rojo Value Pack",
+          size: "650g Pack",
+          price: "$14.49",
+          image: "assets/grocery-chorizo.jpg",
+          bgGradient: "from-[#411918] to-[#1A1C21]",
+          notes: "House-seasoned Mexican pork chorizo crafted with dried chili peppers and garlic."
+        },
+        {
+          id: "birria-stew-tub",
+          category: "fridge",
+          tag: "Fresh Fridge · Heat & Serve",
+          name: "Birria Stew Take-Home",
+          size: "550g Tub",
+          price: "$15.99",
+          image: "assets/grocery-birria.jpg",
+          bgGradient: "from-[#381A14] to-[#1A1C21]",
+          notes: "Slow-braised beef birria in rich roasted guajillo & ancho chili consommé."
+        },
+        {
+          id: "carnitas-tub",
+          category: "fridge",
+          tag: "Fresh Fridge · Heat & Serve",
+          name: "Carnitas & Beef Tinga Tubs",
+          size: "550g Tub",
+          price: "$14.99",
+          image: "assets/grocery-carnitas.jpg",
+          bgGradient: "from-[#352316] to-[#1A1C21]",
+          notes: "Tender Michoacán-style slow-cooked pork carnitas or smoky shredded beef tinga."
+        },
+        {
+          id: "salsa-verde-cruda-g",
+          category: "salsas",
+          tag: "House Salsa · Small-Batch",
+          name: "Verde Cruda Salsa",
+          size: "375ml Jar",
+          price: "$8.99",
+          image: "assets/salsa-verde-cruda.jpg",
+          bgGradient: "from-[#1D2B19] to-[#1A1C21]",
+          notes: "Creamy uncooked green salsa with raw tomatillos, Hass avocado, serrano & cilantro."
+        },
+        {
+          id: "salsa-roja-picosa-g",
+          category: "salsas",
+          tag: "House Salsa · Hot",
+          name: "Sombreros Roja Picosa",
+          size: "375ml Jar",
+          price: "$8.99",
+          image: "assets/salsa-roja-picosa.jpg",
+          bgGradient: "from-[#2E1514] to-[#1A1C21]",
+          notes: "Charred red tomatoes, fiery green jalapeños, and rich roasted garlic."
+        },
+        {
+          id: "oaxaca-cotija",
+          category: "dairy",
+          tag: "Chilled Dairy Case",
+          name: "Queso Oaxaca & Cotija Cheese",
+          size: "400g / 250g",
+          price: "$9.49",
+          image: "assets/grocery-cheese.jpg",
+          bgGradient: "from-[#232A36] to-[#1A1C21]",
+          notes: "Authentic stringy melting Oaxaca quesillo, crumbly Queso Fresco, and aged Cotija."
+        },
+        {
+          id: "mexican-crema",
+          category: "dairy",
+          tag: "Chilled Dairy Case",
+          name: "Mexican Table Crema",
+          size: "425ml Tub",
+          price: "$6.49",
+          image: "assets/grocery-crema.jpg",
+          bgGradient: "from-[#1E2733] to-[#1A1C21]",
+          notes: "Velvety, lightly tangy Mexican crema for tacos, enchiladas, and chilaquiles."
+        },
+        {
+          id: "dried-chilies",
+          category: "chilies",
+          tag: "Heirloom Whole Chilies",
+          name: "Dried Guajillo, Ancho & Árbol Chilies",
+          size: "100g – 200g Bags",
+          price: "$4.99",
+          image: "assets/grocery-chilies.jpg",
+          bgGradient: "from-[#381816] to-[#1A1C21]",
+          notes: "Sun-dried whole Mexican chilies imported from the source for moles and salsas."
+        },
+        {
+          id: "masa-mole",
+          category: "chilies",
+          tag: "Pantry Staples",
+          name: "Nixtamal Masa Harina & Oaxacan Mole Paste",
+          size: "1kg / 250g",
+          price: "$6.99",
+          image: "assets/grocery-masa-mole.jpg",
+          bgGradient: "from-[#2E2118] to-[#1A1C21]",
+          notes: "Stone-ground nixtamal corn masa flour and artisanal dark Oaxacan mole paste."
+        },
+        {
+          id: "jarritos-horchata",
+          category: "dairy",
+          tag: "Cold Drinks & Snacks",
+          name: "Jarritos Glass Bottles & House Horchata",
+          size: "370ml / 500ml",
+          price: "$3.75",
+          image: "assets/grocery-drinks.jpg",
+          bgGradient: "from-[#1B2B28] to-[#1A1C21]",
+          notes: "Tamarind, Mandarin, Lime & Pineapple Jarritos ($3.75), Mexican Coke ($3.75) & Horchata ($4.99)."
+        }
+      ],
+      posInventoryFallback: [
+        { sku: "SM-FR-001", name: "Preservative-Free Fresh Corn Tortillas (12 Pack)", aisle: "Fresh Fridge", price: 5.99, qty: 42 },
+        { sku: "SM-FR-002", name: "Chicken Tinga Take-Home Tub (550g)", aisle: "Fresh Fridge", price: 13.99, qty: 18 },
+        { sku: "SM-FR-003", name: "Chorizo Rojo Value Pack (650g)", aisle: "Fresh Fridge", price: 14.49, qty: 14 },
+        { sku: "SM-FR-004", name: "Birria Stew Take-Home Tub (550g)", aisle: "Fresh Fridge", price: 15.99, qty: 11 },
+        { sku: "SM-FR-005", name: "Carnitas Slow-Cooked Pork Tub (550g)", aisle: "Fresh Fridge", price: 14.99, qty: 9 },
+        { sku: "SM-FR-006", name: "Beef Tinga Take-Home Tub (550g)", aisle: "Fresh Fridge", price: 14.99, qty: 4 },
+        { sku: "SM-SA-101", name: "Sombreros Verde Cruda Salsa (375ml)", aisle: "Bottled Salsas & Hot Sauces", price: 8.99, qty: 26 },
+        { sku: "SM-SA-102", name: "Sombreros Roja Picosa Salsa (375ml)", aisle: "Bottled Salsas & Hot Sauces", price: 8.99, qty: 22 },
+        { sku: "SM-SA-103", name: "Sombreros Salsa Roja (375ml)", aisle: "Bottled Salsas & Hot Sauces", price: 8.99, qty: 19 },
+        { sku: "SM-SA-104", name: "Sombreros Verde Classica Salsa (375ml)", aisle: "Bottled Salsas & Hot Sauces", price: 8.99, qty: 24 },
+        { sku: "SM-SA-105", name: "Valentina Salsa Picante Black Label (370ml)", aisle: "Bottled Salsas & Hot Sauces", price: 4.49, qty: 35 },
+        { sku: "SM-SA-106", name: "El Yucateco Kutbil-Ik Habanero Sauce (120ml)", aisle: "Bottled Salsas & Hot Sauces", price: 5.29, qty: 16 },
+        { sku: "SM-CH-201", name: "Whole Dried Guajillo Chilies (150g)", aisle: "Dried Chilies & Spices", price: 5.49, qty: 31 },
+        { sku: "SM-CH-202", name: "Whole Dried Ancho Chilies (150g)", aisle: "Dried Chilies & Spices", price: 5.99, qty: 27 },
+        { sku: "SM-CH-203", name: "Whole Dried Chile de Árbol (100g)", aisle: "Dried Chilies & Spices", price: 4.79, qty: 20 },
+        { sku: "SM-CH-204", name: "Whole Dried Pasilla & Mulato Chilies (150g)", aisle: "Dried Chilies & Spices", price: 6.29, qty: 5 },
+        { sku: "SM-CH-205", name: "Mexican Oregano Whole Leaves (85g)", aisle: "Dried Chilies & Spices", price: 4.29, qty: 19 },
+        { sku: "SM-MA-301", name: "Maseca Nixtamal White Corn Masa Harina (1kg)", aisle: "Masa, Flours & Moles", price: 5.99, qty: 38 },
+        { sku: "SM-MA-302", name: "Blue Corn Heirloom Masa Harina (1kg)", aisle: "Masa, Flours & Moles", price: 7.49, qty: 12 },
+        { sku: "SM-MA-303", name: "Artisanal Oaxacan Mole Negro Paste (250g)", aisle: "Masa, Flours & Moles", price: 8.99, qty: 15 },
+        { sku: "SM-MA-304", name: "Yucatán Achiote Seasoning Paste Block (100g)", aisle: "Masa, Flours & Moles", price: 3.99, qty: 29 },
+        { sku: "SM-DA-401", name: "Queso Oaxaca Braided Melting Cheese (400g)", aisle: "Cheeses & Crema", price: 9.49, qty: 17 },
+        { sku: "SM-DA-402", name: "Queso Fresco Crumbly Mexican Cheese (300g)", aisle: "Cheeses & Crema", price: 8.49, qty: 13 },
+        { sku: "SM-DA-403", name: "Aged Cotija Grating Cheese (250g)", aisle: "Cheeses & Crema", price: 8.99, qty: 5 },
+        { sku: "SM-DA-404", name: "Mexican Table Crema (425ml)", aisle: "Cheeses & Crema", price: 6.49, qty: 21 },
+        { sku: "SM-DR-501", name: "Jarritos Tamarind / Mandarin / Lime (370ml)", aisle: "Drinks & Snacks", price: 3.75, qty: 64 },
+        { sku: "SM-DR-502", name: "Mexican Cane-Sugar Coca-Cola Glass Bottle (355ml)", aisle: "Drinks & Snacks", price: 3.75, qty: 48 },
+        { sku: "SM-DR-503", name: "House-Made Cinnamon Horchata (500ml)", aisle: "Drinks & Snacks", price: 4.99, qty: 15 },
+        { sku: "SM-DR-504", name: "Tajín Clásico Chili Lime Seasoning (142g)", aisle: "Drinks & Snacks", price: 4.99, qty: 33 },
+        { sku: "SM-DR-505", name: "Tamarind Pulparindo & Vero Mango Lollipops Pack", aisle: "Drinks & Snacks", price: 4.49, qty: 0 }
+      ]
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Sync footer year, SITE_CONFIG links & salsa images
+      const yearEl = document.getElementById("footer-year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      document.querySelectorAll("[data-config-link]").forEach((anchor) => {
+        const key = anchor.getAttribute("data-config-link");
+        if (key && SITE_CONFIG[key]) anchor.setAttribute("href", SITE_CONFIG[key]);
+      });
+
+      SITE_CONFIG.salsaPhotos.forEach((src, i) => {
+        const img = document.getElementById(`salsa-img-${i}`);
+        if (img && src) img.src = src;
+      });
+
+      // =======================================================================
+      // 1. TWO-PAGE VIEW ROUTER ('Kitchen' vs 'Mexican Grocery')
+      // =======================================================================
+      const viewKitchen = document.getElementById("view-kitchen");
+      const viewGrocery = document.getElementById("view-grocery");
+      const pillKitchen = document.getElementById("nav-pill-kitchen");
+      const pillGrocery = document.getElementById("nav-pill-grocery");
+
+      function switchStoreView(viewName, updateHash = true) {
+        const isGrocery = viewName === "grocery";
+        if (viewKitchen) viewKitchen.classList.toggle("hidden", isGrocery);
+        if (viewGrocery) viewGrocery.classList.toggle("hidden", !isGrocery);
+
+        if (pillKitchen && pillGrocery) {
+          if (isGrocery) {
+            pillKitchen.className = "px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all text-navy/75 hover:text-navy cursor-pointer";
+            pillKitchen.setAttribute("aria-selected", "false");
+            pillGrocery.className = "px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all bg-navy text-white shadow-xs cursor-pointer";
+            pillGrocery.setAttribute("aria-selected", "true");
+          } else {
+            pillKitchen.className = "px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all bg-navy text-white shadow-xs cursor-pointer";
+            pillKitchen.setAttribute("aria-selected", "true");
+            pillGrocery.className = "px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all text-navy/75 hover:text-navy cursor-pointer";
+            pillGrocery.setAttribute("aria-selected", "false");
+          }
+        }
+
+        if (updateHash) {
+          history.replaceState(null, "", isGrocery ? "#grocery" : "#kitchen");
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      document.querySelectorAll("[data-switch-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetView = btn.getAttribute("data-switch-view");
+          if (targetView) switchStoreView(targetView, true);
+        });
+      });
+
+      document.querySelectorAll("[data-kitchen-anchor]").forEach((anchor) => {
+        anchor.addEventListener("click", (e) => {
+          if (viewKitchen && viewKitchen.classList.contains("hidden")) {
+            e.preventDefault();
+            switchStoreView("kitchen", true);
+            setTimeout(() => {
+              const target = document.querySelector(anchor.getAttribute("href"));
+              if (target) target.scrollIntoView({ behavior: "smooth" });
+            }, 60);
+          }
+        });
+      });
+
+      if (window.location.hash === "#grocery") {
+        switchStoreView("grocery", false);
+      }
+
+      // =======================================================================
+      // 2. HERO SCROLL-SCRUBBED SLOW-MOTION TACO CANVAS
+      //    - White-Isolated 1-Pixel Outer Perimeter Sampling (lum >= 210, sat <= 28)
+      //    - ImageBitmap RAM Frame Extraction (up to 90 frames)
+      //    - Exponential Scroll Interpolation (0.14)
+      // =======================================================================
+      const heroSection = document.getElementById("hero-scrub");
+      const heroBridge = document.getElementById("hero-to-platters-bridge");
+      const tacoVideo = document.getElementById("taco-video");
+      const tacoCanvas = document.getElementById("taco-canvas");
+      const tacoCtx = tacoCanvas ? tacoCanvas.getContext("2d") : null;
+      const tacoFileInput = document.getElementById("taco-file-input");
+      const tacoSourceDot = document.getElementById("taco-source-dot");
+      const tacoSourceLabel = document.getElementById("taco-source-label");
+      const heroProgressPct = document.getElementById("hero-progress-pct");
+      const heroCacheStatus = document.getElementById("hero-cache-status");
+
+      let heroVideoReady = false;
+      let targetScrollProgress = 0;
+      let smoothScrollProgress = 0;
+      let lastSeekTime = -1;
+      let heroBitmapFrames = [];
+      let heroExtractToken = 0;
+
+      // Offscreen 1:1 unblurred pixel sampler
+      const rawSamplerCanvas = document.createElement("canvas");
+      const rawSamplerCtx = rawSamplerCanvas.getContext("2d", { willReadFrequently: true });
+
+      function rgbToHex(r, g, b) {
+        const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+        return "#" + [clamp(r), clamp(g), clamp(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+      }
+
+      /**
+       * Samples ONLY the 1-pixel outer border (y = 0, y = vh - 1, x = 0, x = vw - 1)
+       * of the unblurred video frame, strictly filtering for bright, low-saturation
+       * white/off-white background pixels (lum >= 210 and max - min <= 28) so interior
+       * food colors never leak into the page gradient.
+       */
+      function sampleWhiteIsolatedPerimeter(sourceDrawable, vw, vh) {
+        if (!rawSamplerCtx || !sourceDrawable || !vw || !vh) return;
+        try {
+          if (rawSamplerCanvas.width !== vw || rawSamplerCanvas.height !== vh) {
+            rawSamplerCanvas.width = vw;
+            rawSamplerCanvas.height = vh;
+          }
+          rawSamplerCtx.drawImage(sourceDrawable, 0, 0, vw, vh);
+
+          const isStudioWhitePixel = (r, g, b) => {
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            const sat = Math.max(r, g, b) - Math.min(r, g, b);
+            return lum >= 210 && sat <= 28;
+          };
+
+          const collectWhiteMean = (imageData) => {
+            const d = imageData.data;
+            let rSum = 0, gSum = 0, bSum = 0, count = 0;
+            for (let i = 0; i < d.length; i += 4) {
+              const r = d[i], g = d[i + 1], b = d[i + 2];
+              if (isStudioWhitePixel(r, g, b)) {
+                rSum += r;
+                gSum += g;
+                bSum += b;
+                count++;
+              }
+            }
+            return count > 0 ? { r: rSum / count, g: gSum / count, b: bSum / count, count } : null;
+          };
+
+          // Top 1px row (y = 0)
+          const topWhite = collectWhiteMean(rawSamplerCtx.getImageData(0, 0, vw, 1));
+          // Bottom 1px row (y = vh - 1)
+          const bottomWhite = collectWhiteMean(rawSamplerCtx.getImageData(0, vh - 1, vw, 1));
+          // Left & Right 1px vertical edges (x = 0 and x = vw - 1) for midpoint
+          const leftWhite = collectWhiteMean(rawSamplerCtx.getImageData(0, 0, 1, vh));
+          const rightWhite = collectWhiteMean(rawSamplerCtx.getImageData(vw - 1, 0, 1, vh));
+
+          const topHex = topWhite ? rgbToHex(topWhite.r, topWhite.g, topWhite.b) : "#FFFFFF";
+          const bottomHex = bottomWhite ? rgbToHex(bottomWhite.r, bottomWhite.g, bottomWhite.b) : "#FAF8F5";
+
+          let midHex = topHex;
+          if (leftWhite && rightWhite) {
+            midHex = rgbToHex(
+              (leftWhite.r + rightWhite.r) * 0.5,
+              (leftWhite.g + rightWhite.g) * 0.5,
+              (leftWhite.b + rightWhite.b) * 0.5
+            );
+          } else if (leftWhite) {
+            midHex = rgbToHex(leftWhite.r, leftWhite.g, leftWhite.b);
+          } else if (rightWhite) {
+            midHex = rgbToHex(rightWhite.r, rightWhite.g, rightWhite.b);
+          }
+
+          document.documentElement.style.setProperty("--hero-top-color", topHex);
+          document.documentElement.style.setProperty("--hero-mid-color", midHex);
+          document.documentElement.style.setProperty("--hero-bottom-color", bottomHex);
+          if (heroBridge) {
+            heroBridge.style.background = `linear-gradient(180deg, ${bottomHex} 0%, #121316 100%)`;
+          }
+        } catch (err) {
+          // Graceful fallback if cross-origin prevents getImageData
+        }
+      }
+
+      // Extract up to 90 ImageBitmap frames in background for zero-stutter RAM scrubbing
+      async function extractHeroBitmaps(videoSrc, token) {
+        if (typeof createImageBitmap !== "function") return;
+        const extractor = document.createElement("video");
+        extractor.src = videoSrc;
+        extractor.muted = true;
+        extractor.playsInline = true;
+        extractor.crossOrigin = "anonymous";
+
+        await new Promise((resolve) => {
+          extractor.addEventListener("loadeddata", resolve, { once: true });
+          extractor.addEventListener("error", resolve, { once: true });
+          extractor.load();
+        });
+
+        if (!extractor.duration || token !== heroExtractToken) return;
+        const targetFrames = Math.min(90, Math.max(36, Math.round(extractor.duration * 24)));
+        const extracted = [];
+
+        for (let i = 0; i < targetFrames; i++) {
+          if (token !== heroExtractToken) return;
+          extractor.currentTime = (i / (targetFrames - 1)) * Math.max(0.01, extractor.duration - 0.02);
+          await new Promise((res) => extractor.addEventListener("seeked", res, { once: true }));
+          try {
+            const bmp = await createImageBitmap(extractor);
+            extracted.push(bmp);
+            if (i === 0) {
+              sampleWhiteIsolatedPerimeter(bmp, bmp.width, bmp.height);
+            }
+          } catch (e) {
+            return;
+          }
+        }
+
+        if (token === heroExtractToken && extracted.length > 0) {
+          heroBitmapFrames = extracted;
+          if (heroCacheStatus) heroCacheStatus.textContent = "60fps RAM Scrub";
+        }
+      }
+
+      function loadHeroVideoSource(src, customLabel) {
+        heroVideoReady = false;
+        lastSeekTime = -1;
+        heroBitmapFrames = [];
+        heroExtractToken++;
+        if (heroCacheStatus) heroCacheStatus.textContent = "Loading Sequence";
+        if (tacoVideo) {
+          tacoVideo.src = src;
+          tacoVideo.load();
+        }
+        extractHeroBitmaps(src, heroExtractToken);
+        if (customLabel && tacoSourceLabel) tacoSourceLabel.textContent = customLabel;
+      }
+
+      if (tacoVideo) {
+        tacoVideo.addEventListener("loadeddata", () => {
+          heroVideoReady = true;
+          if (tacoSourceDot) tacoSourceDot.className = "w-2 h-2 rounded-full bg-emerald-500";
+          if (tacoSourceLabel && tacoSourceLabel.textContent === "Preview Local Taco MP4") {
+            tacoSourceLabel.textContent = "Studio MP4 Active · Swap File";
+          }
+          sampleWhiteIsolatedPerimeter(tacoVideo, tacoVideo.videoWidth, tacoVideo.videoHeight);
+        });
+        tacoVideo.addEventListener("seeked", () => {
+          if (heroBitmapFrames.length === 0) {
+            sampleWhiteIsolatedPerimeter(tacoVideo, tacoVideo.videoWidth, tacoVideo.videoHeight);
+          }
+        });
+        loadHeroVideoSource(SITE_CONFIG.heroVideoPath);
+      }
+
+      if (tacoFileInput) {
+        tacoFileInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          loadHeroVideoSource(URL.createObjectURL(file), "✓ " + file.name);
+        });
+      }
+
+      // Studio fallback illustration when assets/taco-hero.mp4 is not yet uploaded
+      function drawFallbackTacoSequence(ctx, cw, ch, p) {
+        const cx = cw * 0.5;
+        const cy = ch * 0.53;
+        const unit = Math.min(cw * 0.42, ch * 0.42, 340);
+
+        const shadowGrad = ctx.createRadialGradient(cx, cy + unit * 0.36, unit * 0.05, cx, cy + unit * 0.36, unit * 0.85);
+        shadowGrad.addColorStop(0, "rgba(11, 27, 50, 0.14)");
+        shadowGrad.addColorStop(1, "rgba(11, 27, 50, 0)");
+        ctx.fillStyle = shadowGrad;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + unit * 0.36, unit * 0.85, unit * 0.16, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const t1 = Math.min(1, p / 0.25);
+        const tortillaY = cy + (1 - t1) * -60;
+        ctx.save();
+        ctx.translate(cx, tortillaY);
+        ctx.fillStyle = "#E4BC6B";
+        ctx.beginPath();
+        ctx.ellipse(0, -unit * 0.05, unit * 0.68, unit * 0.44, -0.06, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(145, 92, 34, 0.28)";
+        [[-0.25, -0.22, 0.07], [0.18, -0.26, 0.06], [0.02, -0.15, 0.05]].forEach(([ox, oy, r]) => {
+          ctx.beginPath();
+          ctx.arc(unit * ox, unit * oy, unit * r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+
+        if (p > 0.15) {
+          const t2 = Math.min(1, (p - 0.15) / 0.32);
+          const dropY = cy - unit * 0.06 - (1 - t2) * unit * 0.55;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, t2 * 1.4);
+          ctx.fillStyle = "#6E2E1E";
+          ctx.beginPath();
+          ctx.ellipse(cx, dropY, unit * 0.52, unit * 0.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#8C3D27";
+          for (let i = -4; i <= 4; i++) {
+            ctx.beginPath();
+            ctx.ellipse(cx + i * unit * 0.095, dropY + ((i % 2) * 6 - 3), unit * 0.08, unit * 0.055, i * 0.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        if (p > 0.42) {
+          const t3 = Math.min(1, (p - 0.42) / 0.3);
+          const garnishOffset = -(1 - t3) * unit * 0.52;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, t3 * 1.5);
+          ctx.fillStyle = "#FFFFFF";
+          [[-0.28, -0.12], [-0.12, -0.16], [0.05, -0.14], [0.22, -0.11], [-0.04, -0.09], [0.15, -0.17]].forEach(([ox, oy]) => {
+            ctx.fillRect(cx + ox * unit, cy + oy * unit + garnishOffset, 10, 10);
+          });
+          ctx.fillStyle = "#3F7D3B";
+          [[-0.22, -0.15], [-0.06, -0.13], [0.11, -0.15], [0.27, -0.12], [0.01, -0.18]].forEach(([ox, oy]) => {
+            ctx.beginPath();
+            ctx.ellipse(cx + ox * unit, cy + oy * unit + garnishOffset, 11, 6, 0.4, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+        }
+
+        if (p > 0.68) {
+          const t4 = Math.min(1, (p - 0.68) / 0.28);
+          const salsaDrop = -(1 - t4) * unit * 0.45;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, t4 * 1.5);
+          ctx.strokeStyle = "#78A846";
+          ctx.lineWidth = 10;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(cx - unit * 0.34, cy - unit * 0.12 + salsaDrop);
+          ctx.bezierCurveTo(
+            cx - unit * 0.12, cy - unit * 0.22 + salsaDrop,
+            cx + unit * 0.12, cy - unit * 0.04 + salsaDrop,
+            cx + unit * 0.34, cy - unit * 0.13 + salsaDrop
+          );
+          ctx.stroke();
+
+          ctx.translate(cx + unit * 0.56, cy + unit * 0.16 + salsaDrop * 0.6);
+          ctx.rotate(-0.35);
+          ctx.fillStyle = "#4B8B2B";
+          ctx.beginPath();
+          ctx.arc(0, 0, unit * 0.16, 0, Math.PI);
+          ctx.fill();
+          ctx.fillStyle = "#A7D96C";
+          ctx.beginPath();
+          ctx.arc(0, 0, unit * 0.13, 0, Math.PI);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.translate(cx, tortillaY);
+        const frontGrad = ctx.createLinearGradient(0, -unit * 0.04, 0, unit * 0.34);
+        frontGrad.addColorStop(0, "#F4D388");
+        frontGrad.addColorStop(1, "#DFB25B");
+        ctx.fillStyle = frontGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, unit * 0.05, unit * 0.7, unit * 0.32, 0.03, 0, Math.PI);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      let lastSampledBitmapIdx = -1;
+
+      function renderHeroFrame() {
+        if (!tacoCanvas || !tacoCtx || (viewKitchen && viewKitchen.classList.contains("hidden"))) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cw = tacoCanvas.clientWidth;
+        const ch = tacoCanvas.clientHeight;
+        if (tacoCanvas.width !== Math.round(cw * dpr) || tacoCanvas.height !== Math.round(ch * dpr)) {
+          tacoCanvas.width = Math.round(cw * dpr);
+          tacoCanvas.height = Math.round(ch * dpr);
+        }
+
+        tacoCtx.save();
+        tacoCtx.scale(dpr, dpr);
+        tacoCtx.clearRect(0, 0, cw, ch);
+
+        if (heroBitmapFrames.length > 0) {
+          const idx = Math.min(
+            heroBitmapFrames.length - 1,
+            Math.max(0, Math.round(smoothScrollProgress * (heroBitmapFrames.length - 1)))
+          );
+          const bmp = heroBitmapFrames[idx];
+          const scale = cw / bmp.width;
+          const drawW = cw;
+          const drawH = bmp.height * scale;
+          const dy = (ch - drawH) * 0.5;
+          tacoCtx.drawImage(bmp, 0, dy, drawW, drawH);
+
+          if (idx !== lastSampledBitmapIdx) {
+            lastSampledBitmapIdx = idx;
+            sampleWhiteIsolatedPerimeter(bmp, bmp.width, bmp.height);
+          }
+        } else if (heroVideoReady && tacoVideo && tacoVideo.duration > 0) {
+          const vw = tacoVideo.videoWidth || 1280;
+          const vh = tacoVideo.videoHeight || 720;
+          const scale = cw / vw;
+          const drawW = cw;
+          const drawH = vh * scale;
+          const dy = (ch - drawH) * 0.5;
+          tacoCtx.drawImage(tacoVideo, 0, dy, drawW, drawH);
+        } else {
+          drawFallbackTacoSequence(tacoCtx, cw, ch, smoothScrollProgress);
+        }
+
+        tacoCtx.restore();
+      }
+
+      function updateHeroScrollTarget() {
+        if (!heroSection || (viewKitchen && viewKitchen.classList.contains("hidden"))) return;
+        const rect = heroSection.getBoundingClientRect();
+        const scrollable = Math.max(1, rect.height - window.innerHeight);
+        const scrolled = Math.min(scrollable, Math.max(0, -rect.top));
+        targetScrollProgress = scrolled / scrollable;
+      }
+
+      window.addEventListener("scroll", updateHeroScrollTarget, { passive: true });
+      window.addEventListener("resize", updateHeroScrollTarget, { passive: true });
+      updateHeroScrollTarget();
+
+      // =======================================================================
+      // 3. INTERACTIVE 360° STUDIO PLATTER TURNTABLES + PROTEIN PILLS
+      // =======================================================================
+      const togglePlatterLoader = document.getElementById("toggle-platter-loader");
+      const closePlatterLoader = document.getElementById("close-platter-loader");
+      const platterLoaderDrawer = document.getElementById("platter-loader-drawer");
+      if (togglePlatterLoader && platterLoaderDrawer) {
+        togglePlatterLoader.addEventListener("click", () => platterLoaderDrawer.classList.toggle("hidden"));
+      }
+      if (closePlatterLoader && platterLoaderDrawer) {
+        closePlatterLoader.addEventListener("click", () => platterLoaderDrawer.classList.add("hidden"));
+      }
+
+      const platterVideo = document.getElementById("platter-video");
+      const platterCanvas = document.getElementById("platter-canvas");
+      const platterCtx = platterCanvas ? platterCanvas.getContext("2d") : null;
+      const turntableStage = document.getElementById("turntable-stage");
+      const turntableSlider = document.getElementById("turntable-slider");
+      const turntableAngleBadge = document.getElementById("turntable-angle-badge");
+      const turntableCacheBadge = document.getElementById("turntable-cache-badge");
+      const autospinBtn = document.getElementById("turntable-autospin-btn");
+      const autospinIndicator = document.getElementById("autospin-indicator");
+      const autospinLabel = document.getElementById("autospin-label");
+
+      const dishBadge = document.getElementById("dish-badge");
+      const dishPrice = document.getElementById("dish-price");
+      const dishTitle = document.getElementById("dish-title");
+      const dishDescription = document.getElementById("dish-description");
+      const dishTabBtns = document.querySelectorAll(".dish-tab-btn");
+      const proteinPills = document.querySelectorAll(".protein-pill");
+      const selectedProteinLabel = document.getElementById("selected-protein-label");
+
+      let activeDishIndex = 0;
+      let platterVideoReady = false;
+      let platterAngle = 0;
+      let isDraggingPlatter = false;
+      let dragStartX = 0;
+      let dragStartAngle = 0;
+      let isAutoSpinning = true;
+      let lastPlatterSeek = -1;
+
+      const platterBitmapCache = new Map();
+      let cacheJobToken = 0;
+
+      function highlightProteinPill(proteinName) {
+        if (selectedProteinLabel) selectedProteinLabel.textContent = proteinName;
+        proteinPills.forEach((pill) => {
+          const val = pill.getAttribute("data-protein");
+          if (val === proteinName) {
+            pill.className = "protein-pill px-3 py-1.5 rounded-full bg-coral text-white border border-coral transition-colors cursor-pointer";
+          } else if (val && val.includes("(V)")) {
+            pill.className = "protein-pill px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 hover:border-coral transition-colors cursor-pointer";
+          } else {
+            pill.className = "protein-pill px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/10 hover:border-coral transition-colors cursor-pointer";
+          }
+        });
+      }
+
+      proteinPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          highlightProteinPill(pill.getAttribute("data-protein") || "Birria");
+        });
+      });
+
+      async function buildPlatterBitmapCache(dishId, videoSrc, token) {
+        if (platterBitmapCache.has(dishId) || typeof createImageBitmap !== "function") return;
+        const extractorVideo = document.createElement("video");
+        extractorVideo.src = videoSrc;
+        extractorVideo.muted = true;
+        extractorVideo.playsInline = true;
+        extractorVideo.crossOrigin = "anonymous";
+
+        await new Promise((resolve) => {
+          extractorVideo.addEventListener("loadeddata", resolve, { once: true });
+          extractorVideo.addEventListener("error", resolve, { once: true });
+          extractorVideo.load();
+        });
+
+        if (!extractorVideo.duration || token !== cacheJobToken) return;
+        const totalFrames = 48;
+        const bitmaps = [];
+        for (let i = 0; i < totalFrames; i++) {
+          if (token !== cacheJobToken) return;
+          extractorVideo.currentTime = (i / totalFrames) * (extractorVideo.duration - 0.02);
+          await new Promise((res) => extractorVideo.addEventListener("seeked", res, { once: true }));
+          try {
+            const bmp = await createImageBitmap(extractorVideo);
+            bitmaps.push(bmp);
+          } catch (e) {
+            return;
+          }
+        }
+        if (bitmaps.length === totalFrames) {
+          platterBitmapCache.set(dishId, bitmaps);
+          if (turntableCacheBadge) turntableCacheBadge.textContent = "60fps RAM Cache";
+        }
+      }
+
+      function selectPlatterDish(index) {
+        const dish = SITE_CONFIG.platters[index];
+        if (!dish) return;
+        activeDishIndex = index;
+        platterVideoReady = false;
+        lastPlatterSeek = -1;
+        cacheJobToken++;
+
+        if (dishBadge) dishBadge.textContent = dish.badge;
+        if (dishPrice) dishPrice.textContent = dish.price;
+        if (dishTitle) dishTitle.textContent = dish.title;
+        if (dishDescription) dishDescription.textContent = dish.description;
+        if (dish.defaultProtein) highlightProteinPill(dish.defaultProtein);
+
+        dishTabBtns.forEach((btn, idx) => {
+          if (idx === index) {
+            btn.className = "dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-coral text-white shadow-md shadow-coral/25 cursor-pointer";
+          } else {
+            btn.className = "dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-studio-card text-white/80 border border-white/15 hover:border-coral hover:text-white cursor-pointer";
+          }
+        });
+
+        if (platterVideo) {
+          platterVideo.src = dish.videoSrc;
+          platterVideo.load();
+        }
+        buildPlatterBitmapCache(dish.id, dish.videoSrc, cacheJobToken);
+      }
+
+      if (platterVideo) {
+        platterVideo.addEventListener("loadeddata", () => {
+          platterVideoReady = true;
+        });
+      }
+
+      dishTabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-dish-index"));
+          if (!Number.isNaN(idx)) selectPlatterDish(idx);
+        });
+      });
+
+      document.querySelectorAll(".platter-file-input").forEach((input) => {
+        input.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          const idx = Number(input.getAttribute("data-platter-idx"));
+          if (!file || Number.isNaN(idx) || !SITE_CONFIG.platters[idx]) return;
+          const dish = SITE_CONFIG.platters[idx];
+          platterBitmapCache.delete(dish.id);
+          dish.videoSrc = URL.createObjectURL(file);
+          const statusEl = document.getElementById(`platter-file-status-${idx}`);
+          if (statusEl) {
+            statusEl.textContent = "✓ " + file.name;
+            statusEl.className = "text-xs font-bold text-emerald-400 truncate";
+          }
+          selectPlatterDish(idx);
+        });
+      });
+
+      function setPlatterAngle(deg) {
+        platterAngle = ((deg % 360) + 360) % 360;
+        const rounded = Math.round(platterAngle);
+        if (turntableSlider) turntableSlider.value = String(rounded);
+        if (turntableAngleBadge) turntableAngleBadge.textContent = `${rounded}°`;
+      }
+
+      if (turntableSlider) {
+        turntableSlider.addEventListener("input", () => {
+          isAutoSpinning = false;
+          updateAutoSpinUI();
+          setPlatterAngle(Number(turntableSlider.value));
+        });
+      }
+
+      function updateAutoSpinUI() {
+        if (autospinIndicator) {
+          autospinIndicator.className = isAutoSpinning
+            ? "w-2 h-2 rounded-full bg-emerald-400"
+            : "w-2 h-2 rounded-full bg-white/40";
+        }
+        if (autospinLabel) {
+          autospinLabel.textContent = isAutoSpinning ? "Auto-Spin: On" : "Auto-Spin: Off";
+        }
+      }
+
+      if (autospinBtn) {
+        autospinBtn.addEventListener("click", () => {
+          isAutoSpinning = !isAutoSpinning;
+          updateAutoSpinUI();
+        });
+      }
+
+      if (turntableStage) {
+        turntableStage.addEventListener("pointerdown", (e) => {
+          isDraggingPlatter = true;
+          isAutoSpinning = false;
+          updateAutoSpinUI();
+          dragStartX = e.clientX;
+          dragStartAngle = platterAngle;
+          turntableStage.setPointerCapture(e.pointerId);
+        });
+
+        turntableStage.addEventListener("pointermove", (e) => {
+          if (!isDraggingPlatter) return;
+          const deltaX = e.clientX - dragStartX;
+          setPlatterAngle(dragStartAngle + deltaX * 0.55);
+        });
+
+        const endDrag = () => {
+          isDraggingPlatter = false;
+        };
+        turntableStage.addEventListener("pointerup", endDrag);
+        turntableStage.addEventListener("pointercancel", endDrag);
+      }
+
+      function drawFallbackTurntable(ctx, cw, ch, angleDeg, dish) {
+        const cx = cw * 0.5;
+        const cy = ch * 0.52;
+        const rad = (angleDeg * Math.PI) / 180;
+        const rx = Math.min(cw * 0.34, 210);
+        const ry = rx * 0.52;
+
+        const spot = ctx.createRadialGradient(cx, cy, rx * 0.1, cx, cy, rx * 1.45);
+        spot.addColorStop(0, "rgba(255, 255, 255, 0.08)");
+        spot.addColorStop(1, "rgba(18, 19, 22, 0)");
+        ctx.fillStyle = spot;
+        ctx.fillRect(0, 0, cw, ch);
+
+        ctx.fillStyle = "#22252C";
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 8, rx * 1.04, ry * 1.04, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#181A1F";
+        ctx.strokeStyle = "rgba(255,255,255,0.14)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        const items = [
+          { offset: 0, color: dish.accentColor, r: 34 },
+          { offset: (Math.PI * 2) / 3, color: "#E07A3F", r: 24 },
+          { offset: (Math.PI * 4) / 3, color: "#6E3B2B", r: 24 }
+        ];
+
+        items
+          .map((item) => {
+            const a = rad + item.offset;
+            return {
+              ...item,
+              x: cx + Math.cos(a) * (rx * 0.48),
+              y: cy + Math.sin(a) * (ry * 0.48),
+              depth: Math.sin(a)
+            };
+          })
+          .sort((a, b) => a.depth - b.depth)
+          .forEach((item) => {
+            const scale = 0.88 + (item.depth + 1) * 0.12;
+            ctx.fillStyle = item.color;
+            ctx.beginPath();
+            ctx.ellipse(item.x, item.y, item.r * scale * 1.35, item.r * scale * 0.85, 0, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+        ctx.fillStyle = "rgba(255,255,255,0.55)";
+        ctx.font = "700 12px 'Glacial Indifference', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`360° STUDIO PREVIEW · ${dish.title.toUpperCase()}`, cx, ch - 24);
+      }
+
+      function renderPlatterFrame() {
+        if (!platterCanvas || !platterCtx || (viewKitchen && viewKitchen.classList.contains("hidden"))) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cw = platterCanvas.clientWidth;
+        const ch = platterCanvas.clientHeight;
+        if (platterCanvas.width !== Math.round(cw * dpr) || platterCanvas.height !== Math.round(ch * dpr)) {
+          platterCanvas.width = Math.round(cw * dpr);
+          platterCanvas.height = Math.round(ch * dpr);
+        }
+
+        platterCtx.save();
+        platterCtx.scale(dpr, dpr);
+        platterCtx.clearRect(0, 0, cw, ch);
+
+        const activeDish = SITE_CONFIG.platters[activeDishIndex];
+        const cachedBitmaps = activeDish ? platterBitmapCache.get(activeDish.id) : null;
+
+        if (cachedBitmaps && cachedBitmaps.length > 0) {
+          const frameIdx = Math.floor((platterAngle / 360) * cachedBitmaps.length) % cachedBitmaps.length;
+          const bmp = cachedBitmaps[frameIdx];
+          const scale = Math.max(cw / bmp.width, ch / bmp.height);
+          const drawW = bmp.width * scale;
+          const drawH = bmp.height * scale;
+          platterCtx.drawImage(bmp, (cw - drawW) * 0.5, (ch - drawH) * 0.5, drawW, drawH);
+        } else if (platterVideoReady && platterVideo && platterVideo.duration > 0) {
+          const vw = platterVideo.videoWidth || 1280;
+          const vh = platterVideo.videoHeight || 720;
+          const scale = Math.max(cw / vw, ch / vh);
+          const drawW = vw * scale;
+          const drawH = vh * scale;
+          platterCtx.drawImage(platterVideo, (cw - drawW) * 0.5, (ch - drawH) * 0.5, drawW, drawH);
+        } else {
+          drawFallbackTurntable(platterCtx, cw, ch, platterAngle, activeDish);
+        }
+
+        platterCtx.restore();
+      }
+
+      selectPlatterDish(0);
+
+      // =======================================================================
+      // 4. COMPACT SALSA PHOTO LOADER & CATERING SPREAD ESTIMATOR
+      // =======================================================================
+      const toggleSalsaLoader = document.getElementById("toggle-salsa-loader");
+      const closeSalsaLoader = document.getElementById("close-salsa-loader");
+      const salsaLoaderDrawer = document.getElementById("salsa-loader-drawer");
+      if (toggleSalsaLoader && salsaLoaderDrawer) {
+        toggleSalsaLoader.addEventListener("click", () => salsaLoaderDrawer.classList.toggle("hidden"));
+      }
+      if (closeSalsaLoader && salsaLoaderDrawer) {
+        closeSalsaLoader.addEventListener("click", () => salsaLoaderDrawer.classList.add("hidden"));
+      }
+      document.querySelectorAll(".salsa-file-input").forEach((input) => {
+        input.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const imgEl = document.getElementById(input.getAttribute("data-salsa-img"));
+          const statusEl = document.getElementById(input.getAttribute("data-salsa-status"));
+          if (imgEl) {
+            imgEl.src = URL.createObjectURL(file);
+            imgEl.style.display = "block";
+          }
+          if (statusEl) {
+            statusEl.textContent = "✓ " + file.name;
+            statusEl.className = "text-emerald-700 font-bold truncate block";
+          }
+        });
+      });
+
+      const cateringSlider = document.getElementById("catering-guests-slider");
+      const cateringGuestsLabel = document.getElementById("catering-guests-label");
+      const cateringTacosCount = document.getElementById("catering-tacos-count");
+      const cateringTamalesCount = document.getElementById("catering-tamales-count");
+      const cateringSalsasCount = document.getElementById("catering-salsas-count");
+
+      function updateCateringEstimator() {
+        if (!cateringSlider) return;
+        const guests = Number(cateringSlider.value) || 20;
+        const tacos = guests * 3;
+        const tamales = Math.ceil((guests * 0.6) / 6) * 6;
+        const salsas = Math.max(4, Math.ceil(guests / 5));
+
+        if (cateringGuestsLabel) cateringGuestsLabel.textContent = `${guests} Guests`;
+        if (cateringTacosCount) cateringTacosCount.textContent = String(tacos);
+        if (cateringTamalesCount) cateringTamalesCount.textContent = String(tamales);
+        if (cateringSalsasCount) cateringSalsasCount.textContent = `${salsas} Jars`;
+      }
+
+      if (cateringSlider) {
+        cateringSlider.addEventListener("input", updateCateringEstimator);
+        updateCateringEstimator();
+      }
+
+      // =======================================================================
+      // 5. VIEW 2: MEXICAN GROCERY BESTSELLERS CAROUSEL + LIVE POS DIRECTORY
+      // =======================================================================
+      const bestsellersTrack = document.getElementById("bestsellers-track");
+      const bestsellerCatBtns = document.querySelectorAll(".bestseller-cat-btn");
+      const carouselPrevBtn = document.getElementById("carousel-prev-btn");
+      const carouselNextBtn = document.getElementById("carousel-next-btn");
+
+      function renderBestsellersCarousel(category = "all") {
+        if (!bestsellersTrack) return;
+        const items = category === "all"
+          ? SITE_CONFIG.groceryTopItems
+          : SITE_CONFIG.groceryTopItems.filter((item) => item.category === category);
+
+        bestsellersTrack.innerHTML = items.map((item) => `
+          <article class="snap-start shrink-0 w-64 sm:w-72 bg-white rounded-2xl border border-navy/10 hover:border-coral transition-all overflow-hidden flex flex-col justify-between shadow-2xs">
+            <div>
+              <div class="relative h-40 w-full bg-gradient-to-br ${item.bgGradient} flex flex-col items-center justify-center p-4 text-center overflow-hidden">
+                <span class="bg-coral text-white text-[8px] font-bold uppercase tracking-[0.2em] px-2 py-0.5 rounded-xs">SOMBREROS</span>
+                <span class="text-white font-bold text-sm mt-2 leading-snug max-w-[190px]">${item.name}</span>
+                <span class="text-white/60 text-[11px] mt-1">${item.size}</span>
+                <img src="${item.image}" alt="${item.name}"
+                     onerror="this.style.display='none'"
+                     class="absolute inset-0 z-10 w-full h-full object-cover" />
+              </div>
+              <div class="p-4 space-y-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-coral block">${item.tag}</span>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-bold text-base text-navy leading-snug">${item.name}</h3>
+                  <span class="shrink-0 font-bold text-base text-navy">${item.price}</span>
+                </div>
+                <p class="text-xs text-navy/75 leading-relaxed">${item.notes}</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-2 flex items-center justify-between text-[11px] font-bold text-navy/55 border-t border-navy/8">
+              <span>${item.size}</span>
+              <span class="text-emerald-700">● In Store</span>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      bestsellerCatBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.getAttribute("data-bestseller-cat") || "all";
+          bestsellerCatBtns.forEach((b) => {
+            if (b === btn) {
+              b.className = "bestseller-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-navy text-white transition-all cursor-pointer";
+            } else {
+              b.className = "bestseller-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-navy/80 border border-navy/15 hover:border-coral transition-all cursor-pointer";
+            }
+          });
+          renderBestsellersCarousel(cat);
+        });
+      });
+
+      if (carouselPrevBtn && bestsellersTrack) {
+        carouselPrevBtn.addEventListener("click", () => bestsellersTrack.scrollBy({ left: -320, behavior: "smooth" }));
+      }
+      if (carouselNextBtn && bestsellersTrack) {
+        carouselNextBtn.addEventListener("click", () => bestsellersTrack.scrollBy({ left: 320, behavior: "smooth" }));
+      }
+
+      renderBestsellersCarousel("all");
+
+      // Live POS Stock & Price Directory
+      let posCatalog = [...SITE_CONFIG.posInventoryFallback];
+      let activePosSearch = "";
+      let activePosStatus = "all";
+      let activePosAisle = "All";
+
+      const posSearchInput = document.getElementById("pos-search-input");
+      const posStatusBtns = document.querySelectorAll(".pos-status-btn");
+      const posAisleBtns = document.querySelectorAll(".pos-aisle-btn");
+      const posTableBody = document.getElementById("pos-table-body");
+      const posResultsCount = document.getElementById("pos-results-count");
+      const posFileInput = document.getElementById("pos-file-input");
+      const posFeedStatus = document.getElementById("pos-feed-status");
+
+      function getStockBadgeHTML(qty) {
+        const numericQty = Number(qty) || 0;
+        if (numericQty <= 0) {
+          return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Out of Stock</span>`;
+        }
+        if (numericQty <= 5) {
+          return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">Low Stock (${numericQty})</span>`;
+        }
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">In Stock (${numericQty})</span>`;
+      }
+
+      function renderPosTable() {
+        if (!posTableBody) return;
+        const q = activePosSearch.trim().toLowerCase();
+
+        const filtered = posCatalog.filter((row) => {
+          const qty = Number(row.qty) || 0;
+          if (activePosStatus === "in-stock" && qty <= 5) return false;
+          if (activePosStatus === "low-stock" && (qty <= 0 || qty > 5)) return false;
+          if (activePosAisle !== "All" && row.aisle !== activePosAisle) return false;
+          if (q) {
+            const hay = `${row.sku} ${row.name} ${row.aisle}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (posResultsCount) {
+          posResultsCount.textContent = `Showing ${filtered.length} of ${posCatalog.length} catalog SKUs`;
+        }
+
+        if (filtered.length === 0) {
+          posTableBody.innerHTML = `
+            <tr>
+              <td colspan="5" class="py-10 px-4 text-center text-sm text-navy/60">
+                No grocery items match your search or filter. Try clearing the search box or switching aisles.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        posTableBody.innerHTML = filtered.map((row) => `
+          <tr class="hover:bg-cream/60 transition-colors">
+            <td class="py-3.5 px-4 font-mono text-xs text-navy/55 whitespace-nowrap">${row.sku}</td>
+            <td class="py-3.5 px-4 font-bold text-navy">
+              ${row.name}
+              <span class="block sm:hidden text-[11px] font-normal text-navy/55 mt-0.5">${row.aisle}</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs font-bold text-navy/65 hidden sm:table-cell">${row.aisle}</td>
+            <td class="py-3.5 px-4 text-right font-bold text-navy whitespace-nowrap">$${Number(row.price).toFixed(2)}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">${getStockBadgeHTML(row.qty)}</td>
+          </tr>
+        `).join("");
+      }
+
+      if (posSearchInput) {
+        posSearchInput.addEventListener("input", () => {
+          activePosSearch = posSearchInput.value;
+          renderPosTable();
+        });
+      }
+
+      posStatusBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePosStatus = btn.getAttribute("data-pos-status") || "all";
+          posStatusBtns.forEach((b) => {
+            if (b === btn) {
+              b.className = "pos-status-btn px-3.5 py-2 rounded-full text-xs font-bold bg-navy text-white transition-colors cursor-pointer";
+            } else {
+              b.className = "pos-status-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white text-navy/80 border border-navy/15 hover:border-coral transition-colors cursor-pointer";
+            }
+          });
+          renderPosTable();
+        });
+      });
+
+      posAisleBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePosAisle = btn.getAttribute("data-pos-aisle") || "All";
+          posAisleBtns.forEach((b) => {
+            if (b === btn) {
+              b.className = "pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-coral text-white transition-colors cursor-pointer";
+            } else {
+              b.className = "pos-aisle-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-navy/75 border border-navy/10 hover:border-coral transition-colors cursor-pointer";
+            }
+          });
+          renderPosTable();
+        });
+      });
+
+      // Attempt live fetch from SITE_CONFIG.posInventoryFeedUrl if uploaded to GitHub
+      if (SITE_CONFIG.posInventoryFeedUrl) {
+        fetch(SITE_CONFIG.posInventoryFeedUrl)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (Array.isArray(data) && data.length > 0) {
+              posCatalog = data;
+              if (posFeedStatus) posFeedStatus.textContent = `Live POS Feed (${data.length} SKUs)`;
+              renderPosTable();
+            }
+          })
+          .catch(() => {
+            // Keep pre-populated store catalog when assets/pos-inventory.json isn't present yet
+          });
+      }
+
+      // Allow owner to test an Auphan POS JSON or CSV export file locally
+      if (posFileInput) {
+        posFileInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const text = String(ev.target.result || "").trim();
+              let parsed = [];
+              if (text.startsWith("[") || text.startsWith("{")) {
+                const json = JSON.parse(text);
+                parsed = Array.isArray(json) ? json : (json.items || []);
+              } else {
+                // Simple CSV parser: sku,name,aisle,price,qty
+                const lines = text.split(/\r?\n/).filter(Boolean);
+                parsed = lines.slice(1).map((line, i) => {
+                  const cols = line.split(",").map((c) => c.trim().replace(/^"|"$/g, ""));
+                  return {
+                    sku: cols[0] || `POS-${100 + i}`,
+                    name: cols[1] || "Grocery Item",
+                    aisle: cols[2] || "Imported Pantry",
+                    price: parseFloat(cols[3]) || 0,
+                    qty: parseInt(cols[4], 10) || 0
+                  };
+                });
+              }
+              if (parsed.length > 0) {
+                posCatalog = parsed;
+                if (posFeedStatus) posFeedStatus.textContent = `✓ ${file.name} (${parsed.length} SKUs)`;
+                renderPosTable();
+              }
+            } catch (err) {
+              if (posFeedStatus) posFeedStatus.textContent = "Invalid JSON/CSV format";
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      renderPosTable();
+
+      // =======================================================================
+      // 6. UNIFIED 60FPS ANIMATION LOOP
+      // =======================================================================
+      function animateLoop() {
+        if (!viewKitchen || !viewKitchen.classList.contains("hidden")) {
+          // Exponential scroll interpolation (0.14)
+          smoothScrollProgress += (targetScrollProgress - smoothScrollProgress) * 0.14;
+          if (heroProgressPct) {
+            heroProgressPct.textContent = `${Math.round(smoothScrollProgress * 100)}%`;
+          }
+
+          if (heroBitmapFrames.length === 0 && heroVideoReady && tacoVideo && tacoVideo.duration > 0 && !tacoVideo.seeking) {
+            const desiredTime = Math.min(tacoVideo.duration - 0.02, Math.max(0, smoothScrollProgress * (tacoVideo.duration - 0.02)));
+            if (Math.abs(desiredTime - lastSeekTime) > 0.015) {
+              lastSeekTime = desiredTime;
+              tacoVideo.currentTime = desiredTime;
+            }
+          }
+          renderHeroFrame();
+
+          if (isAutoSpinning && !isDraggingPlatter) {
+            setPlatterAngle(platterAngle + 0.35);
+          }
+
+          const activeDish = SITE_CONFIG.platters[activeDishIndex];
+          const hasCache = activeDish && platterBitmapCache.has(activeDish.id);
+          if (!hasCache && platterVideoReady && platterVideo && platterVideo.duration > 0 && !platterVideo.seeking) {
+            const desiredPlatterTime = (platterAngle / 360) * (platterVideo.duration - 0.02);
+            if (Math.abs(desiredPlatterTime - lastPlatterSeek) > 0.015) {
+              lastPlatterSeek = desiredPlatterTime;
+              platterVideo.currentTime = desiredPlatterTime;
+            }
+          }
+          renderPlatterFrame();
+        }
+
+        requestAnimationFrame(animateLoop);
+      }
+
+      requestAnimationFrame(animateLoop);
+    });
+  </script>
+</body>
+</html>
