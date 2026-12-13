@@ -410,7 +410,7 @@
                 360° Studio Platter Turntables
               </h2>
               <p class="text-sm sm:text-base text-white/70 leading-relaxed">
-                Drag left or right across any dish—or scrub the 0°–360° bar—to inspect our Quesabirria, Street Tacos, Verde Enchiladas, Chilaquiles, and Banana-Leaf Tamales.
+                Drag left or right across any dish—or scrub the frame bar below—to inspect our Quesabirria, Street Tacos, Verde Enchiladas, Chilaquiles, and Banana-Leaf Tamales.
               </p>
             </div>
 
@@ -429,13 +429,12 @@
             </div>
           </div>
 
-          <!-- Local Turntable MP4 Tester Drawer -->
           <div id="platter-loader-drawer" class="hidden bg-studio-card border border-white/15 rounded-2xl p-5 space-y-4">
             <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
               <div>
                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-coral">Local Turntable MP4 Preview</p>
                 <p class="text-xs text-white/70 mt-0.5">
-                  Pick local MP4s to test left/right rotation right away, or upload extracted frames to <code class="font-mono text-white">assets/platters/<dish>/frames/</code>.
+                  Pick local MP4s to test left/right rotation right away, or upload extracted frames to <code class="font-mono text-white">assets/platters/&lt;dish&gt;/frames/</code>.
                 </p>
               </div>
               <button id="close-platter-loader" type="button" class="text-xs font-bold text-white/60 hover:text-white px-2 py-1 cursor-pointer">
@@ -471,32 +470,7 @@
             </div>
           </div>
 
-          <!-- 5 Platter Selector Pills -->
-          <div role="tablist" aria-label="Choose a Studio Platter" class="flex flex-wrap gap-2">
-            <button type="button" data-dish-index="0"
-                    class="dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-coral text-white shadow-md shadow-coral/25 cursor-pointer">
-              2x 6" Quesabirria with Consommé · $16.99
-            </button>
-            <button type="button" data-dish-index="1"
-                    class="dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-studio-card text-white/80 border border-white/15 hover:border-coral hover:text-white cursor-pointer">
-              3x Street Tacos Platter · $18.99
-            </button>
-            <button type="button" data-dish-index="2"
-                    class="dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-studio-card text-white/80 border border-white/15 hover:border-coral hover:text-white cursor-pointer">
-              Verde Enchiladas x3 · $18.99
-            </button>
-            <button type="button" data-dish-index="3"
-                    class="dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-studio-card text-white/80 border border-white/15 hover:border-coral hover:text-white cursor-pointer">
-              Chilaquiles Verdes · $18.99
-            </button>
-            <button type="button" data-dish-index="4"
-                    class="dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-studio-card text-white/80 border border-white/15 hover:border-coral hover:text-white cursor-pointer">
-              Banana-Leaf Tamales · $7.99
-            </button>
-          </div>
-
-          <!-- Interactive Turntable Theater + Dish Customization Panel -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
             <div class="lg:col-span-7 space-y-3.5">
               <div id="turntable-stage"
@@ -513,24 +487,50 @@
                       360° Ready
                     </span>
                     <span id="turntable-angle-badge" class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-xs font-bold text-coral">
-                      0°
+                      0 / 150
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div class="bg-studio-card border border-white/12 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center gap-3.5">
-                <button id="turntable-autospin-btn" type="button"
-                        class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-coral text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
-                  <span id="autospin-indicator" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span id="autospin-label">Auto-Spin: On</span>
-                </button>
+              <!-- Embedded Bottom Control Card: Dish Pills + Scrub Bar + Auto-Spin -->
+              <div class="bg-studio-card border border-white/15 rounded-2xl p-4 sm:p-5 space-y-4 shadow-lg">
+                <div role="tablist" aria-label="Choose a Studio Platter" class="flex flex-wrap items-center gap-2">
+                  <button type="button" data-dish-index="0"
+                          class="dish-tab-btn px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-coral text-white shadow-xs cursor-pointer">
+                    Quesabirria ($16.99)
+                  </button>
+                  <button type="button" data-dish-index="1"
+                          class="dish-tab-btn px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-white/10 text-white/85 border border-white/12 hover:border-coral hover:text-white cursor-pointer">
+                    3x Street Tacos ($18.99)
+                  </button>
+                  <button type="button" data-dish-index="2"
+                          class="dish-tab-btn px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-white/10 text-white/85 border border-white/12 hover:border-coral hover:text-white cursor-pointer">
+                    Verde Enchiladas ($18.99)
+                  </button>
+                  <button type="button" data-dish-index="3"
+                          class="dish-tab-btn px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-white/10 text-white/85 border border-white/12 hover:border-coral hover:text-white cursor-pointer">
+                    Chilaquiles ($18.99)
+                  </button>
+                  <button type="button" data-dish-index="4"
+                          class="dish-tab-btn px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-white/10 text-white/85 border border-white/12 hover:border-coral hover:text-white cursor-pointer">
+                    Tamales ($7.99)
+                  </button>
+                </div>
 
-                <div class="w-full flex items-center gap-3">
-                  <span id="turntable-min-label" class="text-[11px] font-bold text-white/50">0</span>
-                  <input id="turntable-slider" type="range" min="0" max="150" value="0" aria-label="Scrub platter frames"
-                         class="brand-slider bg-white/20 w-full" />
-                  <span id="turntable-max-label" class="text-[11px] font-bold text-white/50">150</span>
+                <div class="flex flex-col sm:flex-row items-center gap-3.5 pt-1 border-t border-white/10">
+                  <div class="w-full flex items-center gap-3">
+                    <span id="turntable-min-label" class="text-[11px] font-bold text-white/55">0</span>
+                    <input id="turntable-slider" type="range" min="0" max="150" value="0" aria-label="Scrub platter frames"
+                           class="brand-slider bg-white/20 w-full" />
+                    <span id="turntable-max-label" class="text-[11px] font-bold text-white/55">150</span>
+                  </div>
+
+                  <button id="turntable-autospin-btn" type="button"
+                          class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-white/12 hover:bg-coral text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                    <span id="autospin-indicator" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span id="autospin-label">Auto-Spin: On</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -585,9 +585,6 @@
         </div>
       </section>
 
-      <!-- =====================================================================
-           3. COMPACT HORIZONTAL HOUSE SALSAS SECTION (#salsas)
-           ===================================================================== -->
       <section id="salsas" class="py-16 sm:py-20 bg-cream border-b border-navy/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
 
@@ -1281,75 +1278,20 @@
       ],
       groceryTopItems: [
         {
-          id: "tortillas-fresh",
+          id: "salsa-verde-cruda-top",
           category: "salsas",
-          tag: "Rolled Every Morning",
-          name: "Preservative-Free Fresh Corn Tortillas",
-          size: "Fresh Fridge Pack",
-          price: "$5.99",
-          image: "assets/grocery/tortillas-fresh.jpg",
-          bgGradient: "from-[#3A2E1A] to-[#1A1C21]",
-          notes: "100% pure corn masa & water with zero preservatives—warm, soft, and aromatic."
-        },
-        {
-          id: "chicken-tinga-tub",
-          category: "fridge",
-          tag: "Fresh Fridge · Ready to Heat",
-          name: "Chicken Tinga Take-Home Tub",
-          size: "550g Tub",
-          price: "$13.99",
-          image: "assets/grocery/chicken-tinga-550g.jpg",
-          bgGradient: "from-[#3B1E18] to-[#1A1C21]",
-          notes: "Shredded chicken simmered in smoky chipotle, vine-ripened tomato, and onion."
-        },
-        {
-          id: "chorizo-rojo",
-          category: "fridge",
-          tag: "Fresh Fridge · Value Pack",
-          name: "Chorizo Rojo Value Pack",
-          size: "650g Pack",
-          price: "$14.49",
-          image: "assets/grocery/chorizo-rojo-650g.jpg",
-          bgGradient: "from-[#411918] to-[#1A1C21]",
-          notes: "House-seasoned Mexican pork chorizo crafted with dried chili peppers and garlic."
-        },
-        {
-          id: "birria-stew-tub",
-          category: "fridge",
-          tag: "Fresh Fridge · Heat & Serve",
-          name: "Birria Stew Take-Home",
-          size: "550g Tub",
-          price: "$15.99",
-          image: "assets/grocery/birria-stew.jpg",
-          bgGradient: "from-[#381A14] to-[#1A1C21]",
-          notes: "Slow-braised beef birria in rich roasted guajillo & ancho chili consommé."
-        },
-        {
-          id: "carnitas-tub",
-          category: "fridge",
-          tag: "Fresh Fridge · Heat & Serve",
-          name: "Carnitas & Beef Tinga Tubs",
-          size: "550g Tub",
-          price: "$14.99",
-          image: "assets/grocery/carnitas.jpg",
-          bgGradient: "from-[#352316] to-[#1A1C21]",
-          notes: "Tender Michoacán-style slow-cooked pork carnitas or smoky shredded beef tinga."
-        },
-        {
-          id: "salsa-verde-cruda-g",
-          category: "salsas",
-          tag: "House Salsa · Small-Batch",
+          tag: "House Salsa · Small-Batch Jar",
           name: "Verde Cruda Salsa",
           size: "375ml Jar",
           price: "$8.99",
           image: "assets/salsas/verde-cruda.jpg",
           bgGradient: "from-[#1D2B19] to-[#1A1C21]",
-          notes: "Creamy uncooked green salsa with raw tomatillos, Hass avocado, serrano & cilantro."
+          notes: "Creamy uncooked green salsa with raw tomatillos, Hass avocado, serrano, onion & cilantro."
         },
         {
-          id: "salsa-roja-picosa-g",
+          id: "salsa-roja-picosa-top",
           category: "salsas",
-          tag: "House Salsa · Hot",
+          tag: "House Salsa · Hot Jar",
           name: "Sombreros Roja Picosa",
           size: "375ml Jar",
           price: "$8.99",
@@ -1358,82 +1300,265 @@
           notes: "Charred red tomatoes, fiery green jalapeños, and rich roasted garlic."
         },
         {
-          id: "oaxaca-cotija",
-          category: "dairy",
-          tag: "Chilled Dairy Case",
-          name: "Queso Oaxaca & Cotija Cheese",
-          size: "400g / 250g",
-          price: "$9.49",
-          image: "assets/grocery/queso-oaxaca.jpg",
-          bgGradient: "from-[#232A36] to-[#1A1C21]",
-          notes: "Authentic stringy melting Oaxaca quesillo, crumbly Queso Fresco, and aged Cotija."
+          id: "salsa-roja-top",
+          category: "salsas",
+          tag: "House Salsa · Rustic Jar",
+          name: "Salsa Roja",
+          size: "375ml Jar",
+          price: "$8.99",
+          image: "assets/salsas/salsa-roja.jpg",
+          bgGradient: "from-[#2B1916] to-[#1A1C21]",
+          notes: "Rustic table salsa made from grilled red tomatoes, grilled white onion & jalapeños."
         },
         {
-          id: "mexican-crema",
+          id: "salsa-verde-classica-top",
+          category: "salsas",
+          tag: "House Salsa · Classic Jar",
+          name: "Sombreros Verde Classica",
+          size: "375ml Jar",
+          price: "$8.99",
+          image: "assets/salsas/verde-classica.jpg",
+          bgGradient: "from-[#232B18] to-[#1A1C21]",
+          notes: "Classic green salsa crafted with simmered tomatillos, aromatic onion & fresh cilantro."
+        },
+        {
+          id: "rumba-queso-panela",
           category: "dairy",
-          tag: "Chilled Dairy Case",
-          name: "Mexican Table Crema",
-          size: "425ml Tub",
-          price: "$6.49",
-          image: "assets/grocery/mexican-crema.jpg",
+          tag: "Top Quantity & Revenue · 552 Sold",
+          name: "Rumba Queso Panela",
+          size: "552 Sold",
+          price: "$15.57",
+          image: "assets/grocery/rumba-queso-panela.jpg",
           bgGradient: "from-[#1E2733] to-[#1A1C21]",
-          notes: "Velvety, lightly tangy Mexican crema for tacos, enchiladas, and chilaquiles."
+          notes: "Total sales: $8596.26 (552 units sold in Orfan report)."
         },
         {
-          id: "dried-chilies",
-          category: "chilies",
-          tag: "Heirloom Whole Chilies",
-          name: "Dried Guajillo, Ancho & Árbol Chilies",
-          size: "100g – 200g Bags",
-          price: "$4.99",
-          image: "assets/grocery/dried-chilies.jpg",
-          bgGradient: "from-[#381816] to-[#1A1C21]",
-          notes: "Sun-dried whole Mexican chilies imported from the source for moles and salsas."
+          id: "santa-rosa-white-corn-tortilla-6-36ct",
+          category: "salsas",
+          tag: "Top Quantity & Revenue · 1,420 Sold",
+          name: "Santa Rosa White Corn Tortilla 6\" 36ct",
+          size: "1,420 Sold",
+          price: "$5.31",
+          image: "assets/grocery/santa-rosa-white-corn-tortilla-6-36ct.jpg",
+          bgGradient: "from-[#3A2E1A] to-[#1A1C21]",
+          notes: "Total sales: $7542.88 (1,420 units sold in Orfan report)."
         },
         {
-          id: "masa-mole",
-          category: "chilies",
-          tag: "Pantry Staples",
-          name: "Nixtamal Masa Harina & Oaxacan Mole Paste",
-          size: "1kg / 250g",
-          price: "$6.99",
-          image: "assets/grocery/masa-harina.jpg",
-          bgGradient: "from-[#2E2118] to-[#1A1C21]",
-          notes: "Stone-ground nixtamal corn masa flour and artisanal dark Oaxacan mole paste."
-        },
-        {
-          id: "jarritos-horchata",
+          id: "rumba-queso-oaxaca-rallado-300g",
           category: "dairy",
-          tag: "Cold Drinks & Snacks",
-          name: "Jarritos Glass Bottles & House Horchata",
-          size: "370ml / 500ml",
-          price: "$3.75",
-          image: "assets/grocery/jarritos.jpg",
-          bgGradient: "from-[#1B2B28] to-[#1A1C21]",
-          notes: "Tamarind, Mandarin, Lime & Pineapple Jarritos ($3.75), Mexican Coke ($3.75) & Horchata ($4.99)."
+          tag: "Top Quantity & Revenue · 543 Sold",
+          name: "Rumba Queso Oaxaca Rallado 300g",
+          size: "543 Sold",
+          price: "$12.00",
+          image: "assets/grocery/rumba-queso-oaxaca-rallado-300g.jpg",
+          bgGradient: "from-[#1E2733] to-[#1A1C21]",
+          notes: "Total sales: $6516.00 (543 units sold in Orfan report)."
+        },
+        {
+          id: "santa-rosa-white-corn-tortilla-6-90ct",
+          category: "salsas",
+          tag: "Top Quantity & Revenue · 658 Sold",
+          name: "Santa Rosa White Corn Tortilla 6\" 90ct",
+          size: "658 Sold",
+          price: "$9.89",
+          image: "assets/grocery/santa-rosa-white-corn-tortilla-6-90ct.jpg",
+          bgGradient: "from-[#3A2E1A] to-[#1A1C21]",
+          notes: "Total sales: $6510.21 (658 units sold in Orfan report)."
+        },
+        {
+          id: "rumba-queso-fresco",
+          category: "dairy",
+          tag: "Top Revenue · 414 Sold",
+          name: "Rumba Queso Fresco",
+          size: "414 Sold",
+          price: "$15.02",
+          image: "assets/grocery/rumba-queso-fresco.jpg",
+          bgGradient: "from-[#1E2733] to-[#1A1C21]",
+          notes: "Total sales: $6217.39 (414 units sold in Orfan report)."
+        },
+        {
+          id: "salmas-48ct-box",
+          category: "salsas",
+          tag: "Top Revenue · 199 Sold",
+          name: "Salmas 48ct Box",
+          size: "199 Sold",
+          price: "$29.41",
+          image: "assets/grocery/salmas-48ct-box.jpg",
+          bgGradient: "from-[#3A2E1A] to-[#1A1C21]",
+          notes: "Total sales: $5853.01 (199 units sold in Orfan report)."
+        },
+        {
+          id: "rumba-queso-cotija",
+          category: "dairy",
+          tag: "Top Revenue · 379 Sold",
+          name: "Rumba Queso Cotija",
+          size: "379 Sold",
+          price: "$13.38",
+          image: "assets/grocery/rumba-queso-cotija.jpg",
+          bgGradient: "from-[#1E2733] to-[#1A1C21]",
+          notes: "Total sales: $5071.80 (379 units sold in Orfan report)."
+        },
+        {
+          id: "barcel-chips-style-fuego-170g",
+          category: "fridge",
+          tag: "Top Quantity & Revenue · 626 Sold",
+          name: "Barcel Chips Style Fuego 170G",
+          size: "626 Sold",
+          price: "$7.92",
+          image: "assets/grocery/barcel-chips-style-fuego-170g.jpg",
+          bgGradient: "from-[#3B1E18] to-[#1A1C21]",
+          notes: "Total sales: $4957.72 (626 units sold in Orfan report)."
+        },
+        {
+          id: "santa-rosa-yellow-corn-tortilla-6-36ct",
+          category: "salsas",
+          tag: "Top Quantity & Revenue · 924 Sold",
+          name: "Santa Rosa Yellow Corn Tortilla 6\" 36ct",
+          size: "924 Sold",
+          price: "$5.33",
+          image: "assets/grocery/santa-rosa-yellow-corn-tortilla-6-36ct.jpg",
+          bgGradient: "from-[#3A2E1A] to-[#1A1C21]",
+          notes: "Total sales: $4925.91 (924 units sold in Orfan report)."
+        },
+        {
+          id: "gansito",
+          category: "fridge",
+          tag: "Top Quantity & Revenue · 2,399 Sold",
+          name: "Gansito",
+          size: "2,399 Sold",
+          price: "$1.99",
+          image: "assets/grocery/gansito.jpg",
+          bgGradient: "from-[#3B1E18] to-[#1A1C21]",
+          notes: "Total sales: $4774.01 (2,399 units sold in Orfan report)."
+        },
+        {
+          id: "dona-elsita-corn-tortilla-90ct",
+          category: "salsas",
+          tag: "Top Revenue · 469 Sold",
+          name: "Dona Elsita Corn Tortilla 90ct",
+          size: "469 Sold",
+          price: "$9.65",
+          image: "assets/grocery/dona-elsita-corn-tortilla-90ct.jpg",
+          bgGradient: "from-[#3A2E1A] to-[#1A1C21]",
+          notes: "Total sales: $4526.31 (469 units sold in Orfan report)."
+        },
+        {
+          id: "dona-elsita-corn-tortilla-30ct",
+          category: "salsas",
+          tag: "Top Quantity & Revenue · 971 Sold",
+          name: "Dona Elsita Corn Tortilla 30ct",
+          size: "971 Sold",
+          price: "$4.50",
+          image: "assets/grocery/dona-elsita-corn-tortilla-30ct.jpg",
+          bgGradient: "from-[#3A2E1A] to-[#1A1C21]",
+          notes: "Total sales: $4369.50 (971 units sold in Orfan report)."
+        },
+        {
+          id: "ruffles-130g",
+          category: "fridge",
+          tag: "Top Quantity & Revenue · 679 Sold",
+          name: "Ruffles 130g",
+          size: "679 Sold",
+          price: "$6.40",
+          image: "assets/grocery/ruffles-130g.jpg",
+          bgGradient: "from-[#3B1E18] to-[#1A1C21]",
+          notes: "Total sales: $4345.25 (679 units sold in Orfan report)."
+        },
+        {
+          id: "gansito-24ct-box",
+          category: "fridge",
+          tag: "Top Revenue · 136 Sold",
+          name: "Gansito 24ct Box",
+          size: "136 Sold",
+          price: "$29.42",
+          image: "assets/grocery/gansito-24ct-box.jpg",
+          bgGradient: "from-[#3B1E18] to-[#1A1C21]",
+          notes: "Total sales: $4000.64 (136 units sold in Orfan report)."
+        },
+        {
+          id: "rancheritos-160g",
+          category: "fridge",
+          tag: "Top Quantity & Revenue · 616 Sold",
+          name: "Rancheritos 160g",
+          size: "616 Sold",
+          price: "$6.41",
+          image: "assets/grocery/rancheritos-160g.jpg",
+          bgGradient: "from-[#3B1E18] to-[#1A1C21]",
+          notes: "Total sales: $3948.00 (616 units sold in Orfan report)."
+        },
+        {
+          id: "coca-cola-1-2-litre",
+          category: "fridge",
+          tag: "Top Quantity & Revenue · 755 Sold",
+          name: "Coca Cola 1/2 Litre",
+          size: "755 Sold",
+          price: "$5.11",
+          image: "assets/grocery/coca-cola-1-2-litre.jpg",
+          bgGradient: "from-[#3B1E18] to-[#1A1C21]",
+          notes: "Total sales: $3856.70 (755 units sold in Orfan report)."
         }
       ],
       posInventoryFallback: [
-        { sku: "SM-FR-001", name: "Preservative-Free Fresh Corn Tortillas (12 Pack)", aisle: "Fresh Fridge", price: 5.99, qty: 42 },
-        { sku: "SM-FR-002", name: "Chicken Tinga Take-Home Tub (550g)", aisle: "Fresh Fridge", price: 13.99, qty: 18 },
-        { sku: "SM-FR-003", name: "Chorizo Rojo Value Pack (650g)", aisle: "Fresh Fridge", price: 14.49, qty: 14 },
-        { sku: "SM-FR-004", name: "Birria Stew Take-Home Tub (550g)", aisle: "Fresh Fridge", price: 15.99, qty: 11 },
-        { sku: "SM-FR-005", name: "Carnitas Slow-Cooked Pork Tub (550g)", aisle: "Fresh Fridge", price: 14.99, qty: 9 },
-        { sku: "SM-FR-006", name: "Beef Tinga Take-Home Tub (550g)", aisle: "Fresh Fridge", price: 14.99, qty: 4 },
-        { sku: "SM-SA-101", name: "Sombreros Verde Cruda Salsa (375ml)", aisle: "Bottled Salsas & Hot Sauces", price: 8.99, qty: 26 },
-        { sku: "SM-SA-102", name: "Sombreros Roja Picosa Salsa (375ml)", aisle: "Bottled Salsas & Hot Sauces", price: 8.99, qty: 22 },
-        { sku: "SM-SA-103", name: "Sombreros Salsa Roja (375ml)", aisle: "Bottled Salsas & Hot Sauces", price: 8.99, qty: 19 },
-        { sku: "SM-SA-104", name: "Sombreros Verde Classica Salsa (375ml)", aisle: "Bottled Salsas & Hot Sauces", price: 8.99, qty: 24 },
-        { sku: "SM-CH-201", name: "Whole Dried Guajillo Chilies (150g)", aisle: "Dried Chilies & Spices", price: 5.49, qty: 31 },
-        { sku: "SM-CH-202", name: "Whole Dried Ancho Chilies (150g)", aisle: "Dried Chilies & Spices", price: 5.99, qty: 27 },
-        { sku: "SM-CH-203", name: "Whole Dried Chile de Árbol (100g)", aisle: "Dried Chilies & Spices", price: 4.79, qty: 20 },
-        { sku: "SM-MA-301", name: "Nixtamal White Corn Masa Harina (1kg)", aisle: "Masa, Flours & Moles", price: 5.99, qty: 38 },
-        { sku: "SM-MA-302", name: "Artisanal Oaxacan Mole Paste (250g)", aisle: "Masa, Flours & Moles", price: 8.99, qty: 15 },
-        { sku: "SM-DA-401", name: "Queso Oaxaca Braided Melting Cheese (400g)", aisle: "Cheeses & Crema", price: 9.49, qty: 17 },
-        { sku: "SM-DA-402", name: "Mexican Table Crema (425ml)", aisle: "Cheeses & Crema", price: 6.49, qty: 21 },
-        { sku: "SM-DR-501", name: "Jarritos Assorted Flavours (370ml)", aisle: "Drinks & Snacks", price: 3.75, qty: 64 },
-        { sku: "SM-DR-502", name: "Mexican Cane-Sugar Coca-Cola Glass Bottle (355ml)", aisle: "Drinks & Snacks", price: 3.75, qty: 48 },
-        { sku: "SM-DR-503", name: "House-Made Cinnamon Horchata (500ml)", aisle: "Drinks & Snacks", price: 4.99, qty: 15 }
+        { sku: "SM-101", name: "Rumba Queso Panela", aisle: "Cheeses & Crema", price: 15.57, qty: 552 },
+        { sku: "SM-102", name: "Santa Rosa White Corn Tortilla 6\" 36ct", aisle: "Masa, Tortillas & Pantry", price: 5.31, qty: 1420 },
+        { sku: "SM-103", name: "Rumba Queso Oaxaca Rallado 300g", aisle: "Cheeses & Crema", price: 12.00, qty: 543 },
+        { sku: "SM-104", name: "Santa Rosa White Corn Tortilla 6\" 90ct", aisle: "Masa, Tortillas & Pantry", price: 9.89, qty: 658 },
+        { sku: "SM-105", name: "Rumba Queso Fresco", aisle: "Cheeses & Crema", price: 15.02, qty: 414 },
+        { sku: "SM-106", name: "Salmas 48ct Box", aisle: "Masa, Tortillas & Pantry", price: 29.41, qty: 199 },
+        { sku: "SM-107", name: "Rumba Queso Cotija", aisle: "Cheeses & Crema", price: 13.38, qty: 379 },
+        { sku: "SM-108", name: "Barcel Chips Style Fuego 170G", aisle: "Snacks, Drinks & Fridge", price: 7.92, qty: 626 },
+        { sku: "SM-109", name: "Santa Rosa Yellow Corn Tortilla 6\" 36ct", aisle: "Masa, Tortillas & Pantry", price: 5.33, qty: 924 },
+        { sku: "SM-110", name: "Gansito", aisle: "Snacks, Drinks & Fridge", price: 1.99, qty: 2399 },
+        { sku: "SM-111", name: "Dona Elsita Corn Tortilla 90ct", aisle: "Masa, Tortillas & Pantry", price: 9.65, qty: 469 },
+        { sku: "SM-112", name: "Dona Elsita Corn Tortilla 30ct", aisle: "Masa, Tortillas & Pantry", price: 4.50, qty: 971 },
+        { sku: "SM-113", name: "Ruffles 130g", aisle: "Snacks, Drinks & Fridge", price: 6.40, qty: 679 },
+        { sku: "SM-114", name: "Gansito 24ct Box", aisle: "Snacks, Drinks & Fridge", price: 29.42, qty: 136 },
+        { sku: "SM-115", name: "Rancheritos 160g", aisle: "Snacks, Drinks & Fridge", price: 6.41, qty: 616 },
+        { sku: "SM-116", name: "Coca Cola 1/2 Litre", aisle: "Snacks, Drinks & Fridge", price: 5.11, qty: 755 },
+        { sku: "SM-117", name: "Rumba Queso Oaxaca Bola", aisle: "Cheeses & Crema", price: 11.00, qty: 334 },
+        { sku: "SM-118", name: "El Jefe Totopos Natural 350gr", aisle: "Masa, Tortillas & Pantry", price: 6.75, qty: 491 },
+        { sku: "SM-119", name: "Romero's Sonora Flour Tortilla 6\"", aisle: "Masa, Tortillas & Pantry", price: 5.50, qty: 598 },
+        { sku: "SM-120", name: "Barcel Chips Style Jalapeno 170g", aisle: "Dried Chilies & Spices", price: 7.90, qty: 411 },
+        { sku: "SM-121", name: "Tostada Los Pericos Casera 12.5oz", aisle: "Masa, Tortillas & Pantry", price: 6.01, qty: 532 },
+        { sku: "SM-122", name: "Tostitos 200gr", aisle: "Snacks, Drinks & Fridge", price: 6.43, qty: 488 },
+        { sku: "SM-123", name: "Tortillas Guerrero 100ct", aisle: "Masa, Tortillas & Pantry", price: 9.21, qty: 338 },
+        { sku: "SM-124", name: "Santa Rosa White Tortilla Taquera 4\" 90pcs", aisle: "Masa, Tortillas & Pantry", price: 7.02, qty: 440 },
+        { sku: "SM-125", name: "La Chata Chilorio", aisle: "Snacks, Drinks & Fridge", price: 7.23, qty: 413 },
+        { sku: "SM-126", name: "Rumba Crema 375ml", aisle: "Cheeses & Crema", price: 8.51, qty: 342 },
+        { sku: "SM-127", name: "DLR Cacahuate Japones Bag 6ct", aisle: "Snacks, Drinks & Fridge", price: 13.50, qty: 204 },
+        { sku: "SM-128", name: "Coca Cola 355ml", aisle: "Snacks, Drinks & Fridge", price: 4.20, qty: 654 },
+        { sku: "SM-129", name: "Mayonesa Mccormick 28oz", aisle: "Snacks, Drinks & Fridge", price: 13.69, qty: 195 },
+        { sku: "SM-130", name: "Santa Rosa White Corn Tortilla 6\" 60ct", aisle: "Masa, Tortillas & Pantry", price: 7.50, qty: 325 },
+        { sku: "SM-131", name: "Valentina Salsa Yellow 12oz", aisle: "Snacks, Drinks & Fridge", price: 3.83, qty: 631 },
+        { sku: "SM-132", name: "Chile Guajillo 100g", aisle: "Dried Chilies & Spices", price: 5.00, qty: 477 },
+        { sku: "SM-133", name: "Rumba Crema 500ml", aisle: "Cheeses & Crema", price: 9.54, qty: 245 },
+        { sku: "SM-134", name: "La Poblanita Yellow Tortilla 32oz", aisle: "Masa, Tortillas & Pantry", price: 5.50, qty: 423 },
+        { sku: "SM-135", name: "Barcel Chips Style Toreadas 170G", aisle: "Snacks, Drinks & Fridge", price: 7.84, qty: 281 },
+        { sku: "SM-136", name: "Santa Rosa Yellow Corn Tortilla 6\" 60ct", aisle: "Masa, Tortillas & Pantry", price: 7.50, qty: 289 },
+        { sku: "SM-137", name: "Crema La Bendicion 453gr", aisle: "Cheeses & Crema", price: 8.99, qty: 238 },
+        { sku: "SM-138", name: "Gamesa Marias Cookies 140g", aisle: "Snacks, Drinks & Fridge", price: 3.21, qty: 659 },
+        { sku: "SM-139", name: "Herdez Salsa Guacamole 15.7oz Jar", aisle: "Masa, Tortillas & Pantry", price: 6.99, qty: 300 },
+        { sku: "SM-140", name: "Santa Rosa Yellow Corn Chips", aisle: "Snacks, Drinks & Fridge", price: 6.09, qty: 343 },
+        { sku: "SM-141", name: "La Mexicana Flour Tortilla WHITE 12\"", aisle: "Masa, Tortillas & Pantry", price: 6.62, qty: 315 },
+        { sku: "SM-142", name: "Kinder Delice 10ct", aisle: "Snacks, Drinks & Fridge", price: 21.33, qty: 96 },
+        { sku: "SM-143", name: "La Lechera Original 375gr", aisle: "Cheeses & Crema", price: 5.50, qty: 369 },
+        { sku: "SM-144", name: "La Costena Chipotles Peppers 7oz", aisle: "Dried Chilies & Spices", price: 4.12, qty: 491 },
+        { sku: "SM-145", name: "Baliwag Chicharron 3oz", aisle: "Snacks, Drinks & Fridge", price: 3.50, qty: 567 },
+        { sku: "SM-146", name: "Doritos Nachos 146 g", aisle: "Snacks, Drinks & Fridge", price: 6.34, qty: 311 },
+        { sku: "SM-147", name: "Sabritas Adobadas 110g", aisle: "Snacks, Drinks & Fridge", price: 6.43, qty: 300 },
+        { sku: "SM-148", name: "Churrumaiz 200g", aisle: "Snacks, Drinks & Fridge", price: 6.40, qty: 300 },
+        { sku: "SM-149", name: "Mi Pueblo Rueditas 85gr", aisle: "Snacks, Drinks & Fridge", price: 3.50, qty: 540 },
+        { sku: "SM-150", name: "Rumba Queso D Hoja 350 g", aisle: "Cheeses & Crema", price: 14.50, qty: 130 },
+        { sku: "SM-151", name: "Isadora Black Refried Beans 15.2oz", aisle: "Snacks, Drinks & Fridge", price: 4.50, qty: 418 },
+        { sku: "SM-152", name: "Juanita Hominy 110oz", aisle: "Snacks, Drinks & Fridge", price: 11.69, qty: 160 },
+        { sku: "SM-153", name: "Doña Maria Nopalitos 30oz", aisle: "Snacks, Drinks & Fridge", price: 7.99, qty: 233 },
+        { sku: "SM-154", name: "Tostada Los Pericos Cuadradas 12.5oz", aisle: "Masa, Tortillas & Pantry", price: 6.02, qty: 308 },
+        { sku: "SM-155", name: "Paleta ANY", aisle: "Snacks, Drinks & Fridge", price: 0.56, qty: 3244 },
+        { sku: "SM-156", name: "Tajin Classic 14oz", aisle: "Snacks, Drinks & Fridge", price: 11.31, qty: 161 },
+        { sku: "SM-157", name: "Sabritas Receta Crujiente", aisle: "Snacks, Drinks & Fridge", price: 6.50, qty: 280 },
+        { sku: "SM-158", name: "Romero's Blue Corn Tortilla 6.5\"", aisle: "Masa, Tortillas & Pantry", price: 5.99, qty: 302 },
+        { sku: "SM-159", name: "Lion's Concha Regular 2ct", aisle: "Snacks, Drinks & Fridge", price: 6.75, qty: 266 },
+        { sku: "SM-160", name: "Chile Guajillo 2lbs", aisle: "Dried Chilies & Spices", price: 27.93, qty: 64 }
       ]
     };
 
@@ -1902,9 +2027,9 @@
 
         dishTabBtns.forEach((btn, idx) => {
           if (idx === index) {
-            btn.className = "dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-coral text-white shadow-md shadow-coral/25 cursor-pointer";
+            btn.className = "dish-tab-btn px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-coral text-white shadow-xs cursor-pointer";
           } else {
-            btn.className = "dish-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-studio-card text-white/80 border border-white/15 hover:border-coral hover:text-white cursor-pointer";
+            btn.className = "dish-tab-btn px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-white/10 text-white/85 border border-white/12 hover:border-coral hover:text-white cursor-pointer";
           }
         });
 
