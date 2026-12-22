@@ -1,0 +1,106 @@
+{
+  "currency": "CAD",
+  "gstRate": 0.05,
+  "depositRate": 0.5,
+  "salsaJarSize": "500ml",
+  "salsaJarPrice": 14.99,
+  "salsaJarsPerGuests": 10,
+  "salsaMinJars": 2,
+  "salsaCostPerGuest": 0.5,
+  "optionalAddOns": {
+    "aluminumPansFlat": 20.0,
+    "deliveryFee": 60.0,
+    "chafingRacksAndFuel": 45.0,
+    "serviceAssistantPerHour": 40.0,
+    "serviceAssistantMinHours": 3
+  },
+  "items": [
+    {
+      "id": "tacos",
+      "label": "Street Tacos",
+      "unitLabel": "tacos",
+      "perGuest": 3,
+      "step": 5,
+      "min": 0,
+      "unitPrice": 4.5,
+      "unitCost": 1.61,
+      "defaultSelected": true,
+      "note": "Build-your-own kit with warm corn tortillas, cilantro, onion & lime"
+    },
+    {
+      "id": "tamales",
+      "label": "Banana-Leaf Tamales",
+      "unitLabel": "tamales",
+      "perGuest": 0.6,
+      "roundUpTo": 6,
+      "step": 6,
+      "min": 0,
+      "unitPrice": 7.92,
+      "dozenPrice": 95.0,
+      "unitCost": 2.95,
+      "defaultSelected": true,
+      "note": "Verde (chicken) or Roja (beef) — $95.00/dozen discounted rate"
+    },
+    {
+      "id": "quesabirria",
+      "label": "Mini Quesabirria (4\")",
+      "unitLabel": "tacos",
+      "perGuest": 1,
+      "step": 5,
+      "min": 0,
+      "unitPrice": 4.5,
+      "unitCost": 1.52,
+      "defaultSelected": false,
+      "note": "Crisped corn tortillas with Oaxaca cheese, birria & dipping consomé"
+    },
+    {
+      "id": "enchiladas",
+      "label": "Verde Enchiladas",
+      "unitLabel": "enchiladas",
+      "perGuest": 1.5,
+      "roundUpTo": 3,
+      "step": 3,
+      "min": 0,
+      "unitPrice": 5.5,
+      "unitCost": 1.9,
+      "defaultSelected": false,
+      "note": "Rolled corn tortillas in roasted tomatillo sauce"
+    },
+    {
+      "id": "riceAndBeans",
+      "label": "Rice & Refried Beans",
+      "unitLabel": "servings",
+      "perGuest": 1,
+      "step": 5,
+      "min": 0,
+      "unitPrice": 3.98,
+      "unitCost": 1.25,
+      "defaultSelected": false,
+      "note": "Mexican red rice & refried beans ($1.99 per side)"
+    },
+    {
+      "id": "horchata",
+      "label": "Horchata Jugs",
+      "unitLabel": "servings",
+      "perGuest": 1,
+      "step": 5,
+      "min": 0,
+      "unitPrice": 4.4,
+      "unitCost": 1.1,
+      "defaultSelected": false,
+      "note": "Cinnamon-rice agua fresca (14 oz/guest incl. jug)"
+    },
+    {
+      "id": "tresLeches",
+      "label": "Tres Leches Cake",
+      "unitLabel": "cakes",
+      "perGuest": 1,
+      "step": 5,
+      "min": 0,
+      "unitPrice": 4.75,
+      "unitCost": 1.85,
+      "defaultSelected": false,
+      "note": "Individual three-milk sponge cake cups"
+    }
+  ]
+}
