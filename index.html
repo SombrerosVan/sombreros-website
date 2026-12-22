@@ -1509,7 +1509,7 @@
     const SITE_CONFIG = {
       onlineOrderingUrl: "https://oftendining.com/?store_id=10937",
       posInventoryFeedUrl: "assets/pos-inventory.json",
-      cateringHubWebhookUrl: "",
+      cateringHubWebhookUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec",
       jobsApplicationWebhookUrl: "",
       showStockCounts: false,
       houseProteins: [
@@ -1595,7 +1595,8 @@
           notes: "Our classic refried beans kicked up with chili heat."
         }
       ],
-      cateringMatrixFeedUrl: "assets/catering-matrix.json",
+      cateringMatrixFeedUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec?action=getCateringMatrix&public=1",
+      cateringMatrixFallbackUrl: "assets/catering-matrix.json",
       cateringMatrix: {
         currency: "CAD",
         gstRate: 0.05,
@@ -1605,6 +1606,11 @@
         salsaMlPerGuest: 35,
         jarVolumeMl: 500,
         salsaMinJars: 1,
+        volumeDiscounts: [
+          { minGuests: 50, rate: 0.05, label: "50+ guests (5% off)" },
+          { minGuests: 75, rate: 0.07, label: "75+ guests (7% off)" },
+          { minGuests: 100, rate: 0.10, label: "100+ guests (10% off)" }
+        ],
         items: [
           { id: "tacos", label: "Street Tacos", unitLabel: "tacos", perGuest: 3, step: 5, unitPrice: 4.50, defaultSelected: true, note: "Build-your-own kit w/ tortillas, cilantro, onion & lime" },
           { id: "tamales", label: "Banana-Leaf Tamales", unitLabel: "tamales", perGuest: 0.6, roundUpTo: 6, step: 6, unitPrice: 7.92, dozenPrice: 95.00, defaultSelected: true, note: "Verde (chicken) or Roja (beef) — $95.00/doz" },
@@ -3074,11 +3080,28 @@
           note: "Verde Classica, Verde Cruda, Tatemada or Roja Picosa"
         });
 
-        const gst = subtotal * gstRate;
-        const grandTotal = subtotal + gst;
+        const tiers = Array.isArray(activeCateringMatrix.volumeDiscounts) && activeCateringMatrix.volumeDiscounts.length > 0
+          ? activeCateringMatrix.volumeDiscounts
+          : [
+              { minGuests: 50, rate: 0.05 },
+              { minGuests: 75, rate: 0.07 },
+              { minGuests: 100, rate: 0.10 }
+            ];
+        const activeTier = [...tiers]
+          .filter((t) => t && Number(t.minGuests) > 0 && guests >= Number(t.minGuests))
+          .sort((a, b) => Number(b.minGuests) - Number(a.minGuests))[0] || null;
+        const discountRate = activeTier ? Math.max(0, Number(activeTier.rate) || 0) : 0;
+        const discountAmt = subtotal * discountRate;
+        const netSubtotal = Math.max(0, subtotal - discountAmt);
+        const gst = netSubtotal * gstRate;
+        const grandTotal = netSubtotal + gst;
         const deposit = grandTotal * depositRate;
 
-        if (cateringSubtotalLabel) cateringSubtotalLabel.textContent = `Subtotal: $${subtotal.toFixed(2)} · GST (${Math.round(gstRate * 100)}%): $${gst.toFixed(2)}`;
+        if (cateringSubtotalLabel) {
+          cateringSubtotalLabel.textContent = discountRate > 0
+            ? `Subtotal: $${subtotal.toFixed(2)} · Volume (${Math.round(discountRate * 100)}% off): -$${discountAmt.toFixed(2)} · GST (${Math.round(gstRate * 100)}%): $${gst.toFixed(2)}`
+            : `Subtotal: $${subtotal.toFixed(2)} · GST (${Math.round(gstRate * 100)}%): $${gst.toFixed(2)}`;
+        }
         if (cateringTotalPriceEl) cateringTotalPriceEl.textContent = `$${grandTotal.toFixed(2)}`;
         if (cateringDepositLabel) cateringDepositLabel.textContent = `${Math.round(depositRate * 100)}% Deposit to Confirm: $${deposit.toFixed(2)}`;
 
@@ -3147,7 +3170,9 @@
         latestCateringQuote = {
           guests,
           items: rows.map((r) => ({ id: r.id, label: r.label, qty: r.qty, lineTotal: Number(r.lineTotal.toFixed(2)) })),
-          subtotal: Number(subtotal.toFixed(2)),
+          subtotal: Number(netSubtotal.toFixed(2)),
+          discountRate,
+          discountAmount: Number(discountAmt.toFixed(2)),
           gst: Number(gst.toFixed(2)),
           estimatedTotal: Number(grandTotal.toFixed(2)),
           depositRequired: Number(deposit.toFixed(2))
@@ -3167,22 +3192,28 @@
       renderCateringDishToggles();
       updateCateringEstimator();
 
-      // Load editable catering-matrix.json from assets/ if available
-      if (SITE_CONFIG.cateringMatrixFeedUrl) {
-        fetch(SITE_CONFIG.cateringMatrixFeedUrl)
-          .then((res) => (res.ok ? res.json() : null))
-          .then((data) => {
-            if (data && Array.isArray(data.items) && data.items.length > 0) {
-              activeCateringMatrix = data;
-              selectedCateringDishes.clear();
-              data.items.forEach((it) => { if (it.defaultSelected) selectedCateringDishes.add(it.id); });
-              if (selectedCateringDishes.size === 0) selectedCateringDishes.add(data.items[0].id);
-              renderCateringDishToggles();
-              updateCateringEstimator();
-            }
-          })
-          .catch(() => {});
-      }
+      // Load live Catering_Matrix from Apps Script JSON feed, falling back to local assets/catering-matrix.json
+      const applyLoadedCateringMatrix = (data) => {
+        if (!data || !Array.isArray(data.items) || data.items.length === 0) return false;
+        activeCateringMatrix = { ...SITE_CONFIG.cateringMatrix, ...data };
+        selectedCateringDishes.clear();
+        data.items.forEach((it) => { if (it.defaultSelected) selectedCateringDishes.add(it.id); });
+        if (selectedCateringDishes.size === 0) selectedCateringDishes.add(data.items[0].id);
+        renderCateringDishToggles();
+        updateCateringEstimator();
+        return true;
+      };
+      (async () => {
+        const urls = [SITE_CONFIG.cateringMatrixFeedUrl, SITE_CONFIG.cateringMatrixFallbackUrl].filter(Boolean);
+        for (const u of urls) {
+          try {
+            const res = await fetch(u);
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (applyLoadedCateringMatrix(data)) break;
+          } catch (err) {}
+        }
+      })();
 
       if (cateringSubmitBtn) {
         cateringSubmitBtn.addEventListener("click", async () => {
@@ -3191,12 +3222,36 @@
           const eventDateVal = (document.getElementById("catering-event-date")?.value || "").trim();
           const commentsVal = (document.getElementById("catering-comments")?.value || "").trim();
 
-          const payload = {
+          const qItems = (latestCateringQuote && Array.isArray(latestCateringQuote.items)) ? latestCateringQuote.items : [];
+          const qtyById = (id) => {
+            const found = qItems.find((x) => x.id === id);
+            return found ? Number(found.qty || 0) : 0;
+          };
+          const isEmail = contactVal.includes("@");
+          const itemSummary = qItems.map((x) => `${x.label}: ${x.qty}`).join(", ");
+          const fullNotes = [commentsVal, itemSummary ? `Items: ${itemSummary}` : ""].filter(Boolean).join(" | ");
+
+          const quoteObj = {
             ...(latestCateringQuote || {}),
-            customerName: nameVal,
+            customerName: nameVal || "Website Inquiry",
+            customerEmail: isEmail ? contactVal : "",
+            customerPhone: isEmail ? "" : contactVal,
             customerContact: contactVal,
             eventDate: eventDateVal,
-            comments: commentsVal,
+            guests: Number((latestCateringQuote && latestCateringQuote.guests) || 30),
+            totalTacos: qtyById("tacos"),
+            quesabirriaQty: qtyById("quesabirria"),
+            tamalesDozens: Math.round((qtyById("tamales") / 12) * 100) / 100,
+            includeRice: qtyById("riceAndBeans") > 0,
+            includeBeans: qtyById("riceAndBeans") > 0,
+            extraSalsaJars: qtyById("salsaJars"),
+            includeHorchata: qtyById("horchata") > 0,
+            includeTresLeches: qtyById("tresLeches") > 0,
+            subtotal: Number((latestCateringQuote && latestCateringQuote.subtotal) || 0),
+            gst: Number((latestCateringQuote && latestCateringQuote.gst) || 0),
+            total: Number((latestCateringQuote && latestCateringQuote.estimatedTotal) || 0),
+            deposit: Number((latestCateringQuote && latestCateringQuote.depositRequired) || 0),
+            notes: fullNotes,
             submittedAt: new Date().toISOString()
           };
 
@@ -3204,15 +3259,15 @@
             try {
               await fetch(SITE_CONFIG.cateringHubWebhookUrl, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "submitCateringQuote", quote: quoteObj })
               });
             } catch (err) {}
           }
 
           if (cateringSubmitStatus) {
             cateringSubmitStatus.classList.remove("hidden");
-            cateringSubmitStatus.textContent = `Catering request logged for ${payload.guests} guests ($${Number(payload.estimatedTotal || 0).toFixed(2)} incl. GST). We’ll follow up shortly!`;
+            cateringSubmitStatus.textContent = `Catering request logged for ${quoteObj.guests} guests ($${Number(quoteObj.total || 0).toFixed(2)} incl. GST). We’ll follow up shortly!`;
           }
         });
       }
