@@ -4447,37 +4447,62 @@
             </div>`;
           const bodyHtml = all.map((m) => {
             const isStaff = m.sender === "staff";
+            const reactionBadge = m.reaction
+              ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-white border border-navy/12 shadow-sm text-xs leading-none -mt-2 ${isStaff ? "self-start ml-2" : "self-end mr-2"}">${escChatHtml(m.reaction)}</span>`
+              : "";
             if (isStaff) {
               return `
-                <div class="flex justify-start">
+                <div class="flex flex-col items-start">
                   <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-cream border border-navy/10 px-3.5 py-2.5 text-xs sm:text-sm text-navy leading-relaxed">
                     <p class="font-bold text-[10px] uppercase tracking-wider text-coral mb-0.5">${escChatHtml(m.name || "Sombreros")}</p>
                     <p>${escChatHtml(m.text)}</p>
                   </div>
+                  ${reactionBadge}
                 </div>`;
             }
             return `
-              <div class="flex justify-end">
+              <div class="flex flex-col items-end">
                 <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-coral text-white px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-xs">
                   <p>${escChatHtml(m.text)}</p>
                 </div>
+                ${reactionBadge}
               </div>`;
           }).join("");
 
-          const pendingHtml = localPending.map((txt) => `
-            <div class="flex justify-end opacity-75">
+          const pendingHtml = localPending.map((p) => `
+            <div class="flex flex-col items-end opacity-75">
               <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-coral text-white px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed">
-                <p>${escChatHtml(txt)}</p>
+                <p>${escChatHtml(p.text)}</p>
               </div>
             </div>`).join("");
 
+          const wasAtBottom = (scMessagesEl.scrollHeight - scMessagesEl.scrollTop - scMessagesEl.clientHeight) < 48;
           scMessagesEl.innerHTML = greetingHtml + bodyHtml + pendingHtml;
-          scMessagesEl.scrollTop = scMessagesEl.scrollHeight;
+          if (wasAtBottom) scMessagesEl.scrollTop = scMessagesEl.scrollHeight;
 
           if (!chatOpen && all.length > renderedCount && all[all.length - 1] && all[all.length - 1].sender === "staff") {
             if (scUnreadDot) scUnreadDot.classList.remove("hidden");
           }
           renderedCount = all.length;
+        }
+
+        function reconcilePendingMessages(serverMsgs) {
+          if (!localPending.length) return;
+          const now = Date.now();
+          const serverCustomerCount = new Map();
+          serverMsgs.forEach((m) => {
+            if (m.sender === "customer") {
+              serverCustomerCount.set(m.text, (serverCustomerCount.get(m.text) || 0) + 1);
+            }
+          });
+          // Only drop a pending bubble once the server list contains it (or after 20s safety timeout)
+          for (let i = localPending.length - 1; i >= 0; i--) {
+            const p = localPending[i];
+            const countNow = serverCustomerCount.get(p.text) || 0;
+            if (countNow > p.baseCount || (now - p.sentAt) > 20000) {
+              localPending.splice(i, 1);
+            }
+          }
         }
 
         async function pollWebsiteChat() {
@@ -4489,7 +4514,7 @@
             const data = await resp.json();
             if (data && data.ok && Array.isArray(data.messages)) {
               lastServerMsgs = data.messages;
-              localPending.length = 0;
+              reconcilePendingMessages(lastServerMsgs);
               renderChatMessages(lastServerMsgs);
             }
           } catch (err) {}
@@ -4528,7 +4553,9 @@
           const text = scInput.value.trim();
           if (!text) return;
           scInput.value = "";
-          localPending.push(text);
+          const baseCount = lastServerMsgs.filter((m) => m.sender === "customer" && m.text === text).length
+            + localPending.filter((p) => p.text === text).length;
+          localPending.push({ text, sentAt: Date.now(), baseCount });
           lastSentAt = Date.now();
           renderChatMessages(lastServerMsgs);
           ensurePolling();
