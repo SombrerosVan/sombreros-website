@@ -5282,16 +5282,49 @@
             historyListEl.innerHTML = `<p class="text-xs text-navy/55">No edits recorded yet.</p>`;
             return;
           }
-          historyListEl.innerHTML = portalHistory.map((h) => `
-            <div class="p-3 rounded-xl bg-cream border border-navy/10 space-y-1">
-              <div class="flex items-center justify-between text-[11px] font-bold text-navy/60">
-                <span>${String(h.by || "Customer")}</span>
-                <span>${String(h.at || "")}</span>
-              </div>
-              <ul class="text-xs text-navy space-y-0.5 list-disc list-inside">
-                ${(Array.isArray(h.changes) ? h.changes : []).map((c) => `<li>${String(c)}</li>`).join("")}
-              </ul>
-            </div>`).join("");
+          const itemLabels = {
+            tacos: "Street Tacos",
+            tamales: "Banana-Leaf Tamales",
+            quesabirria: "Mini Quesabirria",
+            enchiladas: "Verde Enchiladas",
+            riceAndBeans: "Rice & Beans",
+            horchata: "Horchata",
+            tresLeches: "Tres Leches",
+            salsaJars: "Salsa Jars (500ml)"
+          };
+          historyListEl.innerHTML = portalHistory.map((h) => {
+            const snap = h.snapshot && typeof h.snapshot === "object" ? h.snapshot : null;
+            let snapHtml = "";
+            if (snap) {
+              const qEntries = Object.entries(snap.quantities || {}).filter(([, v]) => Number(v) > 0);
+              const qStr = qEntries.map(([k, v]) => `${itemLabels[k] || k}: ${v}`).join(" · ");
+              const tFlav = Object.entries(snap.tacoFlavors || {}).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${k}: ${v}`).join(", ");
+              const tamFlav = Object.entries(snap.tamaleFlavors || {}).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${k}: ${v}`).join(", ");
+              const salFlav = Object.entries(snap.salsaFlavors || {}).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${k}: ${v}`).join(", ");
+              snapHtml = `
+                <details class="mt-2 pt-2 border-t border-navy/10">
+                  <summary class="text-[11px] font-bold text-coral hover:text-navy cursor-pointer select-none">View snapshot details ▾</summary>
+                  <div class="mt-1.5 text-[11px] text-navy/75 space-y-1 leading-relaxed">
+                    <p><strong>${Number(snap.guests || 0)} guests</strong> · Total: <strong>$${Number(snap.total || 0).toFixed(2)} CAD</strong>${snap.eventDate ? ` · ${snap.eventDate}` : ""}${snap.serviceTime ? ` at ${snap.serviceTime}` : ""}</p>
+                    ${qStr ? `<p><strong>Items:</strong> ${qStr}</p>` : ""}
+                    ${tFlav ? `<p><strong>Tacos:</strong> ${tFlav}</p>` : ""}
+                    ${tamFlav ? `<p><strong>Tamales:</strong> ${tamFlav}</p>` : ""}
+                    ${salFlav ? `<p><strong>Salsas:</strong> ${salFlav}</p>` : ""}
+                  </div>
+                </details>`;
+            }
+            return `
+              <div class="p-3 rounded-xl bg-cream border border-navy/10 space-y-1">
+                <div class="flex items-center justify-between text-[11px] font-bold text-navy/60">
+                  <span>${String(h.by || "Customer")}</span>
+                  <span>${String(h.at || "")}</span>
+                </div>
+                <ul class="text-xs text-navy space-y-0.5 list-disc list-inside">
+                  ${(Array.isArray(h.changes) ? h.changes : []).map((c) => `<li>${String(c)}</li>`).join("")}
+                </ul>
+                ${snapHtml}
+              </div>`;
+          }).join("");
         }
 
         function syncDeliveryVisibility() {
