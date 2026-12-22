@@ -20,6 +20,11 @@
   <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg?v=5" />
   <link rel="apple-touch-icon" href="favicon.svg?v=5" />
 
+  <!-- Instant-Paint Preloads for First Hero & Turntable Frames -->
+  <link rel="preload" as="image" href="assets/hero/frames/frame_0001.webp" media="(min-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/hero/mobile-frames/frame_0001.webp" media="(max-width: 767px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/platters/quesabirria/frames/frame_0001.webp" />
+
   <!-- Brand Typography: Glacial Indifference + Plus Jakarta Sans Fallback -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2592,6 +2597,58 @@
         return window.innerWidth < 768 || window.innerHeight > window.innerWidth * 1.1;
       }
 
+      function createProgressiveFrameSet({ count, getSrc, stride = 8, concurrency = 6, onFirstLoad = null }) {
+        const imgs = Array.from({ length: count }, () => new Image());
+        if (count <= 0) return imgs;
+
+        // Build 3-pass priority order: Frame 0 first -> every Nth keyframe -> every N/2 -> remaining frames
+        const queued = new Set([0]);
+        const queue = [];
+        const addStride = (step) => {
+          for (let i = 0; i < count; i += step) {
+            if (!queued.has(i)) {
+              queued.add(i);
+              queue.push(i);
+            }
+          }
+        };
+        if (stride >= 4) addStride(stride);
+        if (stride >= 4) addStride(Math.max(2, Math.floor(stride / 2)));
+        addStride(1);
+
+        let cursor = 0;
+        let inFlight = 0;
+        const pump = () => {
+          while (inFlight < concurrency && cursor < queue.length) {
+            const idx = queue[cursor++];
+            const img = imgs[idx];
+            if (!img || img.src) continue;
+            inFlight++;
+            const done = () => {
+              inFlight--;
+              pump();
+            };
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", done, { once: true });
+            img.decoding = "async";
+            img.src = getSrc(idx);
+          }
+        };
+
+        // Load Frame 1 immediately with highest priority so the real photo paints in <100ms
+        const first = imgs[0];
+        first.decoding = "async";
+        try { first.fetchPriority = "high"; } catch (e) {}
+        const startRest = () => {
+          if (typeof onFirstLoad === "function") onFirstLoad(first);
+          pump();
+        };
+        first.addEventListener("load", startRest, { once: true });
+        first.addEventListener("error", startRest, { once: true });
+        first.src = getSrc(0);
+        return imgs;
+      }
+
       function initHeroFrameSequence() {
         const useMobile = isMobilePortraitViewport();
         const nextMode = useMobile ? "mobile" : "desktop";
@@ -2606,16 +2663,16 @@
         }
 
         const { folder, prefix, ext, count, padLength } = activeFrameConfig;
-        heroFrameImages = Array.from({ length: count }, (_, i) => {
-          const img = new Image();
-          const num = String(i + 1).padStart(padLength, "0");
-          img.src = `${folder}/${prefix}${num}.${ext}`;
-          img.addEventListener("load", () => {
-            if (i === 0) {
+        heroFrameImages = createProgressiveFrameSet({
+          count,
+          stride: 6,
+          concurrency: 6,
+          getSrc: (i) => `${folder}/${prefix}${String(i + 1).padStart(padLength, "0")}.${ext}`,
+          onFirstLoad: (img) => {
+            if (img.naturalWidth > 0) {
               sampleWhiteIsolatedPerimeter(img, img.naturalWidth, img.naturalHeight);
             }
-          });
-          return img;
+          }
         });
       }
 
@@ -2898,11 +2955,14 @@
       function ensureDishFrameImages(dish) {
         if (!dish || !dish.frameCount || dish.frameCount <= 0) return null;
         if (platterFrameSets.has(dish.id)) return platterFrameSets.get(dish.id);
-        const imgs = Array.from({ length: dish.frameCount }, (_, i) => {
-          const img = new Image();
-          const num = String(i + 1).padStart(dish.padLength || 4, "0");
-          img.src = `${dish.framesFolder}/${dish.framePrefix || "frame_"}${num}.${dish.frameExt || "webp"}`;
-          return img;
+        const imgs = createProgressiveFrameSet({
+          count: dish.frameCount,
+          stride: 8,
+          concurrency: 6,
+          getSrc: (i) => {
+            const num = String(i + 1).padStart(dish.padLength || 4, "0");
+            return `${dish.framesFolder}/${dish.framePrefix || "frame_"}${num}.${dish.frameExt || "webp"}`;
+          }
         });
         platterFrameSets.set(dish.id, imgs);
         return imgs;
