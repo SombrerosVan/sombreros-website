@@ -16,9 +16,9 @@
   <meta name="twitter:title" content="Sombreros, Mexican Products &amp; Kitchen | Downtown Vancouver" />
   <meta name="twitter:description" content="Hot street tacos, quesabirria, banana-leaf tamales, catering &amp; authentic Mexican grocery market at 1151 Homer St, Yaletown." />
   <meta name="twitter:image" content="https://sombrerosvan.github.io/sombreros-website/assets/platters/quesabirria/frames/frame_0001.webp" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
-  <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg?v=2" />
-  <link rel="apple-touch-icon" href="favicon.svg?v=2" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5" />
+  <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg?v=5" />
+  <link rel="apple-touch-icon" href="favicon.svg?v=5" />
 
   <!-- Brand Typography: Glacial Indifference + Plus Jakarta Sans Fallback -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -617,28 +617,43 @@
 
               <div class="pt-4 border-t border-white/10 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/55">
-                    Select Protein / Filling
+                  <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/75">
+                    Available Fillings
                   </p>
-                  <span id="selected-protein-label" class="text-[11px] font-bold text-coral">Birria</span>
+                  <span class="text-[11px] font-medium text-white/55">Choose on pickup menu</span>
                 </div>
-                <div id="protein-pills-group" class="flex flex-wrap gap-1.5 text-xs font-bold">
-                  <button type="button" data-protein="Chicken Tinga" class="protein-pill px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/10 hover:border-coral transition-colors cursor-pointer">Chicken Tinga</button>
-                  <button type="button" data-protein="Beef Tinga" class="protein-pill px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/10 hover:border-coral transition-colors cursor-pointer">Beef Tinga</button>
-                  <button type="button" data-protein="Pork Cochinita" class="protein-pill px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/10 hover:border-coral transition-colors cursor-pointer">Pork Cochinita</button>
-                  <button type="button" data-protein="Carnitas" class="protein-pill px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/10 hover:border-coral transition-colors cursor-pointer">Carnitas</button>
-                  <button type="button" data-protein="Birria" class="protein-pill px-3 py-1.5 rounded-full bg-coral text-white border border-coral transition-colors cursor-pointer">Birria</button>
-                  <button type="button" data-protein="Rajas Champiñones (V)" class="protein-pill px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 hover:border-coral transition-colors cursor-pointer">Rajas Champiñones (V)</button>
-                  <button type="button" data-protein="Chicken Plain" class="protein-pill px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/10 hover:border-coral transition-colors cursor-pointer">Chicken Plain</button>
+                <div id="protein-pills-group" class="flex flex-wrap gap-2 text-xs font-semibold">
+                  <span class="px-3.5 py-1.5 rounded-full bg-[#FAF8F5]/14 text-[#FAF8F5] border border-[#FAF8F5]/25">Beef Birria</span>
                 </div>
-                <p class="text-[11px] text-white/50 pt-1">
-                  Sides (+$1.99): Mexican Rice · Refried Beans · Spicy Refried Beans · Also available: 2x Tacos ($9.99) & 4x Tacos ($18.99).
-                </p>
+                <div class="pt-3 mt-1 border-t border-white/10 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/75">
+                      House-Made Sides
+                    </p>
+                    <span class="px-2.5 py-0.5 rounded-full bg-coral/18 text-coral border border-coral/35 text-[11px] font-bold">
+                      +$1.99 each
+                    </span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-semibold">
+                    <div class="px-3 py-2 rounded-xl bg-white/8 border border-white/14 text-white text-center">
+                      Mexican Rice
+                    </div>
+                    <div class="px-3 py-2 rounded-xl bg-white/8 border border-white/14 text-white text-center">
+                      Refried Beans
+                    </div>
+                    <div class="px-3 py-2 rounded-xl bg-white/8 border border-white/14 text-white text-center">
+                      Spicy Refried Beans
+                    </div>
+                  </div>
+                  <p class="text-[11px] text-white/55 pt-0.5">
+                    Also available: <span class="text-white/80 font-semibold">4x Tacos ($18.99)</span>
+                  </p>
+                </div>
               </div>
 
               <a data-config-link="onlineOrderingUrl" href="https://oftendining.com/?store_id=10937" target="_blank" rel="noopener noreferrer"
                  class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-coral text-white font-bold text-xs sm:text-sm tracking-wider uppercase hover:bg-coral-dark transition-all shadow-lg shadow-coral/25">
-                <span>Order This Platter</span>
+                <span>Order Online for Pickup</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -1952,7 +1967,8 @@
           title: "2x 6\" Quesabirria with Consommé",
           badge: "House Favourite · 2 x 6\" Tacos",
           price: "$16.99",
-          defaultProtein: "Birria",
+          defaultProtein: "Beef Birria",
+          fillings: ["Beef Birria"],
           videoSrc: "assets/platters/quesabirria.mp4",
           framesFolder: "assets/platters/quesabirria/frames",
           framePrefix: "frame_",
@@ -1968,6 +1984,7 @@
           badge: "Rice & Refried Beans Included",
           price: "$18.99",
           defaultProtein: "Carnitas",
+          fillings: ["Chicken Tinga", "Beef Tinga", "Pork Cochinita", "Carnitas", "Birria", "Rajas Champiñones (V)", "Chicken Plain"],
           videoSrc: "assets/platters/tacos-3x.mp4",
           framesFolder: "assets/platters/tacos-3x/frames",
           framePrefix: "frame_",
@@ -1980,17 +1997,18 @@
         {
           id: "enchiladas",
           title: "Verde Enchiladas x3",
-          badge: "Green Tomatillo or Oaxacan Mole",
+          badge: "Plain Chicken · Green Tomatillo",
           price: "$18.99",
-          defaultProtein: "Chicken Tinga",
+          defaultProtein: "Plain Chicken",
+          fillings: ["Plain Chicken"],
           videoSrc: "assets/platters/enchiladas-3x.mp4",
           framesFolder: "assets/platters/enchiladas-3x/frames",
           framePrefix: "frame_",
           frameExt: "webp",
-          frameCount: 240,
+          frameCount: 258,
           padLength: 4,
           accentColor: "#5E8C3A",
-          description: "Three rolled corn tortillas filled with your choice of tender protein, smothered in tangy roasted tomatillo green sauce (or rich mole), crumbled Mexican cheese, cilantro, crema, rice, and beans."
+          description: "Three rolled corn tortillas filled with tender plain chicken, smothered in tangy roasted tomatillo green sauce, crumbled Mexican cheese, cilantro, crema, rice, and beans."
         },
         {
           id: "chilaquiles",
@@ -1998,6 +2016,7 @@
           badge: "Crispy Tortilla Chips & Beans",
           price: "$18.99",
           defaultProtein: "Chicken Tinga",
+          fillings: ["Chicken Tinga", "Beef Tinga", "Pork Cochinita", "Carnitas", "Rajas Champiñones (V)", "Chicken Plain"],
           videoSrc: "assets/platters/chilaquiles.mp4",
           framesFolder: "assets/platters/chilaquiles/frames",
           framePrefix: "frame_",
@@ -2012,7 +2031,8 @@
           title: "Banana-Leaf Tamales (Verde or Roja)",
           badge: "1 x $7.99 · 6 x $45.00 · 12 x $82.00",
           price: "$7.99",
-          defaultProtein: "Chicken Tinga",
+          defaultProtein: "Chicken Verde",
+          fillings: ["Chicken Verde", "Beef Roja"],
           videoSrc: "assets/platters/tamales.mp4",
           framesFolder: "assets/platters/tamales/frames",
           framePrefix: "frame_",
@@ -2888,25 +2908,7 @@
         return imgs;
       }
 
-      function highlightProteinPill(proteinName) {
-        if (selectedProteinLabel) selectedProteinLabel.textContent = proteinName;
-        proteinPills.forEach((pill) => {
-          const val = pill.getAttribute("data-protein");
-          if (val === proteinName) {
-            pill.className = "protein-pill px-3 py-1.5 rounded-full bg-coral text-white border border-coral transition-colors cursor-pointer";
-          } else if (val && val.includes("(V)")) {
-            pill.className = "protein-pill px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 hover:border-coral transition-colors cursor-pointer";
-          } else {
-            pill.className = "protein-pill px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/10 hover:border-coral transition-colors cursor-pointer";
-          }
-        });
-      }
-
-      proteinPills.forEach((pill) => {
-        pill.addEventListener("click", () => {
-          highlightProteinPill(pill.getAttribute("data-protein") || "Birria");
-        });
-      });
+      // Protein pills are informational only — customers select fillings on the pickup menu.
 
       async function buildPlatterBitmapCache(dishId, videoSrc, token) {
         if (platterBitmapCache.has(dishId) || typeof createImageBitmap !== "function") return;
@@ -2956,7 +2958,16 @@
         if (dishPrice) dishPrice.textContent = dish.price;
         if (dishTitle) dishTitle.textContent = dish.title;
         if (dishDescription) dishDescription.textContent = dish.description;
-        if (dish.defaultProtein) highlightProteinPill(dish.defaultProtein);
+        const fillingsWrap = document.getElementById("protein-pills-group");
+        if (fillingsWrap && Array.isArray(dish.fillings)) {
+          fillingsWrap.innerHTML = dish.fillings.map((f) => {
+            const isVeg = f.includes("(V)");
+            const cls = isVeg
+              ? "px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/35"
+              : "px-3.5 py-1.5 rounded-full bg-[#FAF8F5]/14 text-[#FAF8F5] border border-[#FAF8F5]/25";
+            return `<span class="${cls}">${f}</span>`;
+          }).join("");
+        }
 
         dishTabBtns.forEach((btn, idx) => {
           if (idx === index) {
