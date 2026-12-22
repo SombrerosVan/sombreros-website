@@ -3643,6 +3643,29 @@
         return "";
       }
 
+      async function verifyEmailDomainLive(emailStr) {
+        const parts = String(emailStr || "").trim().split("@");
+        if (parts.length !== 2) return "Please enter a valid email address.";
+        const domain = parts[1].toLowerCase();
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 2200) : null;
+        try {
+          const resp = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=MX`, {
+            signal: ctrl ? ctrl.signal : undefined
+          });
+          if (timer) clearTimeout(timer);
+          if (!resp.ok) return "";
+          const data = await resp.json();
+          const hasMx = data && data.Status === 0 && Array.isArray(data.Answer) && data.Answer.length > 0;
+          if (!hasMx) {
+            return `We couldn’t find a mail server for "@${domain}" — please double-check your email for typos.`;
+          }
+        } catch (err) {
+          if (timer) clearTimeout(timer);
+        }
+        return "";
+      }
+
       if (cateringSubmitBtn) {
         const defaultCateringBtnHtml = cateringSubmitBtn.innerHTML;
         cateringSubmitBtn.addEventListener("click", async () => {
@@ -3683,7 +3706,20 @@
 
           cateringSubmitBtn.disabled = true;
           cateringSubmitBtn.classList.add("opacity-80", "cursor-wait");
-          cateringSubmitBtn.innerHTML = `<span>Sending Request…</span>`;
+          cateringSubmitBtn.innerHTML = `<span>Checking &amp; Sending…</span>`;
+
+          if (isEmail) {
+            const mxErr = await verifyEmailDomainLive(contactVal);
+            if (mxErr) {
+              cateringSubmitBtn.disabled = false;
+              cateringSubmitBtn.classList.remove("opacity-80", "cursor-wait");
+              cateringSubmitBtn.innerHTML = defaultCateringBtnHtml;
+              const contactEl = document.getElementById("catering-contact-email");
+              if (contactEl) contactEl.focus();
+              showCateringErr(mxErr);
+              return;
+            }
+          }
 
           const qItems = (latestCateringQuote && Array.isArray(latestCateringQuote.items)) ? latestCateringQuote.items : [];
           const qtyById = (id) => {
@@ -4515,7 +4551,19 @@
           if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.classList.add("opacity-80", "cursor-wait");
-            submitBtn.innerHTML = `<span>Sending Request…</span>`;
+            submitBtn.innerHTML = `<span>Checking &amp; Sending…</span>`;
+          }
+          if (reqObj.contact && reqObj.contact.includes("@")) {
+            const mxErr = await verifyEmailDomainLive(reqObj.contact);
+            if (mxErr) {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove("opacity-80", "cursor-wait");
+                submitBtn.innerHTML = origPrHtml;
+              }
+              showPrErr(mxErr);
+              return;
+            }
           }
           let prOk = false;
           let prErr = "Could not send your product request right now — please check your connection and try again.";
@@ -4837,7 +4885,18 @@
           if (nlBtn) {
             nlBtn.disabled = true;
             nlBtn.classList.add("opacity-80", "cursor-wait");
-            nlBtn.textContent = "Subscribing…";
+            nlBtn.textContent = "Checking…";
+          }
+          const nlMxErr = await verifyEmailDomainLive(email);
+          if (nlMxErr) {
+            if (nlBtn) {
+              nlBtn.disabled = false;
+              nlBtn.classList.remove("opacity-80", "cursor-wait");
+              nlBtn.textContent = origNlText;
+            }
+            nlEmail.focus();
+            showNlErr(nlMxErr);
+            return;
           }
           let nlOk = false;
           let nlErr = "Could not subscribe right now — please check your connection and try again.";
