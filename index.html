@@ -6,6 +6,16 @@
   <title>Sombreros, Mexican Products & Kitchen | Downtown Vancouver Taqueria & Grocer</title>
   <meta name="description" content="Authentic Mexican products, preservative-free fresh corn tortillas, small-batch house salsas, and hot street tacos at 1151 Homer St, Downtown Vancouver, BC V6B 2Y1. Order online or browse our Mexican Grocery." />
   <meta name="theme-color" content="#0B1B32" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sombreros, Mexican Products &amp; Kitchen" />
+  <meta property="og:title" content="Sombreros, Mexican Products &amp; Kitchen | Downtown Vancouver" />
+  <meta property="og:description" content="Fresh preservative-free corn tortillas pressed daily, slow-simmered street tacos, quesabirria, banana-leaf tamales, catering &amp; authentic Mexican groceries at 1151 Homer St, Yaletown." />
+  <meta property="og:url" content="https://www.sombreros.ca/" />
+  <meta property="og:image" content="https://sombrerosvan.github.io/sombreros-website/assets/platters/quesabirria/frames/frame_0001.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sombreros, Mexican Products &amp; Kitchen | Downtown Vancouver" />
+  <meta name="twitter:description" content="Hot street tacos, quesabirria, banana-leaf tamales, catering &amp; authentic Mexican grocery market at 1151 Homer St, Yaletown." />
+  <meta name="twitter:image" content="https://sombrerosvan.github.io/sombreros-website/assets/platters/quesabirria/frames/frame_0001.webp" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EB4C4B'/%3E%3Crect x='8' y='50' width='48' height='6' rx='3' fill='%23FFFFFF' opacity='0.92'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='38' fill='%23FFFFFF'%3ES%3C/text%3E%3C/svg%3E" />
 
   <!-- Brand Typography: Glacial Indifference + Plus Jakarta Sans Fallback -->
@@ -1800,6 +1810,7 @@
       productRequestWebhookUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec",
       websiteChatWebhookUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec",
       newsletterWebhookUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec",
+      jobsHubWebhookUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec",
       jobsApplicationWebhookUrl: "",
       showStockCounts: false,
       houseProteins: [
@@ -4145,18 +4156,117 @@
       }
       const jobsForm = document.getElementById("jobs-application-form");
       const jobsStatus = document.getElementById("job-form-status");
-      if (jobsForm && jobsStatus) {
+      if (jobsForm && jobsStatus && !jobsForm.dataset.sombrerosJobsWired) {
+        jobsForm.dataset.sombrerosJobsWired = "1";
         jobsForm.addEventListener("submit", async (e) => {
           e.preventDefault();
+          const submitBtn = jobsForm.querySelector('button[type="submit"]');
+          if (submitBtn && submitBtn.disabled) return;
           const fd = new FormData(jobsForm);
-          if (SITE_CONFIG.jobsApplicationWebhookUrl) {
+          const applicant = String(fd.get("fullName") || "").trim();
+          const emailVal = String(fd.get("email") || "").trim();
+          const showJobErr = (msg) => {
+            jobsStatus.className = "text-xs sm:text-sm font-bold text-rose-700 text-center bg-rose-50 border border-rose-200 rounded-xl p-3";
+            jobsStatus.textContent = msg;
+            jobsStatus.classList.remove("hidden");
+          };
+          const emailErr = validateContactEmail(emailVal);
+          if (emailErr) { showJobErr(emailErr); return; }
+
+          const resumeFile = jobResumeInput && jobResumeInput.files ? jobResumeInput.files[0] : null;
+          if (resumeFile && resumeFile.size > 5 * 1024 * 1024) {
+            showJobErr("Please upload a resume under 5 MB (PDF, DOC, or DOCX).");
+            return;
+          }
+
+          const origBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add("opacity-80", "cursor-wait");
+            submitBtn.innerHTML = `<span>Uploading Application…</span>`;
+          }
+
+          let resumeBase64 = "";
+          if (resumeFile) {
             try {
-              await fetch(SITE_CONFIG.jobsApplicationWebhookUrl, { method: "POST", body: fd });
+              resumeBase64 = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                  const res = String(reader.result || "");
+                  const commaIdx = res.indexOf(",");
+                  resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(resumeFile);
+              });
+            } catch (readErr) {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove("opacity-80", "cursor-wait");
+                submitBtn.innerHTML = origBtnHtml;
+              }
+              showJobErr("Could not read your resume file — please try re-selecting it.");
+              return;
+            }
+          }
+
+          const appPayload = {
+            fullName: applicant || "Applicant",
+            position: String(fd.get("position") || "Cashier").trim(),
+            email: emailVal,
+            phone: String(fd.get("phone") || "").trim(),
+            location: String(fd.get("location") || "").trim(),
+            startDate: String(fd.get("startDate") || "").trim(),
+            availability: String(fd.get("availability") || "").trim(),
+            note: String(fd.get("note") || "").trim(),
+            resumeName: resumeFile ? resumeFile.name : "",
+            resumeMime: resumeFile ? (resumeFile.type || "application/pdf") : "",
+            resumeBase64: resumeBase64
+          };
+
+          let sentOk = false;
+          let errMsg = "Could not submit your application right now — please check your connection or email your resume to info@sombreros.ca.";
+          const webhookUrl = SITE_CONFIG.jobsHubWebhookUrl || SITE_CONFIG.cateringHubWebhookUrl;
+          if (webhookUrl) {
+            try {
+              const resp = await fetch(webhookUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "submitJobApplication", application: appPayload })
+              });
+              const data = await resp.json().catch(() => null);
+              if (resp.ok && (!data || data.ok !== false)) {
+                sentOk = true;
+              } else if (data && data.error) {
+                errMsg = data.error;
+              }
             } catch (err) {}
           }
+
+          if (!sentOk) {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("opacity-80", "cursor-wait");
+              submitBtn.innerHTML = origBtnHtml;
+            }
+            showJobErr(errMsg);
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.classList.remove("opacity-80", "cursor-wait", "bg-coral", "hover:bg-coral-dark");
+            submitBtn.classList.add("bg-emerald-600");
+            submitBtn.innerHTML = `<span>✓ Application Submitted!</span>`;
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("bg-emerald-600");
+              submitBtn.classList.add("bg-coral", "hover:bg-coral-dark");
+              submitBtn.innerHTML = origBtnHtml;
+            }, 5000);
+          }
+          jobsStatus.className = "text-xs sm:text-sm font-bold text-emerald-700 text-center bg-emerald-50 border border-emerald-200 rounded-xl p-3";
+          jobsStatus.textContent = `Thanks, ${appPayload.fullName}! Your application and CV have been received for review.`;
           jobsStatus.classList.remove("hidden");
-          const applicant = String(fd.get("fullName") || "Applicant");
-          jobsStatus.textContent = `Thanks, ${applicant}! Your application and CV have been received for review.`;
           jobsForm.reset();
           if (jobResumeStatus) jobResumeStatus.textContent = "";
         });
@@ -4216,18 +4326,117 @@
       }
       const jobsForm = document.getElementById("jobs-application-form");
       const jobsStatus = document.getElementById("job-form-status");
-      if (jobsForm && jobsStatus) {
+      if (jobsForm && jobsStatus && !jobsForm.dataset.sombrerosJobsWired) {
+        jobsForm.dataset.sombrerosJobsWired = "1";
         jobsForm.addEventListener("submit", async (e) => {
           e.preventDefault();
+          const submitBtn = jobsForm.querySelector('button[type="submit"]');
+          if (submitBtn && submitBtn.disabled) return;
           const fd = new FormData(jobsForm);
-          if (SITE_CONFIG.jobsApplicationWebhookUrl) {
+          const applicant = String(fd.get("fullName") || "").trim();
+          const emailVal = String(fd.get("email") || "").trim();
+          const showJobErr = (msg) => {
+            jobsStatus.className = "text-xs sm:text-sm font-bold text-rose-700 text-center bg-rose-50 border border-rose-200 rounded-xl p-3";
+            jobsStatus.textContent = msg;
+            jobsStatus.classList.remove("hidden");
+          };
+          const emailErr = validateContactEmail(emailVal);
+          if (emailErr) { showJobErr(emailErr); return; }
+
+          const resumeFile = jobResumeInput && jobResumeInput.files ? jobResumeInput.files[0] : null;
+          if (resumeFile && resumeFile.size > 5 * 1024 * 1024) {
+            showJobErr("Please upload a resume under 5 MB (PDF, DOC, or DOCX).");
+            return;
+          }
+
+          const origBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add("opacity-80", "cursor-wait");
+            submitBtn.innerHTML = `<span>Uploading Application…</span>`;
+          }
+
+          let resumeBase64 = "";
+          if (resumeFile) {
             try {
-              await fetch(SITE_CONFIG.jobsApplicationWebhookUrl, { method: "POST", body: fd });
+              resumeBase64 = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                  const res = String(reader.result || "");
+                  const commaIdx = res.indexOf(",");
+                  resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(resumeFile);
+              });
+            } catch (readErr) {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove("opacity-80", "cursor-wait");
+                submitBtn.innerHTML = origBtnHtml;
+              }
+              showJobErr("Could not read your resume file — please try re-selecting it.");
+              return;
+            }
+          }
+
+          const appPayload = {
+            fullName: applicant || "Applicant",
+            position: String(fd.get("position") || "Cashier").trim(),
+            email: emailVal,
+            phone: String(fd.get("phone") || "").trim(),
+            location: String(fd.get("location") || "").trim(),
+            startDate: String(fd.get("startDate") || "").trim(),
+            availability: String(fd.get("availability") || "").trim(),
+            note: String(fd.get("note") || "").trim(),
+            resumeName: resumeFile ? resumeFile.name : "",
+            resumeMime: resumeFile ? (resumeFile.type || "application/pdf") : "",
+            resumeBase64: resumeBase64
+          };
+
+          let sentOk = false;
+          let errMsg = "Could not submit your application right now — please check your connection or email your resume to info@sombreros.ca.";
+          const webhookUrl = SITE_CONFIG.jobsHubWebhookUrl || SITE_CONFIG.cateringHubWebhookUrl;
+          if (webhookUrl) {
+            try {
+              const resp = await fetch(webhookUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "submitJobApplication", application: appPayload })
+              });
+              const data = await resp.json().catch(() => null);
+              if (resp.ok && (!data || data.ok !== false)) {
+                sentOk = true;
+              } else if (data && data.error) {
+                errMsg = data.error;
+              }
             } catch (err) {}
           }
+
+          if (!sentOk) {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("opacity-80", "cursor-wait");
+              submitBtn.innerHTML = origBtnHtml;
+            }
+            showJobErr(errMsg);
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.classList.remove("opacity-80", "cursor-wait", "bg-coral", "hover:bg-coral-dark");
+            submitBtn.classList.add("bg-emerald-600");
+            submitBtn.innerHTML = `<span>✓ Application Submitted!</span>`;
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("bg-emerald-600");
+              submitBtn.classList.add("bg-coral", "hover:bg-coral-dark");
+              submitBtn.innerHTML = origBtnHtml;
+            }, 5000);
+          }
+          jobsStatus.className = "text-xs sm:text-sm font-bold text-emerald-700 text-center bg-emerald-50 border border-emerald-200 rounded-xl p-3";
+          jobsStatus.textContent = `Thanks, ${appPayload.fullName}! Your application and CV have been received for review.`;
           jobsStatus.classList.remove("hidden");
-          const applicant = String(fd.get("fullName") || "Applicant");
-          jobsStatus.textContent = `Thanks, ${applicant}! Your application and CV have been received for review.`;
           jobsForm.reset();
           if (jobResumeStatus) jobResumeStatus.textContent = "";
         });
@@ -4287,18 +4496,117 @@
       }
       const jobsForm = document.getElementById("jobs-application-form");
       const jobsStatus = document.getElementById("job-form-status");
-      if (jobsForm && jobsStatus) {
+      if (jobsForm && jobsStatus && !jobsForm.dataset.sombrerosJobsWired) {
+        jobsForm.dataset.sombrerosJobsWired = "1";
         jobsForm.addEventListener("submit", async (e) => {
           e.preventDefault();
+          const submitBtn = jobsForm.querySelector('button[type="submit"]');
+          if (submitBtn && submitBtn.disabled) return;
           const fd = new FormData(jobsForm);
-          if (SITE_CONFIG.jobsApplicationWebhookUrl) {
+          const applicant = String(fd.get("fullName") || "").trim();
+          const emailVal = String(fd.get("email") || "").trim();
+          const showJobErr = (msg) => {
+            jobsStatus.className = "text-xs sm:text-sm font-bold text-rose-700 text-center bg-rose-50 border border-rose-200 rounded-xl p-3";
+            jobsStatus.textContent = msg;
+            jobsStatus.classList.remove("hidden");
+          };
+          const emailErr = validateContactEmail(emailVal);
+          if (emailErr) { showJobErr(emailErr); return; }
+
+          const resumeFile = jobResumeInput && jobResumeInput.files ? jobResumeInput.files[0] : null;
+          if (resumeFile && resumeFile.size > 5 * 1024 * 1024) {
+            showJobErr("Please upload a resume under 5 MB (PDF, DOC, or DOCX).");
+            return;
+          }
+
+          const origBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add("opacity-80", "cursor-wait");
+            submitBtn.innerHTML = `<span>Uploading Application…</span>`;
+          }
+
+          let resumeBase64 = "";
+          if (resumeFile) {
             try {
-              await fetch(SITE_CONFIG.jobsApplicationWebhookUrl, { method: "POST", body: fd });
+              resumeBase64 = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                  const res = String(reader.result || "");
+                  const commaIdx = res.indexOf(",");
+                  resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(resumeFile);
+              });
+            } catch (readErr) {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove("opacity-80", "cursor-wait");
+                submitBtn.innerHTML = origBtnHtml;
+              }
+              showJobErr("Could not read your resume file — please try re-selecting it.");
+              return;
+            }
+          }
+
+          const appPayload = {
+            fullName: applicant || "Applicant",
+            position: String(fd.get("position") || "Cashier").trim(),
+            email: emailVal,
+            phone: String(fd.get("phone") || "").trim(),
+            location: String(fd.get("location") || "").trim(),
+            startDate: String(fd.get("startDate") || "").trim(),
+            availability: String(fd.get("availability") || "").trim(),
+            note: String(fd.get("note") || "").trim(),
+            resumeName: resumeFile ? resumeFile.name : "",
+            resumeMime: resumeFile ? (resumeFile.type || "application/pdf") : "",
+            resumeBase64: resumeBase64
+          };
+
+          let sentOk = false;
+          let errMsg = "Could not submit your application right now — please check your connection or email your resume to info@sombreros.ca.";
+          const webhookUrl = SITE_CONFIG.jobsHubWebhookUrl || SITE_CONFIG.cateringHubWebhookUrl;
+          if (webhookUrl) {
+            try {
+              const resp = await fetch(webhookUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "submitJobApplication", application: appPayload })
+              });
+              const data = await resp.json().catch(() => null);
+              if (resp.ok && (!data || data.ok !== false)) {
+                sentOk = true;
+              } else if (data && data.error) {
+                errMsg = data.error;
+              }
             } catch (err) {}
           }
+
+          if (!sentOk) {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("opacity-80", "cursor-wait");
+              submitBtn.innerHTML = origBtnHtml;
+            }
+            showJobErr(errMsg);
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.classList.remove("opacity-80", "cursor-wait", "bg-coral", "hover:bg-coral-dark");
+            submitBtn.classList.add("bg-emerald-600");
+            submitBtn.innerHTML = `<span>✓ Application Submitted!</span>`;
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("bg-emerald-600");
+              submitBtn.classList.add("bg-coral", "hover:bg-coral-dark");
+              submitBtn.innerHTML = origBtnHtml;
+            }, 5000);
+          }
+          jobsStatus.className = "text-xs sm:text-sm font-bold text-emerald-700 text-center bg-emerald-50 border border-emerald-200 rounded-xl p-3";
+          jobsStatus.textContent = `Thanks, ${appPayload.fullName}! Your application and CV have been received for review.`;
           jobsStatus.classList.remove("hidden");
-          const applicant = String(fd.get("fullName") || "Applicant");
-          jobsStatus.textContent = `Thanks, ${applicant}! Your application and CV have been received for review.`;
           jobsForm.reset();
           if (jobResumeStatus) jobResumeStatus.textContent = "";
         });
@@ -4370,18 +4678,117 @@
       }
       const jobsForm = document.getElementById("jobs-application-form");
       const jobsStatus = document.getElementById("job-form-status");
-      if (jobsForm && jobsStatus) {
+      if (jobsForm && jobsStatus && !jobsForm.dataset.sombrerosJobsWired) {
+        jobsForm.dataset.sombrerosJobsWired = "1";
         jobsForm.addEventListener("submit", async (e) => {
           e.preventDefault();
+          const submitBtn = jobsForm.querySelector('button[type="submit"]');
+          if (submitBtn && submitBtn.disabled) return;
           const fd = new FormData(jobsForm);
-          if (SITE_CONFIG.jobsApplicationWebhookUrl) {
+          const applicant = String(fd.get("fullName") || "").trim();
+          const emailVal = String(fd.get("email") || "").trim();
+          const showJobErr = (msg) => {
+            jobsStatus.className = "text-xs sm:text-sm font-bold text-rose-700 text-center bg-rose-50 border border-rose-200 rounded-xl p-3";
+            jobsStatus.textContent = msg;
+            jobsStatus.classList.remove("hidden");
+          };
+          const emailErr = validateContactEmail(emailVal);
+          if (emailErr) { showJobErr(emailErr); return; }
+
+          const resumeFile = jobResumeInput && jobResumeInput.files ? jobResumeInput.files[0] : null;
+          if (resumeFile && resumeFile.size > 5 * 1024 * 1024) {
+            showJobErr("Please upload a resume under 5 MB (PDF, DOC, or DOCX).");
+            return;
+          }
+
+          const origBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add("opacity-80", "cursor-wait");
+            submitBtn.innerHTML = `<span>Uploading Application…</span>`;
+          }
+
+          let resumeBase64 = "";
+          if (resumeFile) {
             try {
-              await fetch(SITE_CONFIG.jobsApplicationWebhookUrl, { method: "POST", body: fd });
+              resumeBase64 = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                  const res = String(reader.result || "");
+                  const commaIdx = res.indexOf(",");
+                  resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(resumeFile);
+              });
+            } catch (readErr) {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove("opacity-80", "cursor-wait");
+                submitBtn.innerHTML = origBtnHtml;
+              }
+              showJobErr("Could not read your resume file — please try re-selecting it.");
+              return;
+            }
+          }
+
+          const appPayload = {
+            fullName: applicant || "Applicant",
+            position: String(fd.get("position") || "Cashier").trim(),
+            email: emailVal,
+            phone: String(fd.get("phone") || "").trim(),
+            location: String(fd.get("location") || "").trim(),
+            startDate: String(fd.get("startDate") || "").trim(),
+            availability: String(fd.get("availability") || "").trim(),
+            note: String(fd.get("note") || "").trim(),
+            resumeName: resumeFile ? resumeFile.name : "",
+            resumeMime: resumeFile ? (resumeFile.type || "application/pdf") : "",
+            resumeBase64: resumeBase64
+          };
+
+          let sentOk = false;
+          let errMsg = "Could not submit your application right now — please check your connection or email your resume to info@sombreros.ca.";
+          const webhookUrl = SITE_CONFIG.jobsHubWebhookUrl || SITE_CONFIG.cateringHubWebhookUrl;
+          if (webhookUrl) {
+            try {
+              const resp = await fetch(webhookUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "submitJobApplication", application: appPayload })
+              });
+              const data = await resp.json().catch(() => null);
+              if (resp.ok && (!data || data.ok !== false)) {
+                sentOk = true;
+              } else if (data && data.error) {
+                errMsg = data.error;
+              }
             } catch (err) {}
           }
+
+          if (!sentOk) {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("opacity-80", "cursor-wait");
+              submitBtn.innerHTML = origBtnHtml;
+            }
+            showJobErr(errMsg);
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.classList.remove("opacity-80", "cursor-wait", "bg-coral", "hover:bg-coral-dark");
+            submitBtn.classList.add("bg-emerald-600");
+            submitBtn.innerHTML = `<span>✓ Application Submitted!</span>`;
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("bg-emerald-600");
+              submitBtn.classList.add("bg-coral", "hover:bg-coral-dark");
+              submitBtn.innerHTML = origBtnHtml;
+            }, 5000);
+          }
+          jobsStatus.className = "text-xs sm:text-sm font-bold text-emerald-700 text-center bg-emerald-50 border border-emerald-200 rounded-xl p-3";
+          jobsStatus.textContent = `Thanks, ${appPayload.fullName}! Your application and CV have been received for review.`;
           jobsStatus.classList.remove("hidden");
-          const applicant = String(fd.get("fullName") || "Applicant");
-          jobsStatus.textContent = `Thanks, ${applicant}! Your application and CV have been received for review.`;
           jobsForm.reset();
           if (jobResumeStatus) jobResumeStatus.textContent = "";
         });
@@ -4461,18 +4868,117 @@
       }
       const jobsForm = document.getElementById("jobs-application-form");
       const jobsStatus = document.getElementById("job-form-status");
-      if (jobsForm && jobsStatus) {
+      if (jobsForm && jobsStatus && !jobsForm.dataset.sombrerosJobsWired) {
+        jobsForm.dataset.sombrerosJobsWired = "1";
         jobsForm.addEventListener("submit", async (e) => {
           e.preventDefault();
+          const submitBtn = jobsForm.querySelector('button[type="submit"]');
+          if (submitBtn && submitBtn.disabled) return;
           const fd = new FormData(jobsForm);
-          if (SITE_CONFIG.jobsApplicationWebhookUrl) {
+          const applicant = String(fd.get("fullName") || "").trim();
+          const emailVal = String(fd.get("email") || "").trim();
+          const showJobErr = (msg) => {
+            jobsStatus.className = "text-xs sm:text-sm font-bold text-rose-700 text-center bg-rose-50 border border-rose-200 rounded-xl p-3";
+            jobsStatus.textContent = msg;
+            jobsStatus.classList.remove("hidden");
+          };
+          const emailErr = validateContactEmail(emailVal);
+          if (emailErr) { showJobErr(emailErr); return; }
+
+          const resumeFile = jobResumeInput && jobResumeInput.files ? jobResumeInput.files[0] : null;
+          if (resumeFile && resumeFile.size > 5 * 1024 * 1024) {
+            showJobErr("Please upload a resume under 5 MB (PDF, DOC, or DOCX).");
+            return;
+          }
+
+          const origBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add("opacity-80", "cursor-wait");
+            submitBtn.innerHTML = `<span>Uploading Application…</span>`;
+          }
+
+          let resumeBase64 = "";
+          if (resumeFile) {
             try {
-              await fetch(SITE_CONFIG.jobsApplicationWebhookUrl, { method: "POST", body: fd });
+              resumeBase64 = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                  const res = String(reader.result || "");
+                  const commaIdx = res.indexOf(",");
+                  resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(resumeFile);
+              });
+            } catch (readErr) {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove("opacity-80", "cursor-wait");
+                submitBtn.innerHTML = origBtnHtml;
+              }
+              showJobErr("Could not read your resume file — please try re-selecting it.");
+              return;
+            }
+          }
+
+          const appPayload = {
+            fullName: applicant || "Applicant",
+            position: String(fd.get("position") || "Cashier").trim(),
+            email: emailVal,
+            phone: String(fd.get("phone") || "").trim(),
+            location: String(fd.get("location") || "").trim(),
+            startDate: String(fd.get("startDate") || "").trim(),
+            availability: String(fd.get("availability") || "").trim(),
+            note: String(fd.get("note") || "").trim(),
+            resumeName: resumeFile ? resumeFile.name : "",
+            resumeMime: resumeFile ? (resumeFile.type || "application/pdf") : "",
+            resumeBase64: resumeBase64
+          };
+
+          let sentOk = false;
+          let errMsg = "Could not submit your application right now — please check your connection or email your resume to info@sombreros.ca.";
+          const webhookUrl = SITE_CONFIG.jobsHubWebhookUrl || SITE_CONFIG.cateringHubWebhookUrl;
+          if (webhookUrl) {
+            try {
+              const resp = await fetch(webhookUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "submitJobApplication", application: appPayload })
+              });
+              const data = await resp.json().catch(() => null);
+              if (resp.ok && (!data || data.ok !== false)) {
+                sentOk = true;
+              } else if (data && data.error) {
+                errMsg = data.error;
+              }
             } catch (err) {}
           }
+
+          if (!sentOk) {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("opacity-80", "cursor-wait");
+              submitBtn.innerHTML = origBtnHtml;
+            }
+            showJobErr(errMsg);
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.classList.remove("opacity-80", "cursor-wait", "bg-coral", "hover:bg-coral-dark");
+            submitBtn.classList.add("bg-emerald-600");
+            submitBtn.innerHTML = `<span>✓ Application Submitted!</span>`;
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("bg-emerald-600");
+              submitBtn.classList.add("bg-coral", "hover:bg-coral-dark");
+              submitBtn.innerHTML = origBtnHtml;
+            }, 5000);
+          }
+          jobsStatus.className = "text-xs sm:text-sm font-bold text-emerald-700 text-center bg-emerald-50 border border-emerald-200 rounded-xl p-3";
+          jobsStatus.textContent = `Thanks, ${appPayload.fullName}! Your application and CV have been received for review.`;
           jobsStatus.classList.remove("hidden");
-          const applicant = String(fd.get("fullName") || "Applicant");
-          jobsStatus.textContent = `Thanks, ${applicant}! Your application and CV have been received for review.`;
           jobsForm.reset();
           if (jobResumeStatus) jobResumeStatus.textContent = "";
         });
@@ -4528,18 +5034,117 @@
       }
       const jobsForm = document.getElementById("jobs-application-form");
       const jobsStatus = document.getElementById("job-form-status");
-      if (jobsForm && jobsStatus) {
+      if (jobsForm && jobsStatus && !jobsForm.dataset.sombrerosJobsWired) {
+        jobsForm.dataset.sombrerosJobsWired = "1";
         jobsForm.addEventListener("submit", async (e) => {
           e.preventDefault();
+          const submitBtn = jobsForm.querySelector('button[type="submit"]');
+          if (submitBtn && submitBtn.disabled) return;
           const fd = new FormData(jobsForm);
-          if (SITE_CONFIG.jobsApplicationWebhookUrl) {
+          const applicant = String(fd.get("fullName") || "").trim();
+          const emailVal = String(fd.get("email") || "").trim();
+          const showJobErr = (msg) => {
+            jobsStatus.className = "text-xs sm:text-sm font-bold text-rose-700 text-center bg-rose-50 border border-rose-200 rounded-xl p-3";
+            jobsStatus.textContent = msg;
+            jobsStatus.classList.remove("hidden");
+          };
+          const emailErr = validateContactEmail(emailVal);
+          if (emailErr) { showJobErr(emailErr); return; }
+
+          const resumeFile = jobResumeInput && jobResumeInput.files ? jobResumeInput.files[0] : null;
+          if (resumeFile && resumeFile.size > 5 * 1024 * 1024) {
+            showJobErr("Please upload a resume under 5 MB (PDF, DOC, or DOCX).");
+            return;
+          }
+
+          const origBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add("opacity-80", "cursor-wait");
+            submitBtn.innerHTML = `<span>Uploading Application…</span>`;
+          }
+
+          let resumeBase64 = "";
+          if (resumeFile) {
             try {
-              await fetch(SITE_CONFIG.jobsApplicationWebhookUrl, { method: "POST", body: fd });
+              resumeBase64 = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                  const res = String(reader.result || "");
+                  const commaIdx = res.indexOf(",");
+                  resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(resumeFile);
+              });
+            } catch (readErr) {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove("opacity-80", "cursor-wait");
+                submitBtn.innerHTML = origBtnHtml;
+              }
+              showJobErr("Could not read your resume file — please try re-selecting it.");
+              return;
+            }
+          }
+
+          const appPayload = {
+            fullName: applicant || "Applicant",
+            position: String(fd.get("position") || "Cashier").trim(),
+            email: emailVal,
+            phone: String(fd.get("phone") || "").trim(),
+            location: String(fd.get("location") || "").trim(),
+            startDate: String(fd.get("startDate") || "").trim(),
+            availability: String(fd.get("availability") || "").trim(),
+            note: String(fd.get("note") || "").trim(),
+            resumeName: resumeFile ? resumeFile.name : "",
+            resumeMime: resumeFile ? (resumeFile.type || "application/pdf") : "",
+            resumeBase64: resumeBase64
+          };
+
+          let sentOk = false;
+          let errMsg = "Could not submit your application right now — please check your connection or email your resume to info@sombreros.ca.";
+          const webhookUrl = SITE_CONFIG.jobsHubWebhookUrl || SITE_CONFIG.cateringHubWebhookUrl;
+          if (webhookUrl) {
+            try {
+              const resp = await fetch(webhookUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "submitJobApplication", application: appPayload })
+              });
+              const data = await resp.json().catch(() => null);
+              if (resp.ok && (!data || data.ok !== false)) {
+                sentOk = true;
+              } else if (data && data.error) {
+                errMsg = data.error;
+              }
             } catch (err) {}
           }
+
+          if (!sentOk) {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("opacity-80", "cursor-wait");
+              submitBtn.innerHTML = origBtnHtml;
+            }
+            showJobErr(errMsg);
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.classList.remove("opacity-80", "cursor-wait", "bg-coral", "hover:bg-coral-dark");
+            submitBtn.classList.add("bg-emerald-600");
+            submitBtn.innerHTML = `<span>✓ Application Submitted!</span>`;
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("bg-emerald-600");
+              submitBtn.classList.add("bg-coral", "hover:bg-coral-dark");
+              submitBtn.innerHTML = origBtnHtml;
+            }, 5000);
+          }
+          jobsStatus.className = "text-xs sm:text-sm font-bold text-emerald-700 text-center bg-emerald-50 border border-emerald-200 rounded-xl p-3";
+          jobsStatus.textContent = `Thanks, ${appPayload.fullName}! Your application and CV have been received for review.`;
           jobsStatus.classList.remove("hidden");
-          const applicant = String(fd.get("fullName") || "Applicant");
-          jobsStatus.textContent = `Thanks, ${applicant}! Your application and CV have been received for review.`;
           jobsForm.reset();
           if (jobResumeStatus) jobResumeStatus.textContent = "";
         });
