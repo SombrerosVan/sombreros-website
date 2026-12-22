@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sombreros, Mexican Products & Kitchen | Downtown Vancouver Taqueria & Grocer</title>
-  <meta name="description" content="Authentic Mexican products, preservative-free fresh corn tortillas, small-batch house salsas, and hot street tacos at 1151 Homer St, Downtown Vancouver, BC V6B 2Y1. Order online online or browse our Mexican Grocery." />
+  <meta name="description" content="Authentic Mexican products, preservative-free fresh corn tortillas, small-batch house salsas, and hot street tacos at 1151 Homer St, Downtown Vancouver, BC V6B 2Y1. Order online or browse our Mexican Grocery." />
 
   <!-- Brand Typography: Glacial Indifference + Plus Jakarta Sans Fallback -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -303,7 +303,7 @@
             </div>
           </div>
 
-          <div class="hidden sm:block absolute bottom-5 left-8 z-30">
+          <div class="hidden absolute bottom-5 left-8 z-30" aria-hidden="true">
             <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-navy/15 text-[11px] font-bold text-navy hover:border-coral hover:text-coral transition-colors shadow-sm">
               <span id="taco-source-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
               <span id="taco-source-label">150 Frames · assets/hero/frames</span>
@@ -311,7 +311,7 @@
             </label>
           </div>
 
-          <div class="hidden sm:flex absolute bottom-5 right-8 z-20 pointer-events-none items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-navy/10 text-[11px] font-bold uppercase tracking-widest text-navy/70">
+          <div class="hidden absolute bottom-5 right-8 z-20 pointer-events-none items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-navy/10 text-[11px] font-bold uppercase tracking-widest text-navy/70" aria-hidden="true">
             <span id="hero-cache-status" class="text-[10px] text-navy/50">Frame 1 / 150</span>
             <span>·</span>
             <span id="hero-progress-pct" class="text-coral font-bold">0%</span>
@@ -428,7 +428,7 @@
                 360° Studio Platter Turntables
               </h2>
               <p class="text-sm sm:text-base text-white/70 leading-relaxed">
-                Drag left or right across any dish—or scrub the frame bar below—to inspect our Quesabirria, Street Tacos, Verde Enchiladas, Chilaquiles, and Banana-Leaf Tamales.
+                Drag left or right across any dish—or use the slider below—to inspect our Quesabirria, Street Tacos, Verde Enchiladas, Chilaquiles, and Banana-Leaf Tamales.
               </p>
               <div class="pt-1 inline-flex flex-wrap items-center gap-x-3 gap-y-1 px-3.5 py-2 rounded-2xl bg-studio-card border border-white/15 text-xs text-white/85">
                 <span class="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-coral">
@@ -444,7 +444,7 @@
 
             <div class="flex flex-wrap items-center gap-2.5">
               <button id="toggle-platter-loader" type="button"
-                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-studio-card border border-white/15 text-xs font-bold text-white hover:border-coral transition-colors cursor-pointer">
+                      class="hidden items-center gap-2 px-4 py-2.5 rounded-full bg-studio-card border border-white/15 text-xs font-bold text-white hover:border-coral transition-colors cursor-pointer">
                 <span class="w-2 h-2 rounded-full bg-coral"></span>
                 <span>Preview Local Turntable MP4s</span>
               </button>
@@ -510,11 +510,11 @@
                   <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-bold uppercase tracking-widest text-white">
                     <span aria-hidden="true">← Drag / Scrub →</span>
                   </span>
-                  <div class="flex items-center gap-2">
-                    <span id="turntable-mode-badge" class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                  <div class="hidden items-center gap-2" aria-hidden="true">
+                    <span id="turntable-mode-badge" class="hidden px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                       360° Ready
                     </span>
-                    <span id="turntable-angle-badge" class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-xs font-bold text-coral">
+                    <span id="turntable-angle-badge" class="hidden px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-xs font-bold text-coral">
                       0 / 240
                     </span>
                   </div>
@@ -548,10 +548,10 @@
 
                 <div class="flex flex-col sm:flex-row items-center gap-3.5 pt-1 border-t border-white/10">
                   <div class="w-full flex items-center gap-3">
-                    <span id="turntable-min-label" class="text-[11px] font-bold text-white/55">0</span>
-                    <input id="turntable-slider" type="range" min="0" max="240" value="0" aria-label="Scrub platter frames"
+                    <span id="turntable-min-label" class="hidden text-[11px] font-bold text-white/55">0</span>
+                    <input id="turntable-slider" type="range" min="0" max="240" value="0" aria-label="Rotate platter"
                            class="brand-slider bg-white/20 w-full" />
-                    <span id="turntable-max-label" class="text-[11px] font-bold text-white/55">240</span>
+                    <span id="turntable-max-label" class="hidden text-[11px] font-bold text-white/55">240</span>
                   </div>
 
                   <button id="turntable-autospin-btn" type="button"
@@ -623,13 +623,13 @@
             <div class="lg:col-span-5 space-y-5">
               <div class="space-y-2">
                 <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
-                  Catering Builder · Hub Sync Ready
+                  Catering Builder · Instant Estimate
                 </span>
                 <h2 class="font-bold text-2xl sm:text-4xl text-white leading-tight">
                   Taco Bar &amp; Catering Estimator
                 </h2>
                 <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
-                  Slide your guest count for instant recommendations—then adjust any item quantity on the right to fit your group. Rates sync from <code class="font-mono text-coral">assets/catering-matrix.json</code>.
+                  Slide your guest count for instant recommendations—then adjust any item quantity on the right to fit your group.
                 </p>
               </div>
 
@@ -899,7 +899,7 @@
                 House-Made Proteins &amp; Fillings
               </h2>
               <p class="text-xs sm:text-sm text-navy/70 max-w-2xl">
-                Our own slow-simmered taco fillings and chorizo—packed in-house so you can make Sombreros street tacos at home in minutes. Images load from <code class="font-mono text-coral">assets/proteins/</code>.
+                Our own slow-simmered taco fillings and chorizo—packed in-house so you can make Sombreros street tacos at home in minutes.
               </p>
             </div>
 
@@ -923,7 +923,7 @@
               </h2>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2.5">
+            <div class="hidden flex-wrap items-center gap-2.5" aria-hidden="true">
               <button id="toggle-salsa-loader" type="button"
                       class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-navy/15 text-xs font-bold text-navy hover:border-coral hover:text-coral transition-colors cursor-pointer">
                 <span class="w-2 h-2 rounded-full bg-coral"></span>
@@ -1006,7 +1006,7 @@
                   <span class="bg-coral text-white text-[7px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-xs">SOMBREROS</span>
                   <span class="text-[#F27D72] font-bold text-xs leading-tight mt-1.5">ROJA PICOSA</span>
                 </div>
-                <img id="salsa-img-1" src/assets/salsas/roja-picosa.jpg" alt="Sombreros Roja Picosa Salsa"
+                <img id="salsa-img-1" src="assets/salsas/roja-picosa.jpg" alt="Sombreros Roja Picosa Salsa"
                      data-fallbacks="assets/salsas/roja-picosa.jpg,assets/salsas/roja-picosa.jpeg,assets/salsas/roja-picosa.webp"
                      onerror="(function(el){const f=(el.dataset.fallbacks||'').split(',').filter(Boolean);if(f.length){el.dataset.fallbacks=f.slice(1).join(',');el.src=f[0];}else{el.style.display='none';}})(this)"
                      class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
@@ -1199,11 +1199,11 @@
                 Live POS Stock & Price Directory
               </h2>
               <p class="text-xs sm:text-sm text-navy/75">
-                Search real-time aisle prices and stock availability across our grocery catalog—synced from <code class="font-mono text-coral">assets/pos-inventory.json</code> without needing a photo for every item.
+                Search aisle prices and product availability across our imported Mexican grocery catalog.
               </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2.5">
+            <div class="hidden flex-wrap items-center gap-2.5" aria-hidden="true">
               <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-cream border border-navy/15 text-xs font-bold text-navy hover:border-coral hover:text-coral transition-colors">
                 <span class="w-2 h-2 rounded-full bg-coral"></span>
                 <span id="pos-feed-status">Load POS JSON / CSV Preview</span>
