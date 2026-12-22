@@ -5130,6 +5130,19 @@
           if (depositEl) depositEl.textContent = `$${deposit.toFixed(2)} CAD`;
         }
 
+        let activeFlavorToastKey = "";
+        let activeFlavorToastTimer = null;
+
+        function flashFlavorRemaining(stateKey, flavorKey) {
+          activeFlavorToastKey = `${stateKey}:${flavorKey}`;
+          if (activeFlavorToastTimer) clearTimeout(activeFlavorToastTimer);
+          activeFlavorToastTimer = setTimeout(() => {
+            const el = document.querySelector(`[data-cp-toast="${activeFlavorToastKey}"]`);
+            if (el) el.classList.add("opacity-0");
+            activeFlavorToastKey = "";
+          }, 1500);
+        }
+
         function renderFlavorSplitter(wrapEl, gridEl, statusEl, flavors, stateKey, targetTotal, step, unitWord) {
           if (!wrapEl || !gridEl || !portalQuote) return;
           if (targetTotal <= 0) {
@@ -5139,8 +5152,8 @@
           wrapEl.classList.remove("hidden");
           const map = portalQuote[stateKey] || (portalQuote[stateKey] = {});
           const allocated = flavors.reduce((s, f) => s + Math.max(0, Number(map[f.key] || 0)), 0);
+          const diff = targetTotal - allocated;
           if (statusEl) {
-            const diff = targetTotal - allocated;
             if (diff === 0) {
               statusEl.textContent = `✓ All ${targetTotal} ${unitWord} assigned`;
               statusEl.className = "text-[11px] font-bold text-emerald-700";
@@ -5152,10 +5165,21 @@
               statusEl.className = "text-[11px] font-bold text-amber-700";
             }
           }
+          const toastText = diff === 0 ? `✓ All assigned!` : (diff > 0 ? `${diff} left` : `${Math.abs(diff)} over`);
+          const toastColor = diff === 0
+            ? "bg-emerald-600 text-white"
+            : (diff > 0 ? "bg-navy text-white" : "bg-amber-600 text-white");
+
           gridEl.innerHTML = flavors.map((f) => {
             const val = Math.max(0, Number(map[f.key] || 0));
+            const toastKey = `${stateKey}:${f.key}`;
+            const showToast = activeFlavorToastKey === toastKey;
+            const toastHtml = showToast
+              ? `<span data-cp-toast="${toastKey}" class="pointer-events-none absolute -top-2.5 right-3 z-10 px-2 py-0.5 rounded-full text-[10px] font-bold shadow-md transition-opacity duration-300 ${toastColor}">${toastText}</span>`
+              : "";
             return `
-              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cream border border-navy/10">
+              <div class="relative flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cream border border-navy/10">
+                ${toastHtml}
                 <span class="text-xs font-bold text-navy truncate">${f.label}</span>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button type="button" data-cp-flav-dec="${stateKey}:${f.key}:${step}" class="w-6 h-6 rounded-full bg-white border border-navy/15 text-navy font-bold text-xs hover:border-coral cursor-pointer">−</button>
@@ -5170,6 +5194,7 @@
             btn.addEventListener("click", () => {
               const [sk, fk, st] = btn.getAttribute("data-cp-flav-dec").split(":");
               portalQuote[sk][fk] = Math.max(0, Number(portalQuote[sk][fk] || 0) - Number(st));
+              flashFlavorRemaining(sk, fk);
               renderAllFlavorSplitters();
             });
           });
@@ -5177,6 +5202,7 @@
             btn.addEventListener("click", () => {
               const [sk, fk, st] = btn.getAttribute("data-cp-flav-inc").split(":");
               portalQuote[sk][fk] = Math.max(0, Number(portalQuote[sk][fk] || 0) + Number(st));
+              flashFlavorRemaining(sk, fk);
               renderAllFlavorSplitters();
             });
           });
@@ -5184,6 +5210,7 @@
             inp.addEventListener("change", () => {
               const [sk, fk] = inp.getAttribute("data-cp-flav-inp").split(":");
               portalQuote[sk][fk] = Math.max(0, parseInt(inp.value, 10) || 0);
+              flashFlavorRemaining(sk, fk);
               renderAllFlavorSplitters();
             });
           });
@@ -5192,8 +5219,9 @@
         function renderAllFlavorSplitters() {
           if (!portalQuote) return;
           const q = portalQuote.quantities || {};
-          renderFlavorSplitter(tacoSplitWrap, tacoSplitGrid, tacoSplitStatus, TACO_FLAVORS, "tacoFlavors", Number(q.tacos || 0), 1, "tacos");
-          renderFlavorSplitter(tamaleSplitWrap, tamaleSplitGrid, tamaleSplitStatus, TAMALE_FLAVORS, "tamaleFlavors", Number(q.tamales || 0), 1, "tamales");
+          // Outer −/+ jump by 5 for Tacos & Tamales (coarse); inner number box up/down arrows step by 1 (fine)!
+          renderFlavorSplitter(tacoSplitWrap, tacoSplitGrid, tacoSplitStatus, TACO_FLAVORS, "tacoFlavors", Number(q.tacos || 0), 5, "tacos");
+          renderFlavorSplitter(tamaleSplitWrap, tamaleSplitGrid, tamaleSplitStatus, TAMALE_FLAVORS, "tamaleFlavors", Number(q.tamales || 0), 5, "tamales");
           renderFlavorSplitter(salsaSplitWrap, salsaSplitGrid, salsaSplitStatus, SALSA_FLAVORS, "salsaFlavors", Number(q.salsaJars || 0), 1, "jars");
         }
 
@@ -5730,28 +5758,42 @@
           </div>
         </div>
 
-        <!-- 4. Live Summary & Deposit Info -->
-        <div class="rounded-2xl bg-navy text-white p-5 space-y-2">
-          <div class="flex justify-between text-xs text-white/75"><span>Subtotal</span><span id="cp-subtotal">$0.00</span></div>
-          <div id="cp-discount-row" class="hidden flex justify-between text-xs text-emerald-300 font-bold"><span>Volume Discount</span><span id="cp-discount">-$0.00</span></div>
-          <div class="flex justify-between text-xs text-white/75"><span>GST (5%)</span><span id="cp-gst">$0.00</span></div>
-          <div class="flex justify-between text-base font-bold pt-2 border-t border-white/15"><span>Estimated Total</span><span id="cp-total" class="text-coral">$0.00 CAD</span></div>
-          <div class="flex justify-between text-xs font-bold text-emerald-300"><span>50% Confirmation Deposit</span><span id="cp-deposit">$0.00 CAD</span></div>
-          <p class="text-[11px] text-white/65 pt-2 border-t border-white/10 leading-relaxed">
+        <!-- 4. Payment & Next Steps Note -->
+        <div class="rounded-2xl bg-cream border border-navy/10 p-4 text-xs text-navy/80 leading-relaxed">
+          <p class="font-bold text-navy mb-0.5">Payment &amp; Confirmation</p>
+          <p>
             No online payment needed here — once we review your details and confirm availability, you can send the 50% deposit via <strong>Interac e-Transfer</strong> or pay in-store at <strong>1151 Homer St</strong>.
           </p>
         </div>
 
-        <button id="cp-save-btn" type="button"
-                class="w-full px-6 py-4 rounded-full bg-coral text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-coral-dark transition-colors shadow-lg shadow-coral/25 cursor-pointer">
-          Save Changes &amp; Update Quote →
-        </button>
-        <p id="cp-save-status" class="hidden"></p>
-
         <!-- 5. Revision History -->
-        <div class="space-y-2 pt-2 border-t border-navy/10">
+        <div class="space-y-2 pt-2 border-t border-navy/10 pb-2">
           <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-navy/60">Change History</h3>
           <div id="cp-history-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Sticky Live Total & Save Bar (Always Visible While Scrolling) -->
+        <div class="sticky bottom-0 z-20 -mx-5 sm:-mx-7 -mb-5 sm:-mb-7 bg-navy text-white px-5 sm:px-7 py-3.5 border-t border-white/15 shadow-[0_-10px_28px_rgba(11,27,50,0.28)] space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-white/65">Estimated Total</span>
+                <span id="cp-total" class="text-lg sm:text-xl font-bold text-coral">$0.00 CAD</span>
+                <span class="text-[11px] font-bold text-emerald-300">· 50% Deposit: <span id="cp-deposit">$0.00 CAD</span></span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-white/65">
+                <span>Subtotal: <span id="cp-subtotal">$0.00</span></span>
+                <span id="cp-discount-row" class="hidden text-emerald-300 font-bold">· Discount: <span id="cp-discount">-$0.00</span></span>
+                <span>· GST (5%): <span id="cp-gst">$0.00</span></span>
+              </div>
+            </div>
+
+            <button id="cp-save-btn" type="button"
+                    class="w-full sm:w-auto shrink-0 px-6 py-3 rounded-full bg-coral text-white font-bold text-xs uppercase tracking-wider hover:bg-coral-dark transition-colors shadow-lg shadow-coral/25 cursor-pointer whitespace-nowrap">
+              Save Changes →
+            </button>
+          </div>
+          <p id="cp-save-status" class="hidden"></p>
         </div>
       </div>
     </div>
