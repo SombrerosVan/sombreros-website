@@ -651,6 +651,13 @@
                 <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
                   Slide your guest count for instant recommendations—then adjust any item quantity on the right to fit your group.
                 </p>
+                <div class="pt-1">
+                  <button id="open-catering-portal-btn" type="button"
+                          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-white/90 hover:text-white transition-colors cursor-pointer">
+                    <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                    <span>Already have a quote? Customize or Edit →</span>
+                  </button>
+                </div>
               </div>
 
               <div class="pt-1 space-y-2">
@@ -3751,6 +3758,8 @@
           };
 
           let sentOk = false;
+          let createdQuoteId = "";
+          let createdPortalToken = "";
           let errMsg = "Could not send your catering request right now — please check your connection and try again, or call (604) 879-3089.";
           if (SITE_CONFIG.cateringHubWebhookUrl) {
             try {
@@ -3762,6 +3771,8 @@
               const data = await resp.json().catch(() => null);
               if (resp.ok && (!data || data.ok !== false)) {
                 sentOk = true;
+                createdQuoteId = (data && data.quoteId) || "";
+                createdPortalToken = (data && data.portalToken) || "";
               } else if (data && data.error) {
                 errMsg = data.error;
               }
@@ -3783,7 +3794,22 @@
           if (cateringSubmitStatus) {
             cateringSubmitStatus.classList.remove("hidden", "text-rose-300");
             cateringSubmitStatus.classList.add("text-emerald-300");
-            cateringSubmitStatus.textContent = `Catering request logged for ${quoteObj.guests} guests ($${Number(quoteObj.total || 0).toFixed(2)} incl. GST). We’ll follow up shortly!`;
+            if (createdQuoteId && createdPortalToken) {
+              cateringSubmitStatus.innerHTML = `
+                <div class="space-y-2.5">
+                  <p>Catering request logged (${createdQuoteId}) for ${quoteObj.guests} guests ($${Number(quoteObj.total || 0).toFixed(2)} incl. GST). We’ve emailed your private quote link too!</p>
+                  <button type="button" id="catering-open-new-portal-btn"
+                          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-coral hover:bg-coral-dark text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                    <span>Customize Flavors, Setup &amp; Timing →</span>
+                  </button>
+                </div>`;
+              const quickOpen = document.getElementById("catering-open-new-portal-btn");
+              if (quickOpen && typeof window.openSombrerosCateringPortal === "function") {
+                quickOpen.addEventListener("click", () => window.openSombrerosCateringPortal(createdQuoteId, createdPortalToken));
+              }
+            } else {
+              cateringSubmitStatus.textContent = `Catering request logged for ${quoteObj.guests} guests ($${Number(quoteObj.total || 0).toFixed(2)} incl. GST). We’ll follow up shortly!`;
+            }
           }
 
           setTimeout(() => {
@@ -4948,6 +4974,472 @@
       }
 
       // =======================================================================
+      // 5D. PRIVATE CUSTOMER CATERING QUOTE PORTAL (#quote=CAT-...&t=...)
+      // =======================================================================
+      (function initCateringQuotePortal() {
+        const modal = document.getElementById("catering-portal-modal");
+        const openBtn = document.getElementById("open-catering-portal-btn");
+        const closeBtn = document.getElementById("cp-close-btn");
+        const loginView = document.getElementById("cp-login-view");
+        const editorView = document.getElementById("cp-editor-view");
+        const loginForm = document.getElementById("cp-login-form");
+        const loginIdInp = document.getElementById("cp-login-id");
+        const loginContactInp = document.getElementById("cp-login-contact");
+        const loginErrEl = document.getElementById("cp-login-err");
+        const loginSubmitBtn = document.getElementById("cp-login-submit");
+
+        const quoteIdBadge = document.getElementById("cp-quote-id-badge");
+        const statusBadge = document.getElementById("cp-status-badge");
+        const guestsValEl = document.getElementById("cp-guests-val");
+        const guestsMinus = document.getElementById("cp-guests-minus");
+        const guestsPlus = document.getElementById("cp-guests-plus");
+        const itemsListEl = document.getElementById("cp-items-list");
+        const tacoSplitWrap = document.getElementById("cp-taco-split-wrap");
+        const tacoSplitGrid = document.getElementById("cp-taco-split-grid");
+        const tacoSplitStatus = document.getElementById("cp-taco-split-status");
+        const tamaleSplitWrap = document.getElementById("cp-tamale-split-wrap");
+        const tamaleSplitGrid = document.getElementById("cp-tamale-split-grid");
+        const tamaleSplitStatus = document.getElementById("cp-tamale-split-status");
+        const salsaSplitWrap = document.getElementById("cp-salsa-split-wrap");
+        const salsaSplitGrid = document.getElementById("cp-salsa-split-grid");
+        const salsaSplitStatus = document.getElementById("cp-salsa-split-status");
+
+        const setupStyleSel = document.getElementById("cp-service-style");
+        const eventDateInp = document.getElementById("cp-event-date");
+        const guestsArrivalInp = document.getElementById("cp-guests-arrival");
+        const serviceTimeInp = document.getElementById("cp-service-time");
+        const deliveryBlock = document.getElementById("cp-delivery-fields");
+        const addressInp = document.getElementById("cp-address");
+        const outletsSel = document.getElementById("cp-outlets");
+        const helperChk = document.getElementById("cp-need-helper");
+        const notesInp = document.getElementById("cp-notes");
+
+        const subtotalEl = document.getElementById("cp-subtotal");
+        const discountRow = document.getElementById("cp-discount-row");
+        const discountEl = document.getElementById("cp-discount");
+        const gstEl = document.getElementById("cp-gst");
+        const totalEl = document.getElementById("cp-total");
+        const depositEl = document.getElementById("cp-deposit");
+        const historyListEl = document.getElementById("cp-history-list");
+        const saveBtn = document.getElementById("cp-save-btn");
+        const saveStatusEl = document.getElementById("cp-save-status");
+        const switchQuoteBtn = document.getElementById("cp-switch-quote-btn");
+
+        if (!modal || !loginView || !editorView) return;
+
+        let portalAuth = { quoteId: "", token: "", contact: "" };
+        let portalQuote = null;
+        let portalHistory = [];
+        let portalMatrix = null;
+
+        const TACO_FLAVORS = [
+          { key: "carnitas", label: "Carnitas (Pork)" },
+          { key: "chickenTinga", label: "Chicken Tinga" },
+          { key: "birria", label: "Beef Birria" },
+          { key: "beefTinga", label: "Beef Tinga" },
+          { key: "cochinita", label: "Pork Cochinita" },
+          { key: "rajas", label: "Rajas Champiñones (V)" },
+          { key: "chickenPlain", label: "Chicken Plain" }
+        ];
+        const TAMALE_FLAVORS = [
+          { key: "roja", label: "Roja (Beef / Pork)" },
+          { key: "verde", label: "Verde (Chicken)" },
+          { key: "rajas", label: "Rajas & Cheese (V)" }
+        ];
+        const SALSA_FLAVORS = [
+          { key: "verdeCruda", label: "Verde Cruda (Mild)" },
+          { key: "verdeClassica", label: "Verde Classica (Med)" },
+          { key: "salsaTatemada", label: "Salsa Tatemada (Hot)" },
+          { key: "rojaPicosa", label: "Roja Picosa (Extra Hot)" }
+        ];
+
+        function openModal() {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+          document.body.style.overflow = "hidden";
+        }
+        function closeModal() {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          document.body.style.overflow = "";
+        }
+
+        function showLogin(prefillId) {
+          loginView.classList.remove("hidden");
+          editorView.classList.add("hidden");
+          if (prefillId && loginIdInp) loginIdInp.value = prefillId;
+          if (loginErrEl) loginErrEl.classList.add("hidden");
+        }
+
+        function getCatalogItems() {
+          const mat = portalMatrix || activeCateringMatrix || SITE_CONFIG.cateringMatrix;
+          const items = Array.isArray(mat.items) ? mat.items.slice() : [];
+          items.push({
+            id: "salsaJars",
+            label: `House Salsa Jars (${mat.salsaJarSize || "500ml"})`,
+            unitLabel: "jars",
+            step: 1,
+            unitPrice: Number(mat.salsaJarPrice || 14.99)
+          });
+          return items;
+        }
+
+        function calcPortalTotals() {
+          const mat = portalMatrix || activeCateringMatrix || SITE_CONFIG.cateringMatrix;
+          const items = getCatalogItems();
+          const qMap = (portalQuote && portalQuote.quantities) || {};
+          let gross = 0;
+          items.forEach((it) => {
+            const qty = Math.max(0, Number(qMap[it.id] || 0));
+            if (it.id === "tamales" && Number(it.dozenPrice || 0) > 0) {
+              gross += (qty / 12) * Number(it.dozenPrice);
+            } else {
+              gross += qty * Number(it.unitPrice || 0);
+            }
+          });
+          const guests = Number((portalQuote && portalQuote.guests) || 30);
+          const tiers = Array.isArray(mat.volumeDiscounts) ? mat.volumeDiscounts : [];
+          let discRate = 0;
+          tiers.forEach((t) => {
+            if (guests >= Number(t.minGuests || 9999) && Number(t.rate || 0) > discRate) {
+              discRate = Number(t.rate || 0);
+            }
+          });
+          const discAmt = gross * discRate;
+          const subtotal = gross - discAmt;
+          const gst = subtotal * Number(mat.gstRate || 0.05);
+          const total = subtotal + gst;
+          const deposit = total * Number(mat.depositRate || 0.5);
+
+          if (portalQuote) {
+            portalQuote.subtotal = Number(subtotal.toFixed(2));
+            portalQuote.gst = Number(gst.toFixed(2));
+            portalQuote.total = Number(total.toFixed(2));
+            portalQuote.deposit = Number(deposit.toFixed(2));
+          }
+          if (subtotalEl) subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+          if (discountRow && discountEl) {
+            discountRow.classList.toggle("hidden", discAmt <= 0);
+            discountEl.textContent = `-$${discAmt.toFixed(2)} (${Math.round(discRate * 100)}%)`;
+          }
+          if (gstEl) gstEl.textContent = `$${gst.toFixed(2)}`;
+          if (totalEl) totalEl.textContent = `$${total.toFixed(2)} CAD`;
+          if (depositEl) depositEl.textContent = `$${deposit.toFixed(2)} CAD`;
+        }
+
+        function renderFlavorSplitter(wrapEl, gridEl, statusEl, flavors, stateKey, targetTotal, step, unitWord) {
+          if (!wrapEl || !gridEl || !portalQuote) return;
+          if (targetTotal <= 0) {
+            wrapEl.classList.add("hidden");
+            return;
+          }
+          wrapEl.classList.remove("hidden");
+          const map = portalQuote[stateKey] || (portalQuote[stateKey] = {});
+          const allocated = flavors.reduce((s, f) => s + Math.max(0, Number(map[f.key] || 0)), 0);
+          if (statusEl) {
+            const diff = targetTotal - allocated;
+            if (diff === 0) {
+              statusEl.textContent = `✓ All ${targetTotal} ${unitWord} assigned`;
+              statusEl.className = "text-[11px] font-bold text-emerald-700";
+            } else if (diff > 0) {
+              statusEl.textContent = `${allocated} / ${targetTotal} ${unitWord} assigned (${diff} remaining)`;
+              statusEl.className = "text-[11px] font-bold text-coral";
+            } else {
+              statusEl.textContent = `${allocated} / ${targetTotal} ${unitWord} (${Math.abs(diff)} over total)`;
+              statusEl.className = "text-[11px] font-bold text-amber-700";
+            }
+          }
+          gridEl.innerHTML = flavors.map((f) => {
+            const val = Math.max(0, Number(map[f.key] || 0));
+            return `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cream border border-navy/10">
+                <span class="text-xs font-bold text-navy truncate">${f.label}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-cp-flav-dec="${stateKey}:${f.key}:${step}" class="w-6 h-6 rounded-full bg-white border border-navy/15 text-navy font-bold text-xs hover:border-coral cursor-pointer">−</button>
+                  <span class="w-7 text-center text-xs font-bold text-navy">${val}</span>
+                  <button type="button" data-cp-flav-inc="${stateKey}:${f.key}:${step}" class="w-6 h-6 rounded-full bg-white border border-navy/15 text-navy font-bold text-xs hover:border-coral cursor-pointer">+</button>
+                </div>
+              </div>`;
+          }).join("");
+
+          gridEl.querySelectorAll("[data-cp-flav-dec]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const [sk, fk, st] = btn.getAttribute("data-cp-flav-dec").split(":");
+              portalQuote[sk][fk] = Math.max(0, Number(portalQuote[sk][fk] || 0) - Number(st));
+              renderAllFlavorSplitters();
+            });
+          });
+          gridEl.querySelectorAll("[data-cp-flav-inc]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const [sk, fk, st] = btn.getAttribute("data-cp-flav-inc").split(":");
+              portalQuote[sk][fk] = Math.max(0, Number(portalQuote[sk][fk] || 0) + Number(st));
+              renderAllFlavorSplitters();
+            });
+          });
+        }
+
+        function renderAllFlavorSplitters() {
+          if (!portalQuote) return;
+          const q = portalQuote.quantities || {};
+          renderFlavorSplitter(tacoSplitWrap, tacoSplitGrid, tacoSplitStatus, TACO_FLAVORS, "tacoFlavors", Number(q.tacos || 0), 5, "tacos");
+          renderFlavorSplitter(tamaleSplitWrap, tamaleSplitGrid, tamaleSplitStatus, TAMALE_FLAVORS, "tamaleFlavors", Number(q.tamales || 0), 6, "tamales");
+          renderFlavorSplitter(salsaSplitWrap, salsaSplitGrid, salsaSplitStatus, SALSA_FLAVORS, "salsaFlavors", Number(q.salsaJars || 0), 1, "jars");
+        }
+
+        function renderPortalItems() {
+          if (!itemsListEl || !portalQuote) return;
+          const items = getCatalogItems();
+          const qMap = portalQuote.quantities || (portalQuote.quantities = {});
+          const origMap = portalQuote.originalQuantities || {};
+
+          itemsListEl.innerHTML = items.map((it) => {
+            const qty = Math.max(0, Number(qMap[it.id] || 0));
+            const origQty = Math.max(0, Number(origMap[it.id] || 0));
+            const step = Number(it.step || 1);
+            const lineTotal = (it.id === "tamales" && Number(it.dozenPrice || 0) > 0)
+              ? ((qty / 12) * Number(it.dozenPrice))
+              : (qty * Number(it.unitPrice || 0));
+            const changedBadge = (origQty !== qty)
+              ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Was: ${origQty}</span>`
+              : "";
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl border ${qty > 0 ? "bg-white border-navy/12" : "bg-cream/50 border-navy/8 opacity-75"}">
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs sm:text-sm font-bold text-navy">${it.label}${changedBadge}</p>
+                  <p class="text-[11px] text-navy/60">$${Number(it.unitPrice || 0).toFixed(2)}/${it.unitLabel === "jars" ? "jar" : "ea"}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-cp-item-dec="${it.id}:${step}" class="w-7 h-7 rounded-full bg-cream border border-navy/15 text-navy font-bold text-sm hover:border-coral cursor-pointer">−</button>
+                  <span class="w-10 text-center text-sm font-bold text-navy">${qty}</span>
+                  <button type="button" data-cp-item-inc="${it.id}:${step}" class="w-7 h-7 rounded-full bg-cream border border-navy/15 text-navy font-bold text-sm hover:border-coral cursor-pointer">+</button>
+                  <span class="w-20 text-right text-xs sm:text-sm font-bold text-coral">$${lineTotal.toFixed(2)}</span>
+                </div>
+              </div>`;
+          }).join("");
+
+          itemsListEl.querySelectorAll("[data-cp-item-dec]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const [id, st] = btn.getAttribute("data-cp-item-dec").split(":");
+              portalQuote.quantities[id] = Math.max(0, Number(portalQuote.quantities[id] || 0) - Number(st));
+              renderPortalItems();
+              renderAllFlavorSplitters();
+              calcPortalTotals();
+            });
+          });
+          itemsListEl.querySelectorAll("[data-cp-item-inc]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const [id, st] = btn.getAttribute("data-cp-item-inc").split(":");
+              portalQuote.quantities[id] = Math.max(0, Number(portalQuote.quantities[id] || 0) + Number(st));
+              renderPortalItems();
+              renderAllFlavorSplitters();
+              calcPortalTotals();
+            });
+          });
+        }
+
+        function renderPortalHistory() {
+          if (!historyListEl) return;
+          if (!portalHistory.length) {
+            historyListEl.innerHTML = `<p class="text-xs text-navy/55">No edits recorded yet.</p>`;
+            return;
+          }
+          historyListEl.innerHTML = portalHistory.map((h) => `
+            <div class="p-3 rounded-xl bg-cream border border-navy/10 space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-bold text-navy/60">
+                <span>${String(h.by || "Customer")}</span>
+                <span>${String(h.at || "")}</span>
+              </div>
+              <ul class="text-xs text-navy space-y-0.5 list-disc list-inside">
+                ${(Array.isArray(h.changes) ? h.changes : []).map((c) => `<li>${String(c)}</li>`).join("")}
+              </ul>
+            </div>`).join("");
+        }
+
+        function syncDeliveryVisibility() {
+          if (!deliveryBlock || !setupStyleSel) return;
+          deliveryBlock.classList.toggle("hidden", setupStyleSel.value === "pickup");
+        }
+
+        function populatePortalEditor() {
+          if (!portalQuote) return;
+          loginView.classList.add("hidden");
+          editorView.classList.remove("hidden");
+          if (quoteIdBadge) quoteIdBadge.textContent = portalQuote.quoteId || portalAuth.quoteId;
+          if (statusBadge) statusBadge.textContent = portalQuote.status || "Draft / Refining";
+          if (guestsValEl) guestsValEl.textContent = String(portalQuote.guests || 30);
+          if (setupStyleSel) setupStyleSel.value = portalQuote.serviceStyle || "pickup";
+          if (eventDateInp) eventDateInp.value = portalQuote.eventDate || "";
+          if (guestsArrivalInp) guestsArrivalInp.value = portalQuote.guestsArrivalTime || "";
+          if (serviceTimeInp) serviceTimeInp.value = portalQuote.serviceTime || "";
+          if (addressInp) addressInp.value = portalQuote.deliveryAddress || "";
+          if (outletsSel) outletsSel.value = portalQuote.hasTwoOutlets || "";
+          if (helperChk) helperChk.checked = Boolean(portalQuote.needHelper);
+          if (notesInp) notesInp.value = portalQuote.notes || "";
+          if (saveStatusEl) saveStatusEl.classList.add("hidden");
+          syncDeliveryVisibility();
+          renderPortalItems();
+          renderAllFlavorSplitters();
+          calcPortalTotals();
+          renderPortalHistory();
+        }
+
+        async function loadPortalQuote(quoteId, token, contact) {
+          const url = SITE_CONFIG.cateringHubWebhookUrl;
+          if (!url) return false;
+          if (loginErrEl) loginErrEl.classList.add("hidden");
+          if (loginSubmitBtn) { loginSubmitBtn.disabled = true; loginSubmitBtn.textContent = "Opening Quote…"; }
+          try {
+            const resp = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ action: "getCateringPortalQuote", quoteId, token, contact })
+            });
+            const data = await resp.json().catch(() => null);
+            if (loginSubmitBtn) { loginSubmitBtn.disabled = false; loginSubmitBtn.textContent = "Open My Quote →"; }
+            if (!data || !data.ok) {
+              showLogin(quoteId);
+              if (loginErrEl) {
+                loginErrEl.textContent = (data && data.error) || "Could not open that quote. Please double-check your Quote Ref and email or phone.";
+                loginErrEl.classList.remove("hidden");
+              }
+              return false;
+            }
+            portalAuth = { quoteId: data.quoteId || quoteId, token: data.token || token || "", contact: contact || "" };
+            portalQuote = data.quote || {};
+            portalHistory = Array.isArray(data.history) ? data.history : [];
+            if (data.matrix && Array.isArray(data.matrix.items)) portalMatrix = data.matrix;
+            populatePortalEditor();
+            return true;
+          } catch (err) {
+            if (loginSubmitBtn) { loginSubmitBtn.disabled = false; loginSubmitBtn.textContent = "Open My Quote →"; }
+            showLogin(quoteId);
+            if (loginErrEl) {
+              loginErrEl.textContent = "Network error loading your quote. Please try again.";
+              loginErrEl.classList.remove("hidden");
+            }
+            return false;
+          }
+        }
+
+        window.openSombrerosCateringPortal = function (quoteId, token) {
+          openModal();
+          if (quoteId && token) {
+            loadPortalQuote(quoteId, token, "");
+          } else {
+            showLogin(quoteId || "");
+          }
+        };
+
+        if (openBtn) openBtn.addEventListener("click", () => window.openSombrerosCateringPortal("", ""));
+        if (closeBtn) closeBtn.addEventListener("click", closeModal);
+        if (switchQuoteBtn) switchQuoteBtn.addEventListener("click", () => showLogin(""));
+        if (setupStyleSel) setupStyleSel.addEventListener("change", syncDeliveryVisibility);
+        if (guestsMinus) {
+          guestsMinus.addEventListener("click", () => {
+            if (!portalQuote) return;
+            portalQuote.guests = Math.max(10, Number(portalQuote.guests || 30) - 5);
+            if (guestsValEl) guestsValEl.textContent = String(portalQuote.guests);
+            calcPortalTotals();
+          });
+        }
+        if (guestsPlus) {
+          guestsPlus.addEventListener("click", () => {
+            if (!portalQuote) return;
+            portalQuote.guests = Math.min(300, Number(portalQuote.guests || 30) + 5);
+            if (guestsValEl) guestsValEl.textContent = String(portalQuote.guests);
+            calcPortalTotals();
+          });
+        }
+
+        if (loginForm) {
+          loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const qId = (loginIdInp && loginIdInp.value || "").trim();
+            const ct = (loginContactInp && loginContactInp.value || "").trim();
+            if (!qId || !ct) return;
+            await loadPortalQuote(qId, "", ct);
+          });
+        }
+
+        if (saveBtn) {
+          saveBtn.addEventListener("click", async () => {
+            if (!portalQuote || saveBtn.disabled) return;
+            portalQuote.serviceStyle = setupStyleSel ? setupStyleSel.value : "pickup";
+            portalQuote.eventDate = eventDateInp ? eventDateInp.value.trim() : "";
+            portalQuote.guestsArrivalTime = guestsArrivalInp ? guestsArrivalInp.value.trim() : "";
+            portalQuote.serviceTime = serviceTimeInp ? serviceTimeInp.value.trim() : "";
+            portalQuote.deliveryAddress = addressInp ? addressInp.value.trim() : "";
+            portalQuote.hasTwoOutlets = outletsSel ? outletsSel.value : "";
+            portalQuote.needHelper = helperChk ? Boolean(helperChk.checked) : false;
+            portalQuote.notes = notesInp ? notesInp.value.trim() : "";
+            calcPortalTotals();
+
+            const origTxt = saveBtn.textContent;
+            saveBtn.disabled = true;
+            saveBtn.classList.add("opacity-80", "cursor-wait");
+            saveBtn.textContent = "Saving Changes…";
+
+            try {
+              const resp = await fetch(SITE_CONFIG.cateringHubWebhookUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({
+                  action: "updateCateringPortalQuote",
+                  quoteId: portalAuth.quoteId,
+                  token: portalAuth.token,
+                  contact: portalAuth.contact,
+                  quote: portalQuote
+                })
+              });
+              const data = await resp.json().catch(() => null);
+              if (!resp.ok || !data || !data.ok) {
+                throw new Error((data && data.error) || "Could not save changes.");
+              }
+              portalQuote = data.quote || portalQuote;
+              portalHistory = Array.isArray(data.history) ? data.history : portalHistory;
+              renderPortalItems();
+              renderPortalHistory();
+              saveBtn.classList.remove("opacity-80", "cursor-wait", "bg-coral", "hover:bg-coral-dark");
+              saveBtn.classList.add("bg-emerald-600");
+              saveBtn.textContent = "✓ Changes Saved & Sent to Sombreros!";
+              if (saveStatusEl) {
+                saveStatusEl.className = "text-xs font-bold text-emerald-700 text-center bg-emerald-50 border border-emerald-200 rounded-xl p-2.5";
+                saveStatusEl.textContent = "Your quote has been updated and our team has been notified!";
+                saveStatusEl.classList.remove("hidden");
+              }
+              setTimeout(() => {
+                saveBtn.disabled = false;
+                saveBtn.classList.remove("bg-emerald-600");
+                saveBtn.classList.add("bg-coral", "hover:bg-coral-dark");
+                saveBtn.textContent = origTxt;
+              }, 4000);
+            } catch (err) {
+              saveBtn.disabled = false;
+              saveBtn.classList.remove("opacity-80", "cursor-wait");
+              saveBtn.textContent = origTxt;
+              if (saveStatusEl) {
+                saveStatusEl.className = "text-xs font-bold text-rose-700 text-center bg-rose-50 border border-rose-200 rounded-xl p-2.5";
+                saveStatusEl.textContent = err.message || "Could not save right now — please try again.";
+                saveStatusEl.classList.remove("hidden");
+              }
+            }
+          });
+        }
+
+        // Auto-open Private Quote Portal if visitor clicked their email link (#quote=CAT-...&t=...)
+        function checkHashForQuote() {
+          const h = String(window.location.hash || "");
+          if (!h.startsWith("#quote=")) return;
+          const params = new URLSearchParams(h.slice(1));
+          const qId = params.get("quote") || "";
+          const tok = params.get("t") || "";
+          if (qId) window.openSombrerosCateringPortal(qId, tok);
+        }
+        checkHashForQuote();
+        window.addEventListener("hashchange", checkHashForQuote);
+      })();
+
+      // =======================================================================
       // 6. UNIFIED 60FPS ANIMATION LOOP (Delta-Time Normalized)
       // =======================================================================
       let lastAnimTs = 0;
@@ -5073,6 +5565,179 @@
       <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap">Chat with Us</span>
       <span id="sc-unread-dot" class="hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white"></span>
     </button>
+  </div>
+
+  <!-- Private Customer Catering Quote Portal Modal -->
+  <div id="catering-portal-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-navy/80 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="cp-modal-title">
+    <div class="relative bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-navy/15 my-auto">
+      <div class="sticky top-0 z-20 bg-navy text-white px-5 sm:px-7 py-4 flex items-center justify-between gap-3 border-b border-white/10">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-coral block">Sombreros Private Catering Portal</span>
+          <h2 id="cp-modal-title" class="font-bold text-lg sm:text-xl text-white">Customize &amp; Manage Your Quote</h2>
+        </div>
+        <button id="cp-close-btn" type="button" aria-label="Close Catering Portal"
+                class="w-8 h-8 rounded-full bg-white/10 hover:bg-coral text-white font-bold text-sm flex items-center justify-center transition-colors cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Portal Login View (for returning customers using Quote Ref + Email/Phone) -->
+      <div id="cp-login-view" class="p-6 sm:p-8 space-y-5">
+        <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
+          Enter your <strong>Quote Ref</strong> (from your confirmation email) and the <strong>email or phone number</strong> you used to view and customize your catering order.
+        </p>
+        <form id="cp-login-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="space-y-1">
+              <label for="cp-login-id" class="block text-xs font-bold uppercase tracking-wider text-navy/75">Quote Ref *</label>
+              <input id="cp-login-id" type="text" required placeholder="e.g., CAT-20261222-8709"
+                     class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-navy/15 text-sm text-navy focus:outline-none focus:bg-white focus:border-coral" />
+            </div>
+            <div class="space-y-1">
+              <label for="cp-login-contact" class="block text-xs font-bold uppercase tracking-wider text-navy/75">Email or Phone *</label>
+              <input id="cp-login-contact" type="text" required placeholder="Email or phone used on quote"
+                     class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-navy/15 text-sm text-navy focus:outline-none focus:bg-white focus:border-coral" />
+            </div>
+          </div>
+          <p id="cp-login-err" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3"></p>
+          <button id="cp-login-submit" type="submit"
+                  class="w-full px-6 py-3.5 rounded-full bg-coral text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-coral-dark transition-colors shadow-lg shadow-coral/25 cursor-pointer">
+            Open My Quote →
+          </button>
+        </form>
+      </div>
+
+      <!-- Portal Editor View (unlocked quote) -->
+      <div id="cp-editor-view" class="hidden p-5 sm:p-7 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-navy/10">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="cp-quote-id-badge" class="px-3 py-1 rounded-full bg-navy text-white text-xs font-bold">CAT-XXXX</span>
+            <span id="cp-status-badge" class="px-3 py-1 rounded-full bg-coral/12 text-coral text-xs font-bold">Draft / Refining</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream border border-navy/12 text-xs font-bold text-navy">
+              <span>Guests:</span>
+              <button id="cp-guests-minus" type="button" class="w-5 h-5 rounded-full bg-white border border-navy/15 hover:border-coral cursor-pointer">−</button>
+              <span id="cp-guests-val" class="w-7 text-center">30</span>
+              <button id="cp-guests-plus" type="button" class="w-5 h-5 rounded-full bg-white border border-navy/15 hover:border-coral cursor-pointer">+</button>
+            </div>
+            <button id="cp-switch-quote-btn" type="button" class="text-[11px] font-bold text-navy/55 hover:text-coral cursor-pointer">Switch Quote</button>
+          </div>
+        </div>
+
+        <!-- 1. Quantities -->
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-coral">1. Menu Quantities</h3>
+          <div id="cp-items-list" class="space-y-2"></div>
+        </div>
+
+        <!-- 2. Flavors & Splits -->
+        <div class="space-y-4">
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-coral">2. Choose Flavors &amp; Protein Mix</h3>
+
+          <div id="cp-taco-split-wrap" class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold text-navy">Street Taco Fillings</p>
+              <span id="cp-taco-split-status" class="text-[11px] font-bold text-coral"></span>
+            </div>
+            <div id="cp-taco-split-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <div id="cp-tamale-split-wrap" class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold text-navy">Banana-Leaf Tamale Flavors</p>
+              <span id="cp-tamale-split-status" class="text-[11px] font-bold text-coral"></span>
+            </div>
+            <div id="cp-tamale-split-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+          </div>
+
+          <div id="cp-salsa-split-wrap" class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold text-navy">500ml House Salsa Jar Flavors</p>
+              <span id="cp-salsa-split-status" class="text-[11px] font-bold text-coral"></span>
+            </div>
+            <div id="cp-salsa-split-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- 3. Setup Style & Logistics -->
+        <div class="space-y-3.5 pt-2 border-t border-navy/10">
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-coral">3. Setup Style &amp; Event Logistics</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1 sm:col-span-2">
+              <label for="cp-service-style" class="block text-[11px] font-bold uppercase tracking-wider text-navy/70">How would you like it served?</label>
+              <select id="cp-service-style" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/70 border border-navy/15 text-xs sm:text-sm text-navy font-semibold focus:outline-none focus:border-coral">
+                <option value="pickup">In-Store Pickup (1151 Homer St · Build-Your-Own Taco Kit for max freshness)</option>
+                <option value="delivery_warmers">Delivery + Electric Food Warmers (no cleanup needed — we collect next day)</option>
+                <option value="onsite_taquero">On-Site Taquero / Staffed Station (fresh griddled tortillas &amp; crispy quesabirrias)</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label for="cp-event-date" class="block text-[11px] font-bold uppercase tracking-wider text-navy/70">Event Date</label>
+              <input id="cp-event-date" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/70 border border-navy/15 text-xs sm:text-sm text-navy focus:outline-none focus:border-coral" />
+            </div>
+            <div class="space-y-1">
+              <label for="cp-service-time" class="block text-[11px] font-bold uppercase tracking-wider text-navy/70">Pickup / Sombreros Arrival Time</label>
+              <input id="cp-service-time" type="text" placeholder="e.g., 3:30 PM or 7:15 PM" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/70 border border-navy/15 text-xs sm:text-sm text-navy focus:outline-none focus:border-coral" />
+            </div>
+            <div class="space-y-1">
+              <label for="cp-guests-arrival" class="block text-[11px] font-bold uppercase tracking-wider text-navy/70">Guests Arrive At (Optional)</label>
+              <input id="cp-guests-arrival" type="text" placeholder="e.g., 8:00 PM" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/70 border border-navy/15 text-xs sm:text-sm text-navy focus:outline-none focus:border-coral" />
+            </div>
+          </div>
+
+          <div id="cp-delivery-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-cream/80 border border-navy/10">
+            <div class="space-y-1 sm:col-span-2">
+              <label for="cp-address" class="block text-[11px] font-bold uppercase tracking-wider text-navy/70">Event / Delivery Address</label>
+              <input id="cp-address" type="text" placeholder="Street address, buzz code, or building name" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-navy/15 text-xs sm:text-sm text-navy focus:outline-none focus:border-coral" />
+            </div>
+            <div class="space-y-1">
+              <label for="cp-outlets" class="block text-[11px] font-bold uppercase tracking-wider text-navy/70">2 Power Outlets near serving table?</label>
+              <select id="cp-outlets" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-navy/15 text-xs sm:text-sm text-navy focus:outline-none focus:border-coral">
+                <option value="">Select…</option>
+                <option value="Yes">Yes — 2 outlets available</option>
+                <option value="No">No — need alternative setup</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+            </div>
+            <label class="flex items-center gap-2.5 pt-4 text-xs font-bold text-navy cursor-pointer">
+              <input id="cp-need-helper" type="checkbox" class="w-4 h-4 accent-coral rounded" />
+              <span>Interested in an on-site helper / server</span>
+            </label>
+          </div>
+
+          <div class="space-y-1">
+            <label for="cp-notes" class="block text-[11px] font-bold uppercase tracking-wider text-navy/70">Dietary Requests, Allergies &amp; Notes</label>
+            <textarea id="cp-notes" rows="2" placeholder="Vegetarian count, spice preferences, equipment pickup timing, or any questions…"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-cream/70 border border-navy/15 text-xs sm:text-sm text-navy focus:outline-none focus:bg-white focus:border-coral"></textarea>
+          </div>
+        </div>
+
+        <!-- 4. Live Summary & Deposit Info -->
+        <div class="rounded-2xl bg-navy text-white p-5 space-y-2">
+          <div class="flex justify-between text-xs text-white/75"><span>Subtotal</span><span id="cp-subtotal">$0.00</span></div>
+          <div id="cp-discount-row" class="hidden flex justify-between text-xs text-emerald-300 font-bold"><span>Volume Discount</span><span id="cp-discount">-$0.00</span></div>
+          <div class="flex justify-between text-xs text-white/75"><span>GST (5%)</span><span id="cp-gst">$0.00</span></div>
+          <div class="flex justify-between text-base font-bold pt-2 border-t border-white/15"><span>Estimated Total</span><span id="cp-total" class="text-coral">$0.00 CAD</span></div>
+          <div class="flex justify-between text-xs font-bold text-emerald-300"><span>50% Confirmation Deposit</span><span id="cp-deposit">$0.00 CAD</span></div>
+          <p class="text-[11px] text-white/65 pt-2 border-t border-white/10 leading-relaxed">
+            No online payment needed here — once we review your details and confirm availability, you can send the 50% deposit via <strong>Interac e-Transfer</strong> or pay in-store at <strong>1151 Homer St</strong>.
+          </p>
+        </div>
+
+        <button id="cp-save-btn" type="button"
+                class="w-full px-6 py-4 rounded-full bg-coral text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-coral-dark transition-colors shadow-lg shadow-coral/25 cursor-pointer">
+          Save Changes &amp; Update Quote →
+        </button>
+        <p id="cp-save-status" class="hidden"></p>
+
+        <!-- 5. Revision History -->
+        <div class="space-y-2 pt-2 border-t border-navy/10">
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-navy/60">Change History</h3>
+          <div id="cp-history-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Product Enlarged Preview Modal -->
