@@ -103,9 +103,9 @@
 
   <style>
     :root {
-      --hero-top-color: #FFFFFF;
-      --hero-mid-color: #FCFBF9;
-      --hero-bottom-color: #FAF8F5;
+      --hero-top-color: #DFE1E0;
+      --hero-mid-color: #E5E7E6;
+      --hero-bottom-color: #E3E5E4;
     }
 
     html {
@@ -131,15 +131,15 @@
       -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        black 14%,
-        black 96.5%,
+        black 4%,
+        black 96%,
         transparent 100%
       );
       mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        black 14%,
-        black 96.5%,
+        black 4%,
+        black 96%,
         transparent 100%
       );
     }
@@ -264,17 +264,25 @@
 
         <div id="hero-sticky-stage" class="sticky top-0 h-screen w-screen overflow-hidden flex items-center justify-center">
 
-          <!-- Semi-Transparent Background Brand Mark that Scrolls Upward with Hero -->
+          <!-- Centered Sombreros Hero Logo + Gently Bouncing Scroll Cue (lifts & fades on scroll) -->
           <div id="hero-watermark-layer"
-               class="absolute inset-0 z-0 pointer-events-none flex items-center justify-center select-none overflow-hidden transition-transform duration-75 ease-out"
-               style="transform: translateY(0px);">
-            <div class="inline-flex flex-col items-center opacity-[0.065] px-6 text-center">
-              <span class="font-bold uppercase tracking-[0.26em] text-navy text-5xl sm:text-7xl md:text-8xl leading-none">
+               class="absolute inset-0 z-20 pointer-events-none flex flex-col items-center justify-center select-none overflow-hidden px-4 transition-transform duration-75 ease-out"
+               style="transform: translateY(0px); opacity: 1;">
+            <div class="inline-flex flex-col items-center text-center drop-shadow-[0_14px_32px_rgba(11,27,50,0.22)]">
+              <span class="bg-coral text-white font-bold uppercase tracking-[0.22em] sm:tracking-[0.26em] text-3xl sm:text-6xl md:text-7xl px-6 sm:px-10 py-2.5 sm:py-4 leading-none rounded-t-2xl">
                 SOMBREROS
               </span>
-              <span class="font-bold uppercase tracking-[0.2em] text-coral text-xs sm:text-lg md:text-xl mt-2 leading-none">
+              <span class="bg-white/95 backdrop-blur-sm text-coral font-bold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[11px] sm:text-sm md:text-base px-5 sm:px-9 py-1.5 sm:py-2.5 leading-none border-x border-b border-coral/35 rounded-b-2xl">
                 MEXICAN PRODUCTS &amp; KITCHEN
               </span>
+            </div>
+            <div class="mt-6 flex flex-col items-center gap-1.5 animate-bounce">
+              <div class="w-5 h-8 rounded-full border-2 border-navy/45 flex items-start justify-center p-1 bg-white/55 backdrop-blur-xs">
+                <span class="w-1 h-2 rounded-full bg-coral"></span>
+              </div>
+              <svg class="w-4 h-4 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
             </div>
           </div>
 
@@ -315,6 +323,18 @@
             <span id="hero-cache-status" class="text-[10px] text-navy/50">Frame 1 / 150</span>
             <span>·</span>
             <span id="hero-progress-pct" class="text-coral font-bold">0%</span>
+          </div>
+
+          <!-- Apple-Style Scroll Cue (auto-fades once visitor scrolls) -->
+          <div id="hero-scroll-cue"
+               class="absolute bottom-7 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 pointer-events-none transition-opacity duration-500">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md border border-navy/12 shadow-md text-[11px] font-bold uppercase tracking-[0.18em] text-navy">
+              <span>Scroll to Explore</span>
+              <svg class="w-3.5 h-3.5 text-coral animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"/>
+                <path d="m19 12-7 7-7-7"/>
+              </svg>
+            </div>
           </div>
         </div>
 
@@ -1581,6 +1601,34 @@
   <footer id="visit" class="bg-navy text-white pt-14 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
 
+      <!-- Newsletter / VIP Mailing List Subscribe Strip -->
+      <div id="newsletter-subscribe-card" class="rounded-3xl bg-white/6 border border-white/15 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-1.5 max-w-xl">
+          <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-coral">
+            Sombreros VIP List · Specials &amp; New Arrivals
+          </span>
+          <h3 class="font-bold text-xl sm:text-2xl text-white leading-tight">
+            Subscribe for Menu Specials &amp; New Mexican Groceries
+          </h3>
+          <p class="text-xs sm:text-sm text-white/70 leading-relaxed">
+            Be the first to hear about seasonal tamale batches, fresh imported treats, and Taco Tuesday updates. No spam—unsubscribe anytime.
+          </p>
+        </div>
+
+        <form id="newsletter-subscribe-form" class="w-full lg:w-auto lg:min-w-[380px] space-y-2">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="nl-email" name="email" type="email" required autocomplete="email"
+                   placeholder="Enter your email address…"
+                   class="flex-1 min-w-0 px-4 py-3 rounded-full bg-white text-navy text-sm placeholder:text-navy/45 border border-white/20 focus:outline-none focus:ring-2 focus:ring-coral" />
+            <button id="nl-submit-btn" type="submit"
+                    class="px-6 py-3 rounded-full bg-coral text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-coral-dark transition-colors shadow-lg shadow-coral/25 cursor-pointer whitespace-nowrap shrink-0">
+              Subscribe →
+            </button>
+          </div>
+          <p id="nl-status" class="hidden text-xs font-bold text-emerald-300 pl-2"></p>
+        </form>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
 
         <div class="lg:col-span-5 space-y-4">
@@ -1713,6 +1761,7 @@
       cateringHubWebhookUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec",
       productRequestWebhookUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec",
       websiteChatWebhookUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec",
+      newsletterWebhookUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec",
       jobsApplicationWebhookUrl: "",
       showStockCounts: false,
       houseProteins: [
@@ -2516,34 +2565,39 @@
           }
           rawSamplerCtx.drawImage(sourceDrawable, 0, 0, vw, vh);
 
-          const isStudioWhitePixel = (r, g, b) => {
+          const isStudioNeutralPixel = (r, g, b) => {
             const lum = 0.299 * r + 0.587 * g + 0.114 * b;
             const sat = Math.max(r, g, b) - Math.min(r, g, b);
-            return lum >= 210 && sat <= 28;
+            return lum >= 115 && sat <= 38;
           };
 
-          const collectWhiteMean = (imageData) => {
+          const collectEdgeMean = (imageData) => {
             const d = imageData.data;
             let rSum = 0, gSum = 0, bSum = 0, c = 0;
+            let arSum = 0, agSum = 0, abSum = 0, ac = 0;
             for (let i = 0; i < d.length; i += 4) {
               const r = d[i], g = d[i + 1], b = d[i + 2];
-              if (isStudioWhitePixel(r, g, b)) {
+              arSum += r; agSum += g; abSum += b; ac++;
+              if (isStudioNeutralPixel(r, g, b)) {
                 rSum += r;
                 gSum += g;
                 bSum += b;
                 c++;
               }
             }
-            return c > 0 ? { r: rSum / c, g: gSum / c, b: bSum / c } : null;
+            if (c > 0) return { r: rSum / c, g: gSum / c, b: bSum / c };
+            return ac > 0 ? { r: arSum / ac, g: agSum / ac, b: abSum / ac } : null;
           };
 
-          const topWhite = collectWhiteMean(rawSamplerCtx.getImageData(0, 0, vw, 1));
-          const bottomWhite = collectWhiteMean(rawSamplerCtx.getImageData(0, vh - 1, vw, 1));
-          const leftWhite = collectWhiteMean(rawSamplerCtx.getImageData(0, 0, 1, vh));
-          const rightWhite = collectWhiteMean(rawSamplerCtx.getImageData(vw - 1, 0, 1, vh));
+          const stripH = Math.max(1, Math.min(4, vh));
+          const stripW = Math.max(1, Math.min(4, vw));
+          const topWhite = collectEdgeMean(rawSamplerCtx.getImageData(0, 0, vw, stripH));
+          const bottomWhite = collectEdgeMean(rawSamplerCtx.getImageData(0, vh - stripH, vw, stripH));
+          const leftWhite = collectEdgeMean(rawSamplerCtx.getImageData(0, 0, stripW, vh));
+          const rightWhite = collectEdgeMean(rawSamplerCtx.getImageData(vw - stripW, 0, stripW, vh));
 
-          const topHex = topWhite ? rgbToHex(topWhite.r, topWhite.g, topWhite.b) : "#FFFFFF";
-          const bottomHex = bottomWhite ? rgbToHex(bottomWhite.r, bottomWhite.g, bottomWhite.b) : "#FAF8F5";
+          const topHex = topWhite ? rgbToHex(topWhite.r, topWhite.g, topWhite.b) : "#E8E7E3";
+          const bottomHex = bottomWhite ? rgbToHex(bottomWhite.r, bottomWhite.g, bottomWhite.b) : "#E4E3DF";
 
           let midHex = topHex;
           if (leftWhite && rightWhite) {
@@ -2668,6 +2722,23 @@
             const dx = (cw - drawW) * 0.5;
             const dy = isPortraitAsset ? (ch - drawH) * 0.42 : (ch - drawH) * 0.5;
             tacoCtx.drawImage(frameToDraw, dx, dy, drawW, drawH);
+
+            // Soft ~22px (4%) edge feather so the lime & taco stay crisp while melting smoothly into the studio gray
+            if (drawH < ch * 0.995) {
+              const feather = Math.min(drawH * 0.04, 24);
+              const grad = tacoCtx.createLinearGradient(0, dy, 0, dy + drawH);
+              const stopTop = Math.min(0.05, feather / Math.max(1, drawH));
+              const stopBot = Math.max(0.95, 1 - stopTop);
+              grad.addColorStop(0, "rgba(0,0,0,0)");
+              grad.addColorStop(stopTop, "rgba(0,0,0,1)");
+              grad.addColorStop(stopBot, "rgba(0,0,0,1)");
+              grad.addColorStop(1, "rgba(0,0,0,0)");
+              tacoCtx.save();
+              tacoCtx.globalCompositeOperation = "destination-in";
+              tacoCtx.fillStyle = grad;
+              tacoCtx.fillRect(0, dy - 1, cw, drawH + 2);
+              tacoCtx.restore();
+            }
 
             if (desiredIdx !== lastSampledFrameIdx) {
               lastSampledFrameIdx = desiredIdx;
@@ -3561,22 +3632,64 @@
         });
       })();
 
+      function validateContactEmail(emailStr) {
+        const s = String(emailStr || "").trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) {
+          return "Please enter a valid email address (e.g., name@example.com).";
+        }
+        if (/\.(con|cmo|ocm|coom)$/i.test(s)) {
+          return "That email ending looks like a typo — did you mean .com?";
+        }
+        return "";
+      }
+
       if (cateringSubmitBtn) {
+        const defaultCateringBtnHtml = cateringSubmitBtn.innerHTML;
         cateringSubmitBtn.addEventListener("click", async () => {
+          if (cateringSubmitBtn.disabled) return;
           const nameVal = (document.getElementById("catering-contact-name")?.value || "").trim();
           const contactVal = (document.getElementById("catering-contact-email")?.value || "").trim();
           const eventDateVal = (document.getElementById("catering-event-date")?.value || "").trim();
           const commentsVal = (document.getElementById("catering-comments")?.value || "").trim();
+
+          const showCateringErr = (msg) => {
+            if (!cateringSubmitStatus) return;
+            cateringSubmitStatus.classList.remove("hidden", "text-emerald-300");
+            cateringSubmitStatus.classList.add("text-rose-300");
+            cateringSubmitStatus.textContent = msg;
+          };
+
+          if (!contactVal) {
+            const contactEl = document.getElementById("catering-contact-email");
+            if (contactEl) contactEl.focus();
+            showCateringErr("Please enter your email or phone number so we can send your quote.");
+            return;
+          }
+          const isEmail = contactVal.includes("@");
+          if (isEmail) {
+            const emailErr = validateContactEmail(contactVal);
+            if (emailErr) {
+              const contactEl = document.getElementById("catering-contact-email");
+              if (contactEl) contactEl.focus();
+              showCateringErr(emailErr);
+              return;
+            }
+          } else if (contactVal.replace(/\D/g, "").length < 7) {
+            const contactEl = document.getElementById("catering-contact-email");
+            if (contactEl) contactEl.focus();
+            showCateringErr("Please enter a valid email address or a 10-digit phone number.");
+            return;
+          }
+
+          cateringSubmitBtn.disabled = true;
+          cateringSubmitBtn.classList.add("opacity-80", "cursor-wait");
+          cateringSubmitBtn.innerHTML = `<span>Sending Request…</span>`;
 
           const qItems = (latestCateringQuote && Array.isArray(latestCateringQuote.items)) ? latestCateringQuote.items : [];
           const qtyById = (id) => {
             const found = qItems.find((x) => x.id === id);
             return found ? Number(found.qty || 0) : 0;
           };
-          const isEmail = contactVal.includes("@");
-          const itemSummary = qItems.map((x) => `${x.label}: ${x.qty}`).join(", ");
-          const fullNotes = [commentsVal, itemSummary ? `Items: ${itemSummary}` : ""].filter(Boolean).join(" | ");
-
           const quoteObj = {
             ...(latestCateringQuote || {}),
             customerName: nameVal || "Website Inquiry",
@@ -3597,24 +3710,52 @@
             gst: Number((latestCateringQuote && latestCateringQuote.gst) || 0),
             total: Number((latestCateringQuote && latestCateringQuote.estimatedTotal) || 0),
             deposit: Number((latestCateringQuote && latestCateringQuote.depositRequired) || 0),
-            notes: fullNotes,
+            notes: commentsVal,
             submittedAt: new Date().toISOString()
           };
 
+          let sentOk = false;
+          let errMsg = "Could not send your catering request right now — please check your connection and try again, or call (604) 879-3089.";
           if (SITE_CONFIG.cateringHubWebhookUrl) {
             try {
-              await fetch(SITE_CONFIG.cateringHubWebhookUrl, {
+              const resp = await fetch(SITE_CONFIG.cateringHubWebhookUrl, {
                 method: "POST",
                 headers: { "Content-Type": "text/plain;charset=utf-8" },
                 body: JSON.stringify({ action: "submitCateringQuote", quote: quoteObj })
               });
+              const data = await resp.json().catch(() => null);
+              if (resp.ok && (!data || data.ok !== false)) {
+                sentOk = true;
+              } else if (data && data.error) {
+                errMsg = data.error;
+              }
             } catch (err) {}
           }
 
+          if (!sentOk) {
+            cateringSubmitBtn.disabled = false;
+            cateringSubmitBtn.classList.remove("opacity-80", "cursor-wait");
+            cateringSubmitBtn.innerHTML = defaultCateringBtnHtml;
+            showCateringErr(errMsg);
+            return;
+          }
+
+          cateringSubmitBtn.classList.remove("opacity-80", "cursor-wait", "bg-coral", "hover:bg-coral-dark");
+          cateringSubmitBtn.classList.add("bg-emerald-600");
+          cateringSubmitBtn.innerHTML = `<span>✓ Catering Request Sent!</span>`;
+
           if (cateringSubmitStatus) {
-            cateringSubmitStatus.classList.remove("hidden");
+            cateringSubmitStatus.classList.remove("hidden", "text-rose-300");
+            cateringSubmitStatus.classList.add("text-emerald-300");
             cateringSubmitStatus.textContent = `Catering request logged for ${quoteObj.guests} guests ($${Number(quoteObj.total || 0).toFixed(2)} incl. GST). We’ll follow up shortly!`;
           }
+
+          setTimeout(() => {
+            cateringSubmitBtn.disabled = false;
+            cateringSubmitBtn.classList.remove("bg-emerald-600");
+            cateringSubmitBtn.classList.add("bg-coral", "hover:bg-coral-dark");
+            cateringSubmitBtn.innerHTML = defaultCateringBtnHtml;
+          }, 5000);
         });
       }
 
@@ -3716,13 +3857,19 @@
           });
         }
 
+        let carouselFloatPos = 0;
         function glideCarousel() {
           if (!carouselPaused && !isScrubbingCarousel && viewGrocery && !viewGrocery.classList.contains("hidden")) {
             const maxScroll = bestsellersTrack.scrollWidth - bestsellersTrack.clientWidth;
             if (maxScroll > 0) {
-              bestsellersTrack.scrollLeft += 0.52 * glideDir;
-              if (bestsellersTrack.scrollLeft >= maxScroll - 1) glideDir = -1;
-              else if (bestsellersTrack.scrollLeft <= 0) glideDir = 1;
+              if (Math.abs(carouselFloatPos - bestsellersTrack.scrollLeft) > 2) {
+                carouselFloatPos = bestsellersTrack.scrollLeft;
+              }
+              // 15% slower glide (0.44px/frame vs 0.52px/frame) with float accumulator for smooth 1x-DPR motion
+              carouselFloatPos = Math.max(0, Math.min(maxScroll, carouselFloatPos + 0.44 * glideDir));
+              bestsellersTrack.scrollLeft = carouselFloatPos;
+              if (carouselFloatPos >= maxScroll - 1) glideDir = -1;
+              else if (carouselFloatPos <= 0) glideDir = 1;
             }
           }
           requestAnimationFrame(glideCarousel);
@@ -4352,19 +4499,64 @@
             submittedAt: new Date().toISOString()
           };
           if (!reqObj.productName) return;
-          if (submitBtn) submitBtn.disabled = true;
+          const showPrErr = (msg) => {
+            productRequestStatus.classList.remove("hidden", "text-emerald-700", "bg-emerald-50", "border-emerald-200");
+            productRequestStatus.classList.add("text-rose-700", "bg-rose-50", "border-rose-200");
+            productRequestStatus.textContent = msg;
+          };
+          if (reqObj.contact && reqObj.contact.includes("@")) {
+            const emailErr = validateContactEmail(reqObj.contact);
+            if (emailErr) {
+              showPrErr(emailErr);
+              return;
+            }
+          }
+          const origPrHtml = submitBtn ? submitBtn.innerHTML : "";
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add("opacity-80", "cursor-wait");
+            submitBtn.innerHTML = `<span>Sending Request…</span>`;
+          }
+          let prOk = false;
+          let prErr = "Could not send your product request right now — please check your connection and try again.";
           const webhookUrl = SITE_CONFIG.productRequestWebhookUrl || SITE_CONFIG.cateringHubWebhookUrl;
           if (webhookUrl) {
             try {
-              await fetch(webhookUrl, {
+              const resp = await fetch(webhookUrl, {
                 method: "POST",
                 headers: { "Content-Type": "text/plain;charset=utf-8" },
                 body: JSON.stringify({ action: "submitProductRequest", request: reqObj })
               });
+              const data = await resp.json().catch(() => null);
+              if (resp.ok && (!data || data.ok !== false)) {
+                prOk = true;
+              } else if (data && data.error) {
+                prErr = data.error;
+              }
             } catch (err) {}
           }
-          if (submitBtn) submitBtn.disabled = false;
-          productRequestStatus.classList.remove("hidden");
+          if (!prOk) {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("opacity-80", "cursor-wait");
+              submitBtn.innerHTML = origPrHtml;
+            }
+            showPrErr(prErr);
+            return;
+          }
+          if (submitBtn) {
+            submitBtn.classList.remove("opacity-80", "cursor-wait", "bg-coral", "hover:bg-coral-dark");
+            submitBtn.classList.add("bg-emerald-600");
+            submitBtn.innerHTML = `<span>✓ Product Request Sent!</span>`;
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("bg-emerald-600");
+              submitBtn.classList.add("bg-coral", "hover:bg-coral-dark");
+              submitBtn.innerHTML = origPrHtml;
+            }, 4500);
+          }
+          productRequestStatus.classList.remove("hidden", "text-rose-700", "bg-rose-50", "border-rose-200");
+          productRequestStatus.classList.add("text-emerald-700", "bg-emerald-50", "border-emerald-200");
           productRequestStatus.textContent = `Thanks${reqObj.customerName ? ", " + reqObj.customerName : ""}! We’ve logged your request for "${reqObj.productName}" and will check with our suppliers.`;
           productRequestForm.reset();
         });
@@ -4436,6 +4628,18 @@
             .replace(/\n/g, "<br>");
         }
 
+        function isEmojiOnly(str) {
+          const s = String(str || "").trim();
+          if (!s) return false;
+          try {
+            if (!/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D|\p{Emoji_Modifier}|\s)+$/u.test(s)) return false;
+            const count = (s.match(/\p{Extended_Pictographic}/gu) || []).length;
+            return count >= 1 && count <= 3;
+          } catch (e) {
+            return false;
+          }
+        }
+
         function renderChatMessages(serverMsgs) {
           const all = Array.isArray(serverMsgs) ? serverMsgs : [];
           const greetingHtml = `
@@ -4447,16 +4651,32 @@
             </div>`;
           const bodyHtml = all.map((m) => {
             const isStaff = m.sender === "staff";
+            const bigEmoji = isEmojiOnly(m.text);
             const reactionBadge = m.reaction
               ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-white border border-navy/12 shadow-sm text-xs leading-none -mt-2 ${isStaff ? "self-start ml-2" : "self-end mr-2"}">${escChatHtml(m.reaction)}</span>`
               : "";
             if (isStaff) {
+              if (bigEmoji) {
+                return `
+                  <div class="flex flex-col items-start">
+                    <p class="font-bold text-[10px] uppercase tracking-wider text-coral mb-0.5 px-1">${escChatHtml(m.name || "Sombreros")}</p>
+                    <div class="text-4xl leading-none px-1 py-0.5 select-text">${escChatHtml(m.text)}</div>
+                    ${reactionBadge}
+                  </div>`;
+              }
               return `
                 <div class="flex flex-col items-start">
                   <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-cream border border-navy/10 px-3.5 py-2.5 text-xs sm:text-sm text-navy leading-relaxed">
                     <p class="font-bold text-[10px] uppercase tracking-wider text-coral mb-0.5">${escChatHtml(m.name || "Sombreros")}</p>
                     <p>${escChatHtml(m.text)}</p>
                   </div>
+                  ${reactionBadge}
+                </div>`;
+            }
+            if (bigEmoji) {
+              return `
+                <div class="flex flex-col items-end">
+                  <div class="text-4xl leading-none px-1 py-0.5 select-text">${escChatHtml(m.text)}</div>
                   ${reactionBadge}
                 </div>`;
             }
@@ -4469,12 +4689,20 @@
               </div>`;
           }).join("");
 
-          const pendingHtml = localPending.map((p) => `
-            <div class="flex flex-col items-end opacity-75">
-              <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-coral text-white px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed">
-                <p>${escChatHtml(p.text)}</p>
-              </div>
-            </div>`).join("");
+          const pendingHtml = localPending.map((p) => {
+            if (isEmojiOnly(p.text)) {
+              return `
+                <div class="flex flex-col items-end opacity-65">
+                  <div class="text-4xl leading-none px-1 py-0.5">${escChatHtml(p.text)}</div>
+                </div>`;
+            }
+            return `
+              <div class="flex flex-col items-end opacity-75">
+                <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-coral text-white px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed">
+                  <p>${escChatHtml(p.text)}</p>
+                </div>
+              </div>`;
+          }).join("");
 
           const wasAtBottom = (scMessagesEl.scrollHeight - scMessagesEl.scrollTop - scMessagesEl.clientHeight) < 48;
           scMessagesEl.innerHTML = greetingHtml + bodyHtml + pendingHtml;
@@ -4583,6 +4811,84 @@
       }
 
       // =======================================================================
+      // 5C. NEWSLETTER / VIP LIST SUBSCRIBE FORM
+      // =======================================================================
+      const nlForm = document.getElementById("newsletter-subscribe-form");
+      const nlEmail = document.getElementById("nl-email");
+      const nlStatus = document.getElementById("nl-status");
+      const nlBtn = document.getElementById("nl-submit-btn");
+      if (nlForm && nlEmail && nlStatus) {
+        nlForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = nlEmail.value.trim();
+          if (!email) return;
+          const showNlErr = (errText) => {
+            nlStatus.classList.remove("hidden", "text-emerald-300");
+            nlStatus.classList.add("text-rose-300");
+            nlStatus.textContent = errText;
+          };
+          const emailErr = validateContactEmail(email);
+          if (emailErr) {
+            nlEmail.focus();
+            showNlErr(emailErr);
+            return;
+          }
+          const origNlText = nlBtn ? nlBtn.textContent : "Subscribe →";
+          if (nlBtn) {
+            nlBtn.disabled = true;
+            nlBtn.classList.add("opacity-80", "cursor-wait");
+            nlBtn.textContent = "Subscribing…";
+          }
+          let nlOk = false;
+          let nlErr = "Could not subscribe right now — please check your connection and try again.";
+          let msg = "Thanks for subscribing! You’re on the Sombreros list.";
+          const url = SITE_CONFIG.newsletterWebhookUrl || SITE_CONFIG.cateringHubWebhookUrl;
+          if (url) {
+            try {
+              const resp = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "subscribeNewsletter", email, source: "Website Footer" })
+              });
+              const data = await resp.json().catch(() => null);
+              if (resp.ok && (!data || data.ok !== false)) {
+                nlOk = true;
+                if (data && data.alreadySubscribed) {
+                  msg = "You’re already subscribed to Sombreros updates!";
+                }
+              } else if (data && data.error) {
+                nlErr = data.error;
+              }
+            } catch (err) {}
+          }
+          if (!nlOk) {
+            if (nlBtn) {
+              nlBtn.disabled = false;
+              nlBtn.classList.remove("opacity-80", "cursor-wait");
+              nlBtn.textContent = origNlText;
+            }
+            showNlErr(nlErr);
+            return;
+          }
+          if (nlBtn) {
+            nlBtn.classList.remove("opacity-80", "cursor-wait", "bg-coral", "hover:bg-coral-dark");
+            nlBtn.classList.add("bg-emerald-600");
+            nlBtn.textContent = "✓ Subscribed!";
+            setTimeout(() => {
+              nlBtn.disabled = false;
+              nlBtn.classList.remove("bg-emerald-600");
+              nlBtn.classList.add("bg-coral", "hover:bg-coral-dark");
+              nlBtn.textContent = origNlText;
+            }, 4500);
+          }
+          nlStatus.classList.remove("hidden", "text-rose-300");
+          nlStatus.classList.add("text-emerald-300");
+          nlStatus.textContent = msg;
+          nlForm.reset();
+        });
+      }
+
+      // =======================================================================
       // 6. UNIFIED 60FPS ANIMATION LOOP
       // =======================================================================
       function animateLoop() {
@@ -4593,8 +4899,15 @@
           }
           const watermarkEl = document.getElementById("hero-watermark-layer");
           if (watermarkEl) {
-            const liftPx = -(smoothScrollProgress * 220);
+            const liftPx = -(smoothScrollProgress * 520);
+            const bannerOpacity = Math.max(0, Math.min(1, 1 - (smoothScrollProgress / 0.14)));
             watermarkEl.style.transform = `translateY(${liftPx.toFixed(1)}px)`;
+            watermarkEl.style.opacity = bannerOpacity.toFixed(2);
+          }
+          const scrollCueEl = document.getElementById("hero-scroll-cue");
+          if (scrollCueEl) {
+            const cueOpacity = Math.max(0, Math.min(1, 1 - (smoothScrollProgress / 0.06)));
+            scrollCueEl.style.opacity = cueOpacity.toFixed(2);
           }
 
           if (usingCustomVideoOverride && heroVideoReady && tacoVideo && tacoVideo.duration > 0 && !tacoVideo.seeking) {
