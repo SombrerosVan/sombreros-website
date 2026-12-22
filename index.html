@@ -639,49 +639,52 @@
       <section id="catering" class="py-16 sm:py-20 bg-white border-b border-navy/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
 
-          <div class="bg-navy text-white rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div class="lg:col-span-5 space-y-5">
-              <div class="space-y-2">
-                <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
-                  Catering Builder · Instant Estimate
-                </span>
-                <h2 class="font-bold text-2xl sm:text-4xl text-white leading-tight">
-                  Taco Bar &amp; Catering Estimator
-                </h2>
-                <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
-                  Slide your guest count for instant recommendations—then adjust any item quantity on the right to fit your group.
-                </p>
-                <div class="pt-1">
-                  <button id="open-catering-portal-btn" type="button"
-                          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-white/90 hover:text-white transition-colors cursor-pointer">
-                    <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
-                    <span>Already have a quote? Customize or Edit →</span>
-                  </button>
+          <div class="bg-navy text-white rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+              <div class="space-y-5">
+                <div class="space-y-2">
+                  <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
+                    Catering Builder · Instant Estimate
+                  </span>
+                  <h2 class="font-bold text-2xl sm:text-4xl text-white leading-tight">
+                    Taco Bar &amp; Catering Estimator
+                  </h2>
+                  <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
+                    Slide your guest count for instant recommendations—then adjust any item quantity on the right to fit your group.
+                  </p>
+                </div>
+
+                <div class="pt-1 space-y-2">
+                  <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="uppercase tracking-wider text-white/70">Estimated Guests</span>
+                    <span id="catering-guests-label" class="text-lg text-coral">30 Guests</span>
+                  </div>
+                  <input id="catering-guests-slider" type="range" min="10" max="100" step="5" value="30"
+                         aria-label="Estimated catering guests"
+                         class="brand-slider bg-white/20 w-full" />
+                  <div class="flex justify-between text-[10px] font-bold text-white/45">
+                    <span>10 Guests</span>
+                    <span>50 Guests</span>
+                    <span>100 Guests</span>
+                  </div>
+                </div>
+
+                <div class="pt-1 space-y-2.5">
+                  <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">
+                    1. Select Dishes &amp; Add-Ons
+                  </p>
+                  <div id="catering-dish-toggles" class="flex flex-wrap gap-2">
+                    <!-- Populated dynamically from cateringMatrix.items -->
+                  </div>
                 </div>
               </div>
 
-              <div class="pt-1 space-y-2">
-                <div class="flex items-center justify-between text-xs font-bold">
-                  <span class="uppercase tracking-wider text-white/70">Estimated Guests</span>
-                  <span id="catering-guests-label" class="text-lg text-coral">30 Guests</span>
-                </div>
-                <input id="catering-guests-slider" type="range" min="10" max="100" step="5" value="30"
-                       aria-label="Estimated catering guests"
-                       class="brand-slider bg-white/20 w-full" />
-                <div class="flex justify-between text-[10px] font-bold text-white/45">
-                  <span>10 Guests</span>
-                  <span>50 Guests</span>
-                  <span>100 Guests</span>
-                </div>
-              </div>
-
-              <div class="pt-1 space-y-2.5">
-                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">
-                  1. Select Dishes &amp; Add-Ons
-                </p>
-                <div id="catering-dish-toggles" class="flex flex-wrap gap-2">
-                  <!-- Populated dynamically from cateringMatrix.items -->
-                </div>
+              <div class="pt-4 lg:pb-6">
+                <button id="open-catering-portal-btn" type="button"
+                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-coral/20 hover:bg-coral border border-coral/60 text-xs font-bold uppercase tracking-wider text-white transition-colors shadow-sm cursor-pointer">
+                  <span class="w-2 h-2 rounded-full bg-coral animate-pulse shrink-0"></span>
+                  <span>Already Have a Quote? Open Portal →</span>
+                </button>
               </div>
             </div>
 
@@ -5156,7 +5159,8 @@
                 <span class="text-xs font-bold text-navy truncate">${f.label}</span>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button type="button" data-cp-flav-dec="${stateKey}:${f.key}:${step}" class="w-6 h-6 rounded-full bg-white border border-navy/15 text-navy font-bold text-xs hover:border-coral cursor-pointer">−</button>
-                  <span class="w-7 text-center text-xs font-bold text-navy">${val}</span>
+                  <input type="number" min="0" step="1" inputmode="numeric" value="${val}" data-cp-flav-inp="${stateKey}:${f.key}"
+                         class="w-11 text-center text-xs font-bold text-navy bg-white border border-navy/15 rounded-lg py-0.5 focus:outline-none focus:border-coral" />
                   <button type="button" data-cp-flav-inc="${stateKey}:${f.key}:${step}" class="w-6 h-6 rounded-full bg-white border border-navy/15 text-navy font-bold text-xs hover:border-coral cursor-pointer">+</button>
                 </div>
               </div>`;
@@ -5176,13 +5180,20 @@
               renderAllFlavorSplitters();
             });
           });
+          gridEl.querySelectorAll("[data-cp-flav-inp]").forEach((inp) => {
+            inp.addEventListener("change", () => {
+              const [sk, fk] = inp.getAttribute("data-cp-flav-inp").split(":");
+              portalQuote[sk][fk] = Math.max(0, parseInt(inp.value, 10) || 0);
+              renderAllFlavorSplitters();
+            });
+          });
         }
 
         function renderAllFlavorSplitters() {
           if (!portalQuote) return;
           const q = portalQuote.quantities || {};
-          renderFlavorSplitter(tacoSplitWrap, tacoSplitGrid, tacoSplitStatus, TACO_FLAVORS, "tacoFlavors", Number(q.tacos || 0), 5, "tacos");
-          renderFlavorSplitter(tamaleSplitWrap, tamaleSplitGrid, tamaleSplitStatus, TAMALE_FLAVORS, "tamaleFlavors", Number(q.tamales || 0), 6, "tamales");
+          renderFlavorSplitter(tacoSplitWrap, tacoSplitGrid, tacoSplitStatus, TACO_FLAVORS, "tacoFlavors", Number(q.tacos || 0), 1, "tacos");
+          renderFlavorSplitter(tamaleSplitWrap, tamaleSplitGrid, tamaleSplitStatus, TAMALE_FLAVORS, "tamaleFlavors", Number(q.tamales || 0), 1, "tamales");
           renderFlavorSplitter(salsaSplitWrap, salsaSplitGrid, salsaSplitStatus, SALSA_FLAVORS, "salsaFlavors", Number(q.salsaJars || 0), 1, "jars");
         }
 
@@ -5257,7 +5268,12 @@
 
         function syncDeliveryVisibility() {
           if (!deliveryBlock || !setupStyleSel) return;
-          deliveryBlock.classList.toggle("hidden", setupStyleSel.value === "pickup");
+          const style = setupStyleSel.value;
+          deliveryBlock.classList.toggle("hidden", style === "pickup");
+          const outletsWrap = outletsSel ? outletsSel.closest("div") : null;
+          if (outletsWrap) {
+            outletsWrap.classList.toggle("hidden", style === "delivery_disposable");
+          }
         }
 
         function populatePortalEditor() {
@@ -5356,7 +5372,7 @@
             e.preventDefault();
             const qId = (loginIdInp && loginIdInp.value || "").trim();
             const ct = (loginContactInp && loginContactInp.value || "").trim();
-            if (!qId || !ct) return;
+            if (!ct) return;
             await loadPortalQuote(qId, "", ct);
           });
         }
@@ -5446,7 +5462,7 @@
       let lastDrawnHeroProgress = -1;
       function animateLoop(now) {
         const ts = typeof now === "number" ? now : performance.now();
-        const dt = lastAnimTs ? Math.min(0.05, Math.max(0.001, (ts - lastAnimTs) / 1000)) : (1 / 60);
+        const dt = lastAnimTs ? Math.min(0.1, Math.max(0.001, (ts - lastAnimTs) / 1000)) : (1 / 60);
         lastAnimTs = ts;
 
         if (!viewKitchen || !viewKitchen.classList.contains("hidden")) {
@@ -5483,8 +5499,8 @@
 
           if (isAutoSpinning && !isDraggingPlatter) {
             const maxSteps = Math.max(1, getActivePlatterMaxSteps());
-            // Time-normalized spin (~11s full sweep) so 60Hz, 120Hz, 144Hz, local & GitHub Pages all match!
-            let nextVal = platterAngle + spinDirection * (dt * (maxSteps / 11));
+            // ~30% livelier sweep (~7.5 seconds across 240 frames) on every monitor & device
+            let nextVal = platterAngle + spinDirection * (dt * (maxSteps / 7.5));
             if (nextVal >= maxSteps) {
               nextVal = maxSteps;
               spinDirection = -1;
@@ -5581,21 +5597,21 @@
         </button>
       </div>
 
-      <!-- Portal Login View (for returning customers using Quote Ref + Email/Phone) -->
+      <!-- Portal Login View (single-field Email or Phone lookup; optional Quote Ref) -->
       <div id="cp-login-view" class="p-6 sm:p-8 space-y-5">
         <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
-          Enter your <strong>Quote Ref</strong> (from your confirmation email) and the <strong>email or phone number</strong> you used to view and customize your catering order.
+          Enter the <strong>email address or phone number</strong> you used on your catering request to open and customize your latest quote.
         </p>
         <form id="cp-login-form" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="space-y-1">
-              <label for="cp-login-id" class="block text-xs font-bold uppercase tracking-wider text-navy/75">Quote Ref *</label>
-              <input id="cp-login-id" type="text" required placeholder="e.g., CAT-20261222-8709"
+              <label for="cp-login-contact" class="block text-xs font-bold uppercase tracking-wider text-navy/75">Email or Phone *</label>
+              <input id="cp-login-contact" type="text" required placeholder="Email or phone used on your quote"
                      class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-navy/15 text-sm text-navy focus:outline-none focus:bg-white focus:border-coral" />
             </div>
             <div class="space-y-1">
-              <label for="cp-login-contact" class="block text-xs font-bold uppercase tracking-wider text-navy/75">Email or Phone *</label>
-              <input id="cp-login-contact" type="text" required placeholder="Email or phone used on quote"
+              <label for="cp-login-id" class="block text-xs font-bold uppercase tracking-wider text-navy/55">Quote Ref (Optional)</label>
+              <input id="cp-login-id" type="text" placeholder="Only needed if you have multiple quotes"
                      class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-navy/15 text-sm text-navy focus:outline-none focus:bg-white focus:border-coral" />
             </div>
           </div>
@@ -5668,6 +5684,7 @@
               <label for="cp-service-style" class="block text-[11px] font-bold uppercase tracking-wider text-navy/70">How would you like it served?</label>
               <select id="cp-service-style" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/70 border border-navy/15 text-xs sm:text-sm text-navy font-semibold focus:outline-none focus:border-coral">
                 <option value="pickup">In-Store Pickup (1151 Homer St · Build-Your-Own Taco Kit for max freshness)</option>
+                <option value="delivery_disposable">Delivery + Disposable Chafing Warmers (no power outlets or next-day pickup needed)</option>
                 <option value="delivery_warmers">Delivery + Electric Food Warmers (no cleanup needed — we collect next day)</option>
                 <option value="onsite_taquero">On-Site Taquero / Staffed Station (fresh griddled tortillas &amp; crispy quesabirrias)</option>
               </select>
