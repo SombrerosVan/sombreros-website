@@ -767,7 +767,11 @@
                   Featured & Tagged in Vancouver
                 </h2>
               </div>
-              <div class="flex items-center gap-2.5 text-xs font-bold">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+                <a href="https://maps.app.goo.gl/uSn1ZwPk5aXJCHvp7" target="_blank" rel="noopener noreferrer"
+                   class="px-3.5 py-2 rounded-full border border-navy/15 text-navy hover:border-coral hover:text-coral transition-colors">
+                  Google Reviews ↗
+                </a>
                 <a data-config-link="instagramUrl" href="https://www.instagram.com/sombrerosvan/" target="_blank" rel="noopener noreferrer"
                    class="px-3.5 py-2 rounded-full border border-navy/15 text-navy hover:border-coral hover:text-coral transition-colors">
                   Instagram ↗
@@ -780,46 +784,68 @@
             </div>
 
             <div id="mentions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <a href="https://www.instagram.com/sombrerosvan/" target="_blank" rel="noopener noreferrer"
-                 class="group bg-cream rounded-2xl p-5 border border-navy/10 hover:border-coral transition-all flex flex-col justify-between space-y-4">
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between text-[11px] font-bold">
-                    <span class="px-2.5 py-0.5 rounded-full bg-coral/10 text-coral uppercase tracking-wider">Instagram Reel</span>
-                    <span class="text-navy/45 group-hover:text-coral">Watch ↗</span>
+              <!-- Real YouTube Feature: Never Two Full -->
+              <a href="https://youtu.be/S1JVj_ifk6k" target="_blank" rel="noopener noreferrer"
+                 class="group bg-cream rounded-2xl overflow-hidden border border-navy/10 hover:border-coral transition-all flex flex-col justify-between">
+                <div class="relative aspect-video w-full bg-navy overflow-hidden">
+                  <img src="https://i.ytimg.com/vi/S1JVj_ifk6k/hqdefault.jpg"
+                       alt="Never Two Full YouTube feature on Sombreros Vancouver"
+                       loading="lazy"
+                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <div class="absolute inset-0 bg-navy/25 group-hover:bg-navy/15 transition-colors flex items-center justify-center">
+                    <span class="w-12 h-12 rounded-full bg-coral text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                      <svg class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
                   </div>
-                  <h3 class="font-bold text-base text-navy leading-snug">
-                    “Hidden Yaletown Mexican market pressing fresh corn tortillas every morning.”
-                  </h3>
                 </div>
-                <p class="text-xs font-bold text-navy/70 pt-2 border-t border-navy/10">@vancouverfoodfinds · Tagged @sombrerosvan</p>
+                <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px] font-bold">
+                      <span class="px-2.5 py-0.5 rounded-full bg-coral/12 text-coral uppercase tracking-wider">YouTube Feature</span>
+                      <span class="text-navy/45 group-hover:text-coral">Watch ↗</span>
+                    </div>
+                    <h3 class="font-bold text-sm sm:text-base text-navy leading-snug">
+                      “Where to Eat in Vancouver: 7 Spots That Don’t Look Like Much (But are AMAZING)”
+                    </h3>
+                  </div>
+                  <p class="text-xs font-bold text-navy/70 pt-2 border-t border-navy/10">@NeverTwoFull · YouTube Spotlight</p>
+                </div>
               </a>
 
-              <a href="https://www.instagram.com/sombrerosvan/" target="_blank" rel="noopener noreferrer"
+              <!-- Real 5-Star Google Reviews Highlight -->
+              <a href="https://maps.app.goo.gl/uSn1ZwPk5aXJCHvp7" target="_blank" rel="noopener noreferrer"
                  class="group bg-cream rounded-2xl p-5 border border-navy/10 hover:border-coral transition-all flex flex-col justify-between space-y-4">
-                <div class="space-y-2">
+                <div class="space-y-2.5">
                   <div class="flex items-center justify-between text-[11px] font-bold">
-                    <span class="px-2.5 py-0.5 rounded-full bg-navy/10 text-navy uppercase tracking-wider">YouTube Feature</span>
-                    <span class="text-navy/45 group-hover:text-coral">Watch ↗</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 uppercase tracking-wider">★★★★★ Google Reviews</span>
+                    <span class="text-navy/45 group-hover:text-coral">Read All ↗</span>
                   </div>
                   <h3 class="font-bold text-base text-navy leading-snug">
-                    “Downtown Vancouver’s Best Street Tacos & Authentic Mexican Grocer Tour”
+                    “Authentic flavors, generous portions of tender slow-simmered fillings, fresh daily corn tortillas, and a warm neighborhood market vibe in Yaletown.”
                   </h3>
+                  <p class="text-xs text-navy/65 leading-relaxed">
+                    Rated 4.5★ on Google by Vancouver locals for Street Tacos, Quesabirria, Banana-Leaf Tamales &amp; imported Mexican groceries.
+                  </p>
                 </div>
-                <p class="text-xs font-bold text-navy/70 pt-2 border-t border-navy/10">@yvreats · YouTube Spotlight</p>
+                <p class="text-xs font-bold text-navy/70 pt-2 border-t border-navy/10">Google Maps · 1151 Homer St, Vancouver</p>
               </a>
 
-              <a href="https://www.instagram.com/sombrerosvan/" target="_blank" rel="noopener noreferrer"
+              <!-- Real 5-Star Private Catering Review -->
+              <a href="#catering"
                  class="group bg-cream rounded-2xl p-5 border border-navy/10 hover:border-coral transition-all flex flex-col justify-between space-y-4">
-                <div class="space-y-2">
+                <div class="space-y-2.5">
                   <div class="flex items-center justify-between text-[11px] font-bold">
-                    <span class="px-2.5 py-0.5 rounded-full bg-coral/10 text-coral uppercase tracking-wider">Instagram Post</span>
-                    <span class="text-navy/45 group-hover:text-coral">View ↗</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-600/12 text-emerald-800 uppercase tracking-wider">★★★★★ Catering Review</span>
+                    <span class="text-navy/45 group-hover:text-coral">Build Quote ↑</span>
                   </div>
                   <h3 class="font-bold text-base text-navy leading-snug">
-                    “The Verde Cruda avocado-tomatillo salsa is an instant staple in our fridge.”
+                    “You guys did a phenomenal job with the tacos. Everyone loved the tacos so much and all the dips! Paloma was a fantastic addition to the evening.”
                   </h3>
+                  <p class="text-xs text-navy/65 leading-relaxed">
+                    Live taco station &amp; house salsas catered for a private Vancouver celebration.
+                  </p>
                 </div>
-                <p class="text-xs font-bold text-navy/70 pt-2 border-t border-navy/10">@homersquareliving · Tagged @sombrerosvan</p>
+                <p class="text-xs font-bold text-navy/70 pt-2 border-t border-navy/10">Alyssa L. · Verified Catering Client</p>
               </a>
             </div>
           </div>
