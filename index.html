@@ -2598,41 +2598,22 @@
         return window.innerWidth < 768 || window.innerHeight > window.innerWidth * 1.1;
       }
 
-      function createProgressiveFrameSet({ count, getSrc, stride = 8, concurrency = 6, onFirstLoad = null }) {
+      function createProgressiveFrameSet({ count, getSrc, onFirstLoad = null }) {
         const imgs = Array.from({ length: count }, () => new Image());
         if (count <= 0) return imgs;
 
-        // Build 3-pass priority order: Frame 0 first -> every Nth keyframe -> every N/2 -> remaining frames
-        const queued = new Set([0]);
-        const queue = [];
-        const addStride = (step) => {
-          for (let i = 0; i < count; i += step) {
-            if (!queued.has(i)) {
-              queued.add(i);
-              queue.push(i);
-            }
+        let startedRest = false;
+        const startRest = () => {
+          if (startedRest) return;
+          startedRest = true;
+          if (typeof onFirstLoad === "function" && imgs[0] && imgs[0].naturalWidth > 0) {
+            onFirstLoad(imgs[0]);
           }
-        };
-        if (stride >= 4) addStride(stride);
-        if (stride >= 4) addStride(Math.max(2, Math.floor(stride / 2)));
-        addStride(1);
-
-        let cursor = 0;
-        let inFlight = 0;
-        const pump = () => {
-          while (inFlight < concurrency && cursor < queue.length) {
-            const idx = queue[cursor++];
-            const img = imgs[idx];
-            if (!img || img.src) continue;
-            inFlight++;
-            const done = () => {
-              inFlight--;
-              pump();
-            };
-            img.addEventListener("load", done, { once: true });
-            img.addEventListener("error", done, { once: true });
+          // Load every frame sequentially (2, 3, 4...) over HTTP/2 so playback is 100% smooth with zero 6-frame gaps
+          for (let i = 1; i < count; i++) {
+            const img = imgs[i];
             img.decoding = "async";
-            img.src = getSrc(idx);
+            img.src = getSrc(i);
           }
         };
 
@@ -2640,13 +2621,11 @@
         const first = imgs[0];
         first.decoding = "async";
         try { first.fetchPriority = "high"; } catch (e) {}
-        const startRest = () => {
-          if (typeof onFirstLoad === "function") onFirstLoad(first);
-          pump();
-        };
         first.addEventListener("load", startRest, { once: true });
         first.addEventListener("error", startRest, { once: true });
         first.src = getSrc(0);
+        // Safety fallback so remaining frames always start within 120ms even if Frame 1 is slow
+        setTimeout(startRest, 120);
         return imgs;
       }
 
