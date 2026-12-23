@@ -279,9 +279,19 @@
            - Desktop: assets/hero/frames/frame_0001.webp ...
            - Mobile Portrait: assets/hero/mobile-frames/frame_0001.webp ...
            ===================================================================== -->
-      <section id="hero-scrub" class="relative h-[240vh]">
+      <section id="hero-scrub" class="relative h-[310vh]">
 
         <div id="hero-sticky-stage" class="sticky top-0 h-screen w-screen overflow-hidden flex items-center justify-center">
+
+          <!-- Soft Atmospheric Food Splash Backdrop (establishes context on load, fades smoothly on scroll) -->
+          <div id="hero-splash-backdrop"
+               class="absolute inset-0 z-[15] pointer-events-none select-none overflow-hidden transition-opacity duration-150 ease-out"
+               style="opacity: 1;">
+            <img src="assets/platters/tacos-3x/frames/frame_0001.webp" alt="" aria-hidden="true"
+                 class="w-full h-full object-cover scale-105 blur-[3px] opacity-30 saturate-110" />
+            <div class="absolute inset-0"
+                 style="background: radial-gradient(circle at center, rgba(250,248,245,0.42) 0%, rgba(232,231,227,0.78) 72%, rgba(228,227,223,0.92) 100%);"></div>
+          </div>
 
           <!-- Centered Sombreros Hero Logo + Gently Bouncing Scroll Cue (lifts & fades on scroll) -->
           <div id="hero-watermark-layer"
@@ -357,8 +367,8 @@
           </div>
         </div>
 
-        <!-- Tighter Milestone Spacing (~68vh per card) for 360vh Hero -->
-        <div class="relative z-20 -mt-[100vh] pointer-events-none">
+        <!-- Milestone Cards start cleanly below the opening 100vh logo viewport -->
+        <div class="relative z-20 mt-0 pt-6 pointer-events-none">
           <div class="max-w-7xl mx-auto px-4 sm:px-8">
 
             <div class="min-h-[44vh] flex items-end sm:items-center justify-start pb-6 sm:pb-0 pt-14">
@@ -6349,6 +6359,11 @@
               const bannerOpacity = Math.max(0, Math.min(1, 1 - (smoothScrollProgress / 0.14)));
               watermarkEl.style.transform = `translateY(${liftPx.toFixed(1)}px)`;
               watermarkEl.style.opacity = bannerOpacity.toFixed(2);
+            }
+            const splashBackdropEl = document.getElementById("hero-splash-backdrop");
+            if (splashBackdropEl) {
+              const splashOpacity = Math.max(0, Math.min(1, 1 - (smoothScrollProgress / 0.12)));
+              splashBackdropEl.style.opacity = splashOpacity.toFixed(2);
             }
             const scrollCueEl = document.getElementById("hero-scroll-cue");
             if (scrollCueEl) {
