@@ -635,7 +635,7 @@
                     <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/75">
                       House-Made Sides
                     </p>
-                    <span class="px-2.5 py-0.5 rounded-full bg-coral/18 text-coral border border-coral/35 text-[11px] font-bold">
+                    <span id="platter-sides-price-badge" class="px-2.5 py-0.5 rounded-full bg-coral/18 text-coral border border-coral/35 text-[11px] font-bold">
                       +$1.99 each
                     </span>
                   </div>
@@ -651,7 +651,7 @@
                     </div>
                   </div>
                   <p class="text-[11px] text-white/55 pt-0.5">
-                    Also available: <span class="text-white/80 font-semibold">4x Tacos ($18.99)</span>
+                    Also available: <span id="platter-4x-tacos-price" class="text-white/80 font-semibold">4x Tacos ($18.99)</span>
                   </p>
                 </div>
               </div>
@@ -1833,6 +1833,7 @@
       websiteChatWebhookUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec",
       newsletterWebhookUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec",
       jobsHubWebhookUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec",
+      foodPricesFeedUrl: "https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec?action=getPublicFoodMenuPrices",
       jobsApplicationWebhookUrl: "",
       showStockCounts: false,
       houseProteins: [
@@ -4190,8 +4191,9 @@
           renderPosTable();
 
       // Render House-Made Proteins & Fillings Grid (assets/proteins/)
-      const proteinsGrid = document.getElementById("proteins-grid");
-      if (proteinsGrid && Array.isArray(SITE_CONFIG.houseProteins)) {
+      function renderHouseProteinsGrid() {
+        const proteinsGrid = document.getElementById("proteins-grid");
+        if (!proteinsGrid || !Array.isArray(SITE_CONFIG.houseProteins)) return;
         proteinsGrid.innerHTML = SITE_CONFIG.houseProteins.map((p) => {
           const base = p.image.replace(/\.(png|jpg|jpeg|webp)$/i, "");
           const fallbacks = `${base}.jpg,${base}.jpeg,${base}.webp`;
@@ -4217,6 +4219,9 @@
           `;
         }).join("");
       }
+      renderHouseProteinsGrid();
+
+      // (Food 2025 live sync runs once below)
 
       // Wire Built-In Jobs Application Form (with PDF/CV Upload)
       const jobResumeInput = document.getElementById("job-resume");
@@ -4360,8 +4365,9 @@
           renderPosTable();
 
       // Render House-Made Proteins & Fillings Grid (assets/proteins/)
-      const proteinsGrid = document.getElementById("proteins-grid");
-      if (proteinsGrid && Array.isArray(SITE_CONFIG.houseProteins)) {
+      function renderHouseProteinsGrid() {
+        const proteinsGrid = document.getElementById("proteins-grid");
+        if (!proteinsGrid || !Array.isArray(SITE_CONFIG.houseProteins)) return;
         proteinsGrid.innerHTML = SITE_CONFIG.houseProteins.map((p) => {
           const base = p.image.replace(/\.(png|jpg|jpeg|webp)$/i, "");
           const fallbacks = `${base}.jpg,${base}.jpeg,${base}.webp`;
@@ -4387,6 +4393,9 @@
           `;
         }).join("");
       }
+      renderHouseProteinsGrid();
+
+      // (Food 2025 live sync runs once below)
 
       // Wire Built-In Jobs Application Form (with PDF/CV Upload)
       const jobResumeInput = document.getElementById("job-resume");
@@ -4530,8 +4539,9 @@
           renderPosTable();
 
       // Render House-Made Proteins & Fillings Grid (assets/proteins/)
-      const proteinsGrid = document.getElementById("proteins-grid");
-      if (proteinsGrid && Array.isArray(SITE_CONFIG.houseProteins)) {
+      function renderHouseProteinsGrid() {
+        const proteinsGrid = document.getElementById("proteins-grid");
+        if (!proteinsGrid || !Array.isArray(SITE_CONFIG.houseProteins)) return;
         proteinsGrid.innerHTML = SITE_CONFIG.houseProteins.map((p) => {
           const base = p.image.replace(/\.(png|jpg|jpeg|webp)$/i, "");
           const fallbacks = `${base}.jpg,${base}.jpeg,${base}.webp`;
@@ -4557,6 +4567,9 @@
           `;
         }).join("");
       }
+      renderHouseProteinsGrid();
+
+      // (Food 2025 live sync runs once below)
 
       // Wire Built-In Jobs Application Form (with PDF/CV Upload)
       const jobResumeInput = document.getElementById("job-resume");
@@ -4712,8 +4725,9 @@
               renderPosTable();
 
       // Render House-Made Proteins & Fillings Grid (assets/proteins/)
-      const proteinsGrid = document.getElementById("proteins-grid");
-      if (proteinsGrid && Array.isArray(SITE_CONFIG.houseProteins)) {
+      function renderHouseProteinsGrid() {
+        const proteinsGrid = document.getElementById("proteins-grid");
+        if (!proteinsGrid || !Array.isArray(SITE_CONFIG.houseProteins)) return;
         proteinsGrid.innerHTML = SITE_CONFIG.houseProteins.map((p) => {
           const base = p.image.replace(/\.(png|jpg|jpeg|webp)$/i, "");
           const fallbacks = `${base}.jpg,${base}.jpeg,${base}.webp`;
@@ -4739,6 +4753,9 @@
           `;
         }).join("");
       }
+      renderHouseProteinsGrid();
+
+      // (Food 2025 live sync runs once below)
 
       // Wire Built-In Jobs Application Form (with PDF/CV Upload)
       const jobResumeInput = document.getElementById("job-resume");
@@ -4902,8 +4919,9 @@
                 renderPosTable();
 
       // Render House-Made Proteins & Fillings Grid (assets/proteins/)
-      const proteinsGrid = document.getElementById("proteins-grid");
-      if (proteinsGrid && Array.isArray(SITE_CONFIG.houseProteins)) {
+      function renderHouseProteinsGrid() {
+        const proteinsGrid = document.getElementById("proteins-grid");
+        if (!proteinsGrid || !Array.isArray(SITE_CONFIG.houseProteins)) return;
         proteinsGrid.innerHTML = SITE_CONFIG.houseProteins.map((p) => {
           const base = p.image.replace(/\.(png|jpg|jpeg|webp)$/i, "");
           const fallbacks = `${base}.jpg,${base}.jpeg,${base}.webp`;
@@ -4929,6 +4947,9 @@
           `;
         }).join("");
       }
+      renderHouseProteinsGrid();
+
+      // (Food 2025 live sync runs once below)
 
       // Wire Built-In Jobs Application Form (with PDF/CV Upload)
       const jobResumeInput = document.getElementById("job-resume");
@@ -5068,8 +5089,9 @@
       renderPosTable();
 
       // Render House-Made Proteins & Fillings Grid (assets/proteins/)
-      const proteinsGrid = document.getElementById("proteins-grid");
-      if (proteinsGrid && Array.isArray(SITE_CONFIG.houseProteins)) {
+      function renderHouseProteinsGrid() {
+        const proteinsGrid = document.getElementById("proteins-grid");
+        if (!proteinsGrid || !Array.isArray(SITE_CONFIG.houseProteins)) return;
         proteinsGrid.innerHTML = SITE_CONFIG.houseProteins.map((p) => {
           const base = p.image.replace(/\.(png|jpg|jpeg|webp)$/i, "");
           const fallbacks = `${base}.jpg,${base}.jpeg,${base}.webp`;
@@ -5095,6 +5117,9 @@
           `;
         }).join("");
       }
+      renderHouseProteinsGrid();
+
+      // (Food 2025 live sync runs once below)
 
       // Wire Built-In Jobs Application Form (with PDF/CV Upload)
       const jobResumeInput = document.getElementById("job-resume");
@@ -5592,6 +5617,104 @@
           setTimeout(pollWebsiteChat, 700);
         });
       }
+
+      // =======================================================================
+      // 5B-2. LIVE AUPHAN POS "FOOD 2025" RETAIL PRICE SYNC
+      // =======================================================================
+      (function syncLiveFood2025Prices() {
+        const feedUrl = SITE_CONFIG.foodPricesFeedUrl;
+        if (!feedUrl || window.__sombrerosFood2025Synced) return;
+        window.__sombrerosFood2025Synced = true;
+        const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+        fetch(feedUrl)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((payload) => {
+            if (!payload || !payload.ok || !Array.isArray(payload.items) || !payload.items.length) return;
+            const food2025 = payload.items.filter((x) => x && x.isFood2025 && Number(x.price) > 0);
+            const allItems = payload.items.filter((x) => x && Number(x.price) > 0);
+            const findPrice = (patterns, preferFood2025 = true) => {
+              const pools = preferFood2025 && food2025.length ? [food2025, allItems] : [allItems];
+              for (const pool of pools) {
+                for (const pat of patterns) {
+                  const hit = pool.find((it) => pat.test(norm(it.name)));
+                  if (hit) return Number(hit.price);
+                }
+              }
+              return 0;
+            };
+
+            const platterMatchers = {
+              "quesabirria": [/\bquesabirria\b.*\b2\b|\b2\s*x?\b.*\bquesabirria\b|\bquesabirria\b(?!.*catering|.*mini|.*1\b)/],
+              "tacos-platter": [/\b3\s*x?\b.*\btaco.*platter\b|\btaco.*platter\b|\b3\s*x?\s*(street\s*)?tacos?\b/],
+              "enchiladas": [/\benchilada/],
+              "chilaquiles": [/\bchilaquiles?\b/],
+              "tamales": [/\b1\s*x?\b.*\btamal|\btamal(es)?\b(?!.*6\b|.*12\b|.*doz)/]
+            };
+            const tabLabels = ["Quesabirria", "3x Tacos", "Enchiladas", "Chilaquiles", "Tamales"];
+            let platterUpdated = false;
+            SITE_CONFIG.platters.forEach((dish, idx) => {
+              const pats = platterMatchers[dish.id];
+              if (!pats) return;
+              const p = findPrice(pats, true);
+              if (p > 0) {
+                dish.price = `$${p.toFixed(2)}`;
+                platterUpdated = true;
+                const tabBtn = document.querySelector(`.dish-tab-btn[data-dish-index="${idx}"]`);
+                if (tabBtn && tabLabels[idx]) tabBtn.textContent = `${tabLabels[idx]} · ${dish.price}`;
+              }
+            });
+            if (platterUpdated) {
+              const curDish = SITE_CONFIG.platters[activeDishIndex];
+              if (curDish && dishPrice) dishPrice.textContent = curDish.price;
+            }
+
+            const sideP = findPrice([/\bside\b.*\b(rice|beans)\b/, /\b(mexican\s*)?rice\b(?!.*550)/, /\brefried\s*beans\b(?!.*550)/], true);
+            const sidesBadge = document.getElementById("platter-sides-price-badge");
+            if (sideP > 0 && sideP < 6 && sidesBadge) sidesBadge.textContent = `+$${sideP.toFixed(2)} each`;
+            const fourTacoP = findPrice([/\b4\s*x?\s*(street\s*)?tacos?\b/], true);
+            const fourTacoEl = document.getElementById("platter-4x-tacos-price");
+            if (fourTacoP > 0 && fourTacoEl) fourTacoEl.textContent = `4x Tacos ($${fourTacoP.toFixed(2)})`;
+
+            const proteinMatchers = {
+              "sombreros-chorizo": [/\bchorizo\b(?!.*value|.*large)/],
+              "chicken-tinga": [/\bchicken\s*tinga\b.*\b550|\btinga.*\bchicken\b/],
+              "beef-tinga": [/\bbeef\s*tinga\b.*\b550|\btinga.*\bbeef\b/],
+              "pork-cochinita": [/\bcochinita\b.*\b550|\bpork\s*cochinita\b/],
+              "sombreros-carnitas-550g": [/\bcarnitas\b.*\b550|\bsombreros\s*carnitas\b/],
+              "sombreros-champinones": [/\brajas\b.*\bchamp|\bchampinones\b/],
+              "sombreros-mexican-rice": [/\bmexican\s*rice\b.*\b550|\bsombreros\s*mexican\s*rice\b/],
+              "sombreros-refried-beans-550g": [/\brefried\s*beans\b.*\b550(?!.*spicy)|\bsombreros\s*refried\s*beans\b(?!.*spicy)/],
+              "sombreros-spicy-refried-beans": [/\bspicy\s*refried\s*beans\b.*\b550|\bspicy\s*refried\s*beans\b/]
+            };
+            let proteinsUpdated = false;
+            (SITE_CONFIG.houseProteins || []).forEach((hp) => {
+              const pats = proteinMatchers[hp.id];
+              if (!pats) return;
+              const p = findPrice(pats, false);
+              if (p > 0) {
+                hp.price = `$${p.toFixed(2)}`;
+                proteinsUpdated = true;
+              }
+            });
+            if (proteinsUpdated && typeof renderHouseProteinsGrid === "function") renderHouseProteinsGrid();
+
+            const salsaCards = document.querySelectorAll("#view-grocery article");
+            salsaCards.forEach((card) => {
+              const h3 = card.querySelector("h3");
+              const priceEl = card.querySelector("span.text-coral");
+              if (!h3 || !priceEl || !priceEl.textContent.trim().startsWith("$")) return;
+              const title = norm(h3.textContent);
+              const is500 = title.includes("500ml");
+              let p = 0;
+              if (title.includes("verde cruda")) p = findPrice([is500 ? /verde\s*cruda.*500/ : /verde\s*cruda(?!.*500)/], false);
+              else if (title.includes("roja picosa")) p = findPrice([is500 ? /roja\s*picosa.*500/ : /roja\s*picosa(?!.*500)/], false);
+              else if (title.includes("tatemada")) p = findPrice([is500 ? /tatemada.*500/ : /tatemada(?!.*500)/], false);
+              else if (title.includes("verde classica")) p = findPrice([is500 ? /verde\s*classica.*500/ : /verde\s*classica(?!.*500)/], false);
+              if (p > 0) priceEl.textContent = `$${p.toFixed(2)}`;
+            });
+          })
+          .catch(() => {});
+      })();
 
       // =======================================================================
       // 5C. NEWSLETTER / VIP LIST SUBSCRIBE FORM
