@@ -2596,34 +2596,58 @@
         return window.innerWidth < 768 || window.innerHeight > window.innerWidth * 1.1;
       }
 
-      function createProgressiveFrameSet({ count, getSrc, onFirstLoad = null }) {
+      function createProgressiveFrameSet({ count, getSrc, frameStep = 1, concurrency = 16, deferRest = false, onFirstLoad = null }) {
         const imgs = Array.from({ length: count }, () => new Image());
         if (count <= 0) return imgs;
 
-        let startedRest = false;
-        const startRest = () => {
-          if (startedRest) return;
-          startedRest = true;
-          if (typeof onFirstLoad === "function" && imgs[0] && imgs[0].naturalWidth > 0) {
-            onFirstLoad(imgs[0]);
-          }
-          // Load every frame sequentially (2, 3, 4...) over HTTP/2 so playback is 100% smooth with zero 6-frame gaps
-          for (let i = 1; i < count; i++) {
-            const img = imgs[i];
+        const queue = [];
+        for (let i = frameStep; i < count; i += frameStep) {
+          queue.push(i);
+        }
+
+        let cursor = 0;
+        let inFlight = 0;
+        let restStarted = false;
+        const pump = () => {
+          while (inFlight < concurrency && cursor < queue.length) {
+            const idx = queue[cursor++];
+            const img = imgs[idx];
+            if (!img || img.src) continue;
+            inFlight++;
+            const done = () => {
+              inFlight--;
+              pump();
+            };
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", done, { once: true });
             img.decoding = "async";
-            img.src = getSrc(i);
+            img.src = getSrc(idx);
           }
         };
+
+        const startRest = () => {
+          if (restStarted) return;
+          restStarted = true;
+          pump();
+        };
+
+        // Allow deferred activation (e.g. start platter frames when scrolled near #platters)
+        imgs._startRest = startRest;
 
         // Load Frame 1 immediately with highest priority so the real photo paints in <100ms
         const first = imgs[0];
         first.decoding = "async";
         try { first.fetchPriority = "high"; } catch (e) {}
-        first.addEventListener("load", startRest, { once: true });
-        first.addEventListener("error", startRest, { once: true });
+        const onFirstDone = () => {
+          if (typeof onFirstLoad === "function" && first.naturalWidth > 0) {
+            onFirstLoad(first);
+          }
+          if (!deferRest) startRest();
+        };
+        first.addEventListener("load", onFirstDone, { once: true });
+        first.addEventListener("error", onFirstDone, { once: true });
         first.src = getSrc(0);
-        // Safety fallback so remaining frames always start within 120ms even if Frame 1 is slow
-        setTimeout(startRest, 120);
+        if (!deferRest) setTimeout(startRest, 180);
         return imgs;
       }
 
@@ -2643,8 +2667,9 @@
         const { folder, prefix, ext, count, padLength } = activeFrameConfig;
         heroFrameImages = createProgressiveFrameSet({
           count,
-          stride: 6,
-          concurrency: 6,
+          frameStep: useMobile ? 2 : 1,
+          concurrency: useMobile ? 12 : 24,
+          deferRest: false,
           getSrc: (i) => `${folder}/${prefix}${String(i + 1).padStart(padLength, "0")}.${ext}`,
           onFirstLoad: (img) => {
             if (img.naturalWidth > 0) {
@@ -2934,13 +2959,40 @@
       const platterBitmapCache = new Map();
       let cacheJobToken = 0;
 
+      let plattersActivated = false;
+      function activatePlatterStreaming() {
+        if (plattersActivated) return;
+        plattersActivated = true;
+        const dish = SITE_CONFIG.platters[activeDishIndex];
+        const set = dish ? platterFrameSets.get(dish.id) : null;
+        if (set && typeof set._startRest === "function") set._startRest();
+      }
+      const plattersSectionEl = document.getElementById("platters");
+      if (plattersSectionEl && typeof IntersectionObserver === "function") {
+        const plattersObs = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            activatePlatterStreaming();
+            plattersObs.disconnect();
+          }
+        }, { rootMargin: "700px 0px" });
+        plattersObs.observe(plattersSectionEl);
+      } else {
+        plattersActivated = true;
+      }
+
       function ensureDishFrameImages(dish) {
         if (!dish || !dish.frameCount || dish.frameCount <= 0) return null;
-        if (platterFrameSets.has(dish.id)) return platterFrameSets.get(dish.id);
+        if (platterFrameSets.has(dish.id)) {
+          const existing = platterFrameSets.get(dish.id);
+          if (plattersActivated && existing && typeof existing._startRest === "function") existing._startRest();
+          return existing;
+        }
+        const useMobile = isMobilePortraitViewport();
         const imgs = createProgressiveFrameSet({
           count: dish.frameCount,
-          stride: 8,
-          concurrency: 6,
+          frameStep: useMobile ? 2 : 1,
+          concurrency: useMobile ? 12 : 24,
+          deferRest: !plattersActivated,
           getSrc: (i) => {
             const num = String(i + 1).padStart(dish.padLength || 4, "0");
             return `${dish.framesFolder}/${dish.framePrefix || "frame_"}${num}.${dish.frameExt || "webp"}`;
