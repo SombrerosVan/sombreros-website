@@ -420,7 +420,7 @@
                     Bringing Mexico to You.
                   </h2>
                   <p class="text-xs sm:text-sm text-navy/75 max-w-md mx-auto">
-                    Order hot street tacos and platters for pickup online, or spin our 360° studio platters below.
+                    Order hot street tacos and platters for pickup online, or preview our hot kitchen menu items below.
                   </p>
                 </div>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
@@ -431,7 +431,7 @@
                   </a>
                   <a href="#platters"
                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-navy/20 bg-white text-navy font-bold text-xs sm:text-sm tracking-wider uppercase hover:border-coral hover:text-coral transition-colors">
-                    <span>360° PLATTERS ↓</span>
+                    <span>MENU ITEMS ↓</span>
                   </a>
                 </div>
               </article>
@@ -454,13 +454,13 @@
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div class="space-y-2 max-w-2xl">
               <span class="text-xs font-bold uppercase tracking-[0.24em] text-coral">
-                Hot Kitchen · Interactive 360° Studio
+                Hot Kitchen · Order Online for Pickup
               </span>
               <h2 class="font-bold text-3xl sm:text-5xl text-white leading-[1.1]">
-                360° Studio Platter Turntables
+                Menu Items to Order Online
               </h2>
               <p class="text-sm sm:text-base text-white/70 leading-relaxed">
-                Drag left or right across any dish—or use the slider below—to inspect our Quesabirria, Street Tacos, Verde Enchiladas, Chilaquiles, and Banana-Leaf Tamales.
+                Every hot kitchen dish below is made to order online for quick Yaletown pickup—tap any item or drag to preview it before ordering.
               </p>
               <div class="pt-1 inline-flex flex-wrap items-center gap-x-3 gap-y-1 px-3.5 py-2 rounded-2xl bg-studio-card border border-white/15 text-xs text-white/85">
                 <span class="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-coral">
@@ -483,7 +483,7 @@
 
               <a data-config-link="onlineOrderingUrl" href="https://oftendining.com/?store_id=10937" target="_blank" rel="noopener noreferrer"
                  class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-coral text-white font-bold text-xs sm:text-sm tracking-wide hover:bg-coral-dark transition-colors shadow-lg shadow-coral/20">
-                <span>Full Menu</span>
+                <span>Order Full Menu Online</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -2588,6 +2588,7 @@
       let lastSeekTime = -1;
       let usingCustomVideoOverride = false;
       let lastSampledFrameIdx = -1;
+      let heroNeedsRedraw = true;
       let activeHeroMode = "";
       let heroFrameImages = [];
       let activeFrameConfig = SITE_CONFIG.heroFrames;
@@ -2596,7 +2597,7 @@
         return window.innerWidth < 768 || window.innerHeight > window.innerWidth * 1.1;
       }
 
-      function createProgressiveFrameSet({ count, getSrc, frameStep = 1, concurrency = 16, deferRest = false, onFirstLoad = null }) {
+      function createProgressiveFrameSet({ count, getSrc, frameStep = 1, concurrency = 16, deferRest = false, onFirstLoad = null, onFrameLoad = null }) {
         const imgs = Array.from({ length: count }, () => new Image());
         if (count <= 0) return imgs;
 
@@ -2616,6 +2617,7 @@
             inFlight++;
             const done = () => {
               inFlight--;
+              if (typeof onFrameLoad === "function") onFrameLoad(img, idx);
               pump();
             };
             img.addEventListener("load", done, { once: true });
@@ -2642,6 +2644,7 @@
           if (typeof onFirstLoad === "function" && first.naturalWidth > 0) {
             onFirstLoad(first);
           }
+          if (typeof onFrameLoad === "function") onFrameLoad(first, 0);
           if (!deferRest) startRest();
         };
         first.addEventListener("load", onFirstDone, { once: true });
@@ -2659,6 +2662,7 @@
         activeHeroMode = nextMode;
         activeFrameConfig = useMobile ? SITE_CONFIG.heroMobileFrames : SITE_CONFIG.heroFrames;
         lastSampledFrameIdx = -1;
+        heroNeedsRedraw = true;
 
         if (tacoSourceLabel && !usingCustomVideoOverride) {
           tacoSourceLabel.textContent = `${activeFrameConfig.count} Frames · ${activeFrameConfig.folder}`;
@@ -2668,13 +2672,17 @@
         heroFrameImages = createProgressiveFrameSet({
           count,
           frameStep: useMobile ? 2 : 1,
-          concurrency: useMobile ? 12 : 24,
+          concurrency: useMobile ? 8 : 24,
           deferRest: false,
           getSrc: (i) => `${folder}/${prefix}${String(i + 1).padStart(padLength, "0")}.${ext}`,
           onFirstLoad: (img) => {
+            heroNeedsRedraw = true;
             if (img.naturalWidth > 0) {
               sampleWhiteIsolatedPerimeter(img, img.naturalWidth, img.naturalHeight);
             }
+          },
+          onFrameLoad: () => {
+            heroNeedsRedraw = true;
           }
         });
       }
@@ -6430,10 +6438,11 @@
 
         if (!viewKitchen || !viewKitchen.classList.contains("hidden")) {
           smoothScrollProgress += (targetScrollProgress - smoothScrollProgress) * Math.min(1, dt * 21.6);
-          const heroChanged = Math.abs(smoothScrollProgress - lastDrawnHeroProgress) > 0.00025 || lastDrawnHeroProgress < 0;
+          const heroChanged = Math.abs(smoothScrollProgress - lastDrawnHeroProgress) > 0.00025 || lastDrawnHeroProgress < 0 || heroNeedsRedraw;
 
           if (heroChanged) {
             lastDrawnHeroProgress = smoothScrollProgress;
+            heroNeedsRedraw = false;
             if (heroProgressPct) {
               heroProgressPct.textContent = `${Math.round(smoothScrollProgress * 100)}%`;
             }
