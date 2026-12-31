@@ -287,11 +287,16 @@
         <p id="rosca-banner-copy" class="text-[11.5px] md:text-base font-medium text-white/90 leading-snug">
           <strong class="text-[#F5C451]">Pre-Order Until Sun, Jan 3</strong> · <a href="tel:6048793089" class="underline decoration-[#F5C451]/70 hover:text-[#F5C451] transition-colors font-semibold">(604) 879-3089</a> or <a href="mailto:info@sombreros.ca?subject=Rosca%20de%20Reyes%20Pre-Order" class="underline decoration-[#F5C451]/70 hover:text-[#F5C451] transition-colors font-semibold">info@sombreros.ca</a>
         </p>
-        <div class="hidden md:flex items-center gap-2 shrink-0">
-          <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5C451]/85">Pre-Orders Close In</span>
-          <span id="rosca-countdown-pill" class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-white/10 border border-[#F5C451]/60 text-[#F5C451] font-extrabold tabular-nums text-base lg:text-lg tracking-wide whitespace-nowrap">
-            Loading…
-          </span>
+        <div class="flex items-center justify-center gap-2.5 shrink-0">
+          <button type="button" onclick="openRoscaPreOrderModal()" class="px-3.5 md:px-4 py-1 md:py-1.5 rounded-full bg-coral hover:bg-coral-dark text-white font-extrabold text-[11px] md:text-xs uppercase tracking-wider shadow-md shadow-coral/30 transition-all cursor-pointer whitespace-nowrap">
+            Pre-Order Now →
+          </button>
+          <div class="hidden lg:flex items-center gap-1.5">
+            <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#F5C451]/85">Closes In</span>
+            <span id="rosca-countdown-pill" class="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-white/10 border border-[#F5C451]/60 text-[#F5C451] font-extrabold tabular-nums text-sm lg:text-base tracking-wide whitespace-nowrap">
+              Loading…
+            </span>
+          </div>
         </div>
       </div>
       <button type="button" onclick="document.getElementById('rosca-live-banner').style.display='none';" aria-label="Dismiss Rosca de Reyes announcement"
@@ -333,8 +338,165 @@
         tick();
         setInterval(tick, 1000);
       })();
+
+      function openRoscaPreOrderModal() {
+        const m = document.getElementById('rosca-preorder-modal');
+        if (m) {
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+          document.getElementById('rosca-form-wrap').classList.remove('hidden');
+          document.getElementById('rosca-confirm-wrap').classList.add('hidden');
+        }
+      }
+      function closeRoscaPreOrderModal() {
+        const m = document.getElementById('rosca-preorder-modal');
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+      }
+      function updateRoscaTotalPreview() {
+        const q = Math.max(1, Math.min(20, parseInt(document.getElementById('rosca-qty')?.value || '1', 10) || 1));
+        const el = document.getElementById('rosca-total-preview');
+        if (el) el.textContent = '$' + (q * 35).toFixed(2);
+      }
+      async function submitRoscaPreOrderForm(ev) {
+        ev.preventDefault();
+        const btn = document.getElementById('rosca-submit-btn');
+        const errEl = document.getElementById('rosca-form-err');
+        if (errEl) errEl.classList.add('hidden');
+        const name = String(document.getElementById('rosca-name')?.value || '').trim();
+        const phone = String(document.getElementById('rosca-phone')?.value || '').trim();
+        const email = String(document.getElementById('rosca-email')?.value || '').trim();
+        const qty = Math.max(1, Math.min(20, parseInt(document.getElementById('rosca-qty')?.value || '1', 10) || 1));
+        const pickupDay = String(document.getElementById('rosca-pickup')?.value || 'Sunday, Jan 3').trim();
+        const notes = String(document.getElementById('rosca-notes')?.value || '').trim();
+        if (!name || !phone || !email) {
+          if (errEl) { errEl.textContent = 'Please enter your name, phone number, and email.'; errEl.classList.remove('hidden'); }
+          return;
+        }
+        const total = qty * 35;
+        const refCode = 'ROSCA-' + String(Math.floor(1000 + Math.random() * 9000));
+        if (btn) { btn.disabled = true; btn.textContent = 'Submitting…'; }
+        try {
+          const url = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.cateringHubWebhookUrl)
+            ? SITE_CONFIG.cateringHubWebhookUrl
+            : 'https://script.google.com/macros/s/AKfycbyTY6uwrxuZIeXsDNMPwmNUkHejo4rUR-8h8ghY8ZcoEKJMBbGS8BiSy2rp6MGzmouoFg/exec';
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'submitRoscaPreOrder',
+              order: { refCode, name, phone, email, qty, unitPrice: 35, total, pickupDay, notes }
+            })
+          });
+          document.getElementById('rosca-conf-ref').textContent = refCode;
+          document.getElementById('rosca-conf-amt').textContent = '$' + total.toFixed(2);
+          document.getElementById('rosca-conf-summary').textContent = qty + ' × Rosca de Reyes · Pickup: ' + pickupDay;
+          document.getElementById('rosca-form-wrap').classList.add('hidden');
+          document.getElementById('rosca-confirm-wrap').classList.remove('hidden');
+        } catch (e) {
+          if (errEl) { errEl.textContent = 'Network error — please email info@sombreros.ca or call (604) 879-3089.'; errEl.classList.remove('hidden'); }
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Reserve & View e-Transfer Instructions →'; }
+        }
+      }
+      function copyRoscaEtransferEmail(btnEl) {
+        try {
+          navigator.clipboard.writeText('info@sombreros.ca');
+          if (btnEl) { btnEl.textContent = '✓ Copied!'; setTimeout(() => { btnEl.textContent = 'Copy Email'; }, 2000); }
+        } catch (e) {}
+      }
     </script>
   </header>
+
+  <!-- Rosca de Reyes Pre-Order Modal (Interac e-Transfer) -->
+  <div id="rosca-preorder-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-navy/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeRoscaPreOrderModal();">
+    <div class="bg-white text-navy rounded-2xl max-w-md w-full shadow-2xl border border-navy/10 overflow-hidden max-h-[92vh] overflow-y-auto">
+      <div class="bg-navy text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-coral text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">👑 Pre-Order Until Sun, Jan 3</span>
+          <h3 class="text-lg font-extrabold leading-tight">Rosca de Reyes Pre-Order</h3>
+        </div>
+        <button type="button" onclick="closeRoscaPreOrderModal()" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-white/70 hover:text-white hover:bg-white/15 text-xl font-bold cursor-pointer">×</button>
+      </div>
+
+      <div id="rosca-form-wrap" class="p-5">
+        <p class="text-xs text-navy/75 mb-4 leading-relaxed">
+          Reserve your traditional Mexican <strong>Rosca de Reyes</strong> (<strong>$35 each</strong>) for pickup at <strong>1151 Homer St, Yaletown</strong>. Payment via <strong>Interac e-Transfer</strong> confirms your hold.
+        </p>
+        <form onsubmit="submitRoscaPreOrderForm(event)" class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-navy/70 mb-1">Full Name *</label>
+            <input id="rosca-name" type="text" required class="w-full px-3 py-2 rounded-lg border border-navy/20 text-sm focus:outline-none focus:border-coral" placeholder="Your name" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-navy/70 mb-1">Phone *</label>
+              <input id="rosca-phone" type="tel" required class="w-full px-3 py-2 rounded-lg border border-navy/20 text-sm focus:outline-none focus:border-coral" placeholder="(604) 555-1234" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-navy/70 mb-1">Email *</label>
+              <input id="rosca-email" type="email" required class="w-full px-3 py-2 rounded-lg border border-navy/20 text-sm focus:outline-none focus:border-coral" placeholder="you@email.com" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-navy/70 mb-1">Quantity ($35 ea)</label>
+              <select id="rosca-qty" onchange="updateRoscaTotalPreview()" class="w-full px-3 py-2 rounded-lg border border-navy/20 text-sm font-bold focus:outline-none focus:border-coral">
+                <option value="1">1 Rosca ($35)</option>
+                <option value="2">2 Roscas ($70)</option>
+                <option value="3">3 Roscas ($105)</option>
+                <option value="4">4 Roscas ($140)</option>
+                <option value="5">5 Roscas ($175)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-navy/70 mb-1">Pickup Day</label>
+              <select id="rosca-pickup" class="w-full px-3 py-2 rounded-lg border border-navy/20 text-sm font-semibold focus:outline-none focus:border-coral">
+                <option value="Sunday, Jan 3">Sunday, Jan 3</option>
+                <option value="Monday, Jan 4">Monday, Jan 4</option>
+                <option value="Tuesday, Jan 5">Tuesday, Jan 5</option>
+                <option value="Wednesday, Jan 6 (Día de Reyes)">Wed, Jan 6 (Día de Reyes)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-navy/70 mb-1">Notes (Optional)</label>
+            <input id="rosca-notes" type="text" class="w-full px-3 py-2 rounded-lg border border-navy/20 text-sm focus:outline-none focus:border-coral" placeholder="Approximate pickup time or notes" />
+          </div>
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-cream border border-navy/10">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy/70">Total Due (e-Transfer)</span>
+            <span id="rosca-total-preview" class="text-lg font-extrabold text-coral">$35.00</span>
+          </div>
+          <div id="rosca-form-err" class="hidden text-xs font-bold text-coral"></div>
+          <button id="rosca-submit-btn" type="submit" class="w-full py-3 rounded-full bg-coral hover:bg-coral-dark text-white font-extrabold text-xs uppercase tracking-wider shadow-md shadow-coral/25 transition-all cursor-pointer">
+            Reserve &amp; View e-Transfer Instructions →
+          </button>
+        </form>
+      </div>
+
+      <div id="rosca-confirm-wrap" class="hidden p-5 space-y-4">
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">✓ Pre-Order Request Received</div>
+          <div id="rosca-conf-summary" class="text-sm font-bold mt-1"></div>
+          <div class="text-xs mt-1">Reference: <strong id="rosca-conf-ref" class="font-mono"></strong></div>
+        </div>
+        <div class="p-4 rounded-xl bg-cream border-2 border-coral/35 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-coral">Final Step: Send Interac e-Transfer</div>
+          <p class="text-xs text-navy/85 leading-relaxed">
+            To lock in your Rosca de Reyes, send <strong id="rosca-conf-amt" class="text-navy text-sm"></strong> via Interac e-Transfer to:
+          </p>
+          <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-navy/15">
+            <strong class="text-sm text-navy select-all">info@sombreros.ca</strong>
+            <button type="button" onclick="copyRoscaEtransferEmail(this)" class="px-2.5 py-1 rounded-md bg-navy text-white text-[11px] font-bold cursor-pointer">Copy Email</button>
+          </div>
+          <p class="text-[11px] text-navy/70 leading-snug">
+            Please include your <strong>Name</strong> and <strong>Reference #</strong> in the e-Transfer message. Unpaid holds are not guaranteed.
+          </p>
+        </div>
+        <button type="button" onclick="closeRoscaPreOrderModal()" class="w-full py-2.5 rounded-full bg-navy text-white font-bold text-xs uppercase tracking-wider cursor-pointer">Done</button>
+      </div>
+    </div>
+  </div>
 
   <main>
 
