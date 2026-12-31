@@ -271,36 +271,24 @@
     </div>
 
     <!-- Live Seasonal Announcement Bar: Rosca de Reyes (Auto-flips Sun Jan 3 & auto-hides after Jan 7) -->
-    <div id="rosca-live-banner" class="bg-gradient-to-r from-[#0B1B32] via-[#13294B] to-[#0B1B32] text-white border-t-2 border-coral/80 border-b-2 border-[#F5C451]/45 shadow-xl transition-all">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-6 flex items-center justify-between gap-4">
-        <div class="flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3 sm:gap-6 flex-1 min-w-0 text-center sm:text-left">
-          <div class="space-y-1">
-            <div class="flex items-center justify-center sm:justify-start gap-2.5 flex-wrap">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-coral text-white font-extrabold uppercase tracking-[0.16em] text-xs sm:text-sm shadow-md shadow-coral/30">
-                <span aria-hidden="true">👑</span> Seasonal Special
-              </span>
-              <span class="font-extrabold text-xl sm:text-3xl tracking-wide text-white uppercase leading-none">
-                Rosca de Reyes
-              </span>
-            </div>
-            <p id="rosca-banner-copy" class="text-sm sm:text-lg font-semibold text-white/90 leading-snug">
-              Arriving <strong class="text-[#F5C451]">Sunday, Jan 3</strong> · Walk-In Only · Limited Quantities · 1151 Homer St
-            </p>
-          </div>
-          <div class="flex flex-col items-center sm:items-end shrink-0">
-            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#F5C451]/85 mb-1">
-              Arriving In
-            </span>
-            <span id="rosca-countdown-pill" class="inline-flex items-center justify-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-white/10 border-2 border-[#F5C451]/60 text-[#F5C451] font-extrabold tabular-nums text-lg sm:text-2xl tracking-wide whitespace-nowrap shadow-inner">
-              Loading…
-            </span>
-          </div>
+    <div id="rosca-live-banner" class="relative bg-gradient-to-r from-[#0B1B32] via-[#13294B] to-[#0B1B32] text-white border-t border-coral/70 border-b border-[#F5C451]/35 shadow-md transition-all">
+      <div class="max-w-5xl mx-auto px-10 sm:px-12 py-2.5 sm:py-3.5 flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5">
+        <div class="flex items-center justify-center flex-wrap gap-2 sm:gap-3">
+          <span class="inline-flex items-center gap-1.5 font-extrabold text-sm sm:text-lg tracking-wider text-white uppercase leading-none">
+            <span aria-hidden="true">👑</span> Rosca de Reyes
+          </span>
+          <span id="rosca-countdown-pill" class="inline-flex items-center justify-center px-3 py-0.5 sm:py-1 rounded-full bg-white/10 border border-[#F5C451]/55 text-[#F5C451] font-extrabold tabular-nums text-xs sm:text-sm tracking-wide whitespace-nowrap">
+            Loading…
+          </span>
         </div>
-        <button type="button" onclick="document.getElementById('rosca-live-banner').style.display='none';" aria-label="Dismiss Rosca de Reyes announcement"
-                class="shrink-0 self-start sm:self-center w-8 h-8 rounded-full inline-flex items-center justify-center text-white/65 hover:text-white hover:bg-white/15 transition-colors text-lg font-bold cursor-pointer">
-          ×
-        </button>
+        <p id="rosca-banner-copy" class="text-[11.5px] sm:text-sm font-medium text-white/85 leading-snug">
+          Arriving <strong class="text-[#F5C451]">Sunday, Jan 3</strong> · Walk-In Only · Limited Quantities
+        </p>
       </div>
+      <button type="button" onclick="document.getElementById('rosca-live-banner').style.display='none';" aria-label="Dismiss Rosca de Reyes announcement"
+              class="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full inline-flex items-center justify-center text-white/60 hover:text-white hover:bg-white/15 transition-colors text-base font-bold cursor-pointer">
+        ×
+      </button>
     </div>
     <script>
       (function initRoscaCountdownBanner() {
