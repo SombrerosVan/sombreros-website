@@ -271,21 +271,33 @@
     </div>
 
     <!-- Live Seasonal Announcement Bar: Rosca de Reyes (Auto-flips Sun Jan 3 & auto-hides after Jan 7) -->
-    <div id="rosca-live-banner" class="bg-navy text-white border-t border-white/10 transition-all">
-      <div class="max-w-7xl mx-auto px-3 sm:px-8 py-2 flex items-center justify-between gap-2 text-[11px] sm:text-xs">
-        <div class="flex items-center justify-center sm:justify-start flex-wrap gap-x-2 gap-y-1 flex-1 min-w-0 text-center sm:text-left">
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-coral text-white font-extrabold uppercase tracking-wider text-[9.5px] sm:text-[10px] shrink-0">
-            <span aria-hidden="true">👑</span> Rosca de Reyes
-          </span>
-          <span id="rosca-banner-copy" class="font-semibold text-white/95">
-            Arriving <strong>Sunday, Jan 3</strong> · Walk-In Only · Limited Quantities
-          </span>
-          <span id="rosca-countdown-pill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#F5C451]/45 text-[#F5C451] font-extrabold tabular-nums text-[10.5px] sm:text-[11px] whitespace-nowrap">
-            Loading…
-          </span>
+    <div id="rosca-live-banner" class="bg-gradient-to-r from-[#0B1B32] via-[#13294B] to-[#0B1B32] text-white border-t-2 border-coral/80 border-b-2 border-[#F5C451]/45 shadow-xl transition-all">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-6 flex items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3 sm:gap-6 flex-1 min-w-0 text-center sm:text-left">
+          <div class="space-y-1">
+            <div class="flex items-center justify-center sm:justify-start gap-2.5 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-coral text-white font-extrabold uppercase tracking-[0.16em] text-xs sm:text-sm shadow-md shadow-coral/30">
+                <span aria-hidden="true">👑</span> Seasonal Special
+              </span>
+              <span class="font-extrabold text-xl sm:text-3xl tracking-wide text-white uppercase leading-none">
+                Rosca de Reyes
+              </span>
+            </div>
+            <p id="rosca-banner-copy" class="text-sm sm:text-lg font-semibold text-white/90 leading-snug">
+              Arriving <strong class="text-[#F5C451]">Sunday, Jan 3</strong> · Walk-In Only · Limited Quantities · 1151 Homer St
+            </p>
+          </div>
+          <div class="flex flex-col items-center sm:items-end shrink-0">
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#F5C451]/85 mb-1">
+              Arriving In
+            </span>
+            <span id="rosca-countdown-pill" class="inline-flex items-center justify-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-white/10 border-2 border-[#F5C451]/60 text-[#F5C451] font-extrabold tabular-nums text-lg sm:text-2xl tracking-wide whitespace-nowrap shadow-inner">
+              Loading…
+            </span>
+          </div>
         </div>
         <button type="button" onclick="document.getElementById('rosca-live-banner').style.display='none';" aria-label="Dismiss Rosca de Reyes announcement"
-                class="shrink-0 w-6 h-6 rounded-full inline-flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors text-sm font-bold cursor-pointer">
+                class="shrink-0 self-start sm:self-center w-8 h-8 rounded-full inline-flex items-center justify-center text-white/65 hover:text-white hover:bg-white/15 transition-colors text-lg font-bold cursor-pointer">
           ×
         </button>
       </div>
