@@ -271,22 +271,31 @@
     </div>
 
     <!-- Live Seasonal Announcement Bar: Rosca de Reyes (Auto-flips Sun Jan 3 & auto-hides after Jan 7) -->
-    <div id="rosca-live-banner" class="relative bg-gradient-to-r from-[#0B1B32] via-[#13294B] to-[#0B1B32] text-white border-t border-coral/70 border-b border-[#F5C451]/35 shadow-md transition-all">
-      <div class="max-w-5xl mx-auto px-10 sm:px-12 py-2.5 sm:py-3.5 flex flex-col items-center justify-center text-center gap-1 sm:gap-1.5">
-        <div class="flex items-center justify-center flex-wrap gap-2 sm:gap-3">
-          <span class="inline-flex items-center gap-1.5 font-extrabold text-sm sm:text-lg tracking-wider text-white uppercase leading-none">
-            <span aria-hidden="true">👑</span> Rosca de Reyes
+    <div id="rosca-live-banner" class="relative bg-gradient-to-r from-[#0B1B32] via-[#13294B] to-[#0B1B32] text-white border-t border-coral/75 border-b border-[#F5C451]/40 shadow-md transition-all">
+      <div class="max-w-7xl mx-auto px-10 md:px-14 py-2.5 md:py-3.5 flex flex-col md:flex-row items-center justify-center md:justify-between text-center md:text-left gap-1.5 md:gap-5">
+        <div class="flex items-center justify-center md:justify-start flex-wrap gap-2 md:gap-3 shrink-0">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 md:py-1 rounded-full bg-coral text-white font-extrabold uppercase tracking-[0.14em] text-[10px] md:text-xs shadow-sm shadow-coral/30">
+            <span aria-hidden="true">👑</span> Seasonal Special
           </span>
-          <span id="rosca-countdown-pill" class="inline-flex items-center justify-center px-3 py-0.5 sm:py-1 rounded-full bg-white/10 border border-[#F5C451]/55 text-[#F5C451] font-extrabold tabular-nums text-xs sm:text-sm tracking-wide whitespace-nowrap">
+          <span class="font-extrabold text-sm md:text-2xl tracking-wider text-white uppercase leading-none">
+            Rosca de Reyes
+          </span>
+          <span id="rosca-countdown-pill-mobile" class="md:hidden inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-white/10 border border-[#F5C451]/55 text-[#F5C451] font-extrabold tabular-nums text-xs tracking-wide whitespace-nowrap">
             Loading…
           </span>
         </div>
-        <p id="rosca-banner-copy" class="text-[11.5px] sm:text-sm font-medium text-white/85 leading-snug">
+        <p id="rosca-banner-copy" class="text-[11.5px] md:text-base font-medium text-white/90 leading-snug">
           Arriving <strong class="text-[#F5C451]">Sunday, Jan 3</strong> · Walk-In Only · Limited Quantities
         </p>
+        <div class="hidden md:flex items-center gap-2 shrink-0">
+          <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5C451]/85">Arriving In</span>
+          <span id="rosca-countdown-pill" class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-white/10 border border-[#F5C451]/60 text-[#F5C451] font-extrabold tabular-nums text-base lg:text-lg tracking-wide whitespace-nowrap">
+            Loading…
+          </span>
+        </div>
       </div>
       <button type="button" onclick="document.getElementById('rosca-live-banner').style.display='none';" aria-label="Dismiss Rosca de Reyes announcement"
-              class="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full inline-flex items-center justify-center text-white/60 hover:text-white hover:bg-white/15 transition-colors text-base font-bold cursor-pointer">
+              class="absolute right-2.5 md:right-4 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full inline-flex items-center justify-center text-white/60 hover:text-white hover:bg-white/15 transition-colors text-base font-bold cursor-pointer">
         ×
       </button>
     </div>
@@ -295,7 +304,12 @@
         const banner = document.getElementById('rosca-live-banner');
         const copyEl = document.getElementById('rosca-banner-copy');
         const pillEl = document.getElementById('rosca-countdown-pill');
-        if (!banner || !copyEl || !pillEl) return;
+        const pillMobEl = document.getElementById('rosca-countdown-pill-mobile');
+        if (!banner || !copyEl) return;
+        const setPill = (txt) => {
+          if (pillEl) pillEl.textContent = txt;
+          if (pillMobEl) pillMobEl.textContent = txt;
+        };
         const arrivalMs = new Date('2027-01-03T11:30:00-08:00').getTime();
         const endMs = new Date('2027-01-07T23:59:59-08:00').getTime();
         const tick = () => {
@@ -306,15 +320,15 @@
           }
           const diff = arrivalMs - now;
           if (diff <= 0) {
-            copyEl.innerHTML = '<strong>HERE NOW!</strong> Fresh in-store at 1151 Homer St · Walk-In Only · While Supplies Last';
-            pillEl.textContent = '¡Disponible Hoy!';
+            copyEl.innerHTML = '<strong>HERE NOW!</strong> Fresh in-store · Walk-In Only · While Supplies Last';
+            setPill('¡Disponible Hoy!');
             return;
           }
           const d = Math.floor(diff / 86400000);
           const h = Math.floor((diff % 86400000) / 3600000);
           const m = Math.floor((diff % 3600000) / 60000);
           const s = Math.floor((diff % 60000) / 1000);
-          pillEl.textContent = (d > 0 ? d + 'd ' : '') + h + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
+          setPill((d > 0 ? d + 'd ' : '') + h + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's');
         };
         tick();
         setInterval(tick, 1000);
