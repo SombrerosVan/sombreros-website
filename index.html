@@ -285,10 +285,10 @@
           </span>
         </div>
         <p id="rosca-banner-copy" class="text-[11.5px] md:text-base font-medium text-white/90 leading-snug">
-          Arriving <strong class="text-[#F5C451]">Sunday, Jan 3</strong> · Walk-In Only · Limited Quantities
+          <strong class="text-[#F5C451]">Pre-Order Until Sun, Jan 3</strong> · <a href="tel:6048793089" class="underline decoration-[#F5C451]/70 hover:text-[#F5C451] transition-colors font-semibold">Call (604) 879-3089</a> or DM <a href="https://www.instagram.com/sombrerosvan/" target="_blank" rel="noopener noreferrer" class="underline decoration-[#F5C451]/70 hover:text-[#F5C451] transition-colors font-semibold">@sombrerosvan</a>
         </p>
         <div class="hidden md:flex items-center gap-2 shrink-0">
-          <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5C451]/85">Arriving In</span>
+          <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5C451]/85">Pre-Orders Close In</span>
           <span id="rosca-countdown-pill" class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-white/10 border border-[#F5C451]/60 text-[#F5C451] font-extrabold tabular-nums text-base lg:text-lg tracking-wide whitespace-nowrap">
             Loading…
           </span>
@@ -320,7 +320,7 @@
           }
           const diff = arrivalMs - now;
           if (diff <= 0) {
-            copyEl.innerHTML = '<strong>HERE NOW!</strong> Fresh in-store · Walk-In Only · While Supplies Last';
+            copyEl.innerHTML = '<strong>HERE NOW!</strong> Fresh in-store · While Supplies Last';
             setPill('¡Disponible Hoy!');
             return;
           }
