@@ -269,6 +269,57 @@
         Order
       </a>
     </div>
+
+    <!-- Live Seasonal Announcement Bar: Rosca de Reyes (Auto-flips Sun Jan 3 & auto-hides after Jan 7) -->
+    <div id="rosca-live-banner" class="bg-navy text-white border-t border-white/10 transition-all">
+      <div class="max-w-7xl mx-auto px-3 sm:px-8 py-2 flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+        <div class="flex items-center justify-center sm:justify-start flex-wrap gap-x-2 gap-y-1 flex-1 min-w-0 text-center sm:text-left">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-coral text-white font-extrabold uppercase tracking-wider text-[9.5px] sm:text-[10px] shrink-0">
+            <span aria-hidden="true">👑</span> Rosca de Reyes
+          </span>
+          <span id="rosca-banner-copy" class="font-semibold text-white/95">
+            Arriving <strong>Sunday, Jan 3</strong> · Walk-In Only · Limited Quantities
+          </span>
+          <span id="rosca-countdown-pill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#F5C451]/45 text-[#F5C451] font-extrabold tabular-nums text-[10.5px] sm:text-[11px] whitespace-nowrap">
+            Loading…
+          </span>
+        </div>
+        <button type="button" onclick="document.getElementById('rosca-live-banner').style.display='none';" aria-label="Dismiss Rosca de Reyes announcement"
+                class="shrink-0 w-6 h-6 rounded-full inline-flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors text-sm font-bold cursor-pointer">
+          ×
+        </button>
+      </div>
+    </div>
+    <script>
+      (function initRoscaCountdownBanner() {
+        const banner = document.getElementById('rosca-live-banner');
+        const copyEl = document.getElementById('rosca-banner-copy');
+        const pillEl = document.getElementById('rosca-countdown-pill');
+        if (!banner || !copyEl || !pillEl) return;
+        const arrivalMs = new Date('2027-01-03T11:30:00-08:00').getTime();
+        const endMs = new Date('2027-01-07T23:59:59-08:00').getTime();
+        const tick = () => {
+          const now = Date.now();
+          if (now > endMs) {
+            banner.style.display = 'none';
+            return;
+          }
+          const diff = arrivalMs - now;
+          if (diff <= 0) {
+            copyEl.innerHTML = '<strong>HERE NOW!</strong> Fresh in-store at 1151 Homer St · Walk-In Only · While Supplies Last';
+            pillEl.textContent = '¡Disponible Hoy!';
+            return;
+          }
+          const d = Math.floor(diff / 86400000);
+          const h = Math.floor((diff % 86400000) / 3600000);
+          const m = Math.floor((diff % 3600000) / 60000);
+          const s = Math.floor((diff % 60000) / 1000);
+          pillEl.textContent = (d > 0 ? d + 'd ' : '') + h + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
+        };
+        tick();
+        setInterval(tick, 1000);
+      })();
+    </script>
   </header>
 
   <main>
